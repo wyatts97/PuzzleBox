@@ -19,6 +19,8 @@
 	let { children } = $props();
 	let dark = $state(false);
 	let showHelp = $state(false);
+	/** A new version is installed; reloading switches to it (progress is saved as you play). */
+	let updateReady = $state(false);
 
 	/** Games that have a How to play sheet. */
 	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket', 'sudoku', 'spots'];
@@ -42,7 +44,25 @@
 
 		void flush();
 		window.addEventListener('online', flush);
+
+		// Updates. An installed app reopened from the background doesn't load a page, so the
+		// browser never checks for a new service worker on its own: check whenever it comes back.
+		const sw = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+		const hadWorker = !!sw?.controller;
+		const checkForUpdate = () => {
+			if (!document.hidden) sw?.getRegistration().then((r) => r?.update()).catch(() => {});
+		};
+		// The new worker takes over at once; the page still runs the old code until it reloads.
+		const onNewWorker = () => {
+			if (!hadWorker) return; // first install, nothing old to replace
+			if (page.url.pathname === '/') location.reload();
+			else updateReady = true;
+		};
+		document.addEventListener('visibilitychange', checkForUpdate);
+		sw?.addEventListener('controllerchange', onNewWorker);
 		return () => {
+			document.removeEventListener('visibilitychange', checkForUpdate);
+			sw?.removeEventListener('controllerchange', onNewWorker);
 			media.removeEventListener('change', onSystem);
 			observer.disconnect();
 			window.removeEventListener('online', flush);
@@ -106,6 +126,13 @@
 
 {#if showHelp}<HowToPlay {game} onclose={() => (showHelp = false)} />{/if}
 
+{#if updateReady}
+	<div class="update box" role="status">
+		<span>A new version of Puzzlebox is ready.</span>
+		<button class="btn primary" onclick={() => location.reload()}>Reload</button>
+	</div>
+{/if}
+
 <style>
 	header {
 		display: flex;
@@ -167,5 +194,21 @@
 		max-width: 560px;
 		margin: 0 auto;
 		padding: 0.5rem 1.1rem 2rem;
+	}
+	.update {
+		position: fixed;
+		left: 50%;
+		bottom: calc(1rem + env(safe-area-inset-bottom));
+		transform: translateX(-50%);
+		z-index: 60;
+		width: min(calc(100% - 2rem), 26rem);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.6rem 0.6rem 0.6rem 0.9rem;
+		background: var(--bg);
+		box-shadow: 4px 4px 0 var(--shadow);
+		font-size: 0.9rem;
 	}
 </style>

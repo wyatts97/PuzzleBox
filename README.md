@@ -92,6 +92,8 @@ docker compose restart app
 
 Any characters are fine in the password, including `@ / % # +`.
 
+**The installed app doesn't show an update:** the app checks for a new version each time you open it or bring it back to the front. Game pages then show a **Reload** prompt; the home page reloads by itself. The server tells CDNs and tunnels (Cloudflare and the like) not to keep old copies of the files that announce updates. If you upgraded from a version older than that, Cloudflare may still hold the old copy for up to four hours: purge the cache for your domain in the Cloudflare dashboard, or wait, then close and reopen the app.
+
 ### Install on your phone
 
 Any phone browser can play over plain HTTP. **Installing the app and playing offline need HTTPS** with a certificate the phone trusts. Put HTTPS in front of port 4817:

@@ -17,9 +17,11 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000
 COPY --from=build /src/apps/web/build ./build
+COPY docker/server.js ./server.js
 RUN echo '{"type":"module"}' > package.json
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD wget -qO- http://127.0.0.1:3000/api/health >/dev/null || exit 1
-CMD ["node", "build"]
+# server.js wraps the SvelteKit handler with cache headers, so installed apps pick up updates.
+CMD ["node", "server.js"]
