@@ -1,0 +1,49 @@
+{
+  "name": "Puzzlebox",
+  "short_name": "Puzzlebox",
+  "description": "Self-hosted daily word and logic puzzles.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3efe4",
+  "theme_color": "#f3efe4",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fiver",
+      "url": "/play/fiver"
+    },
+    {
+      "name": "Wordwheel",
+      "url": "/play/wordwheel"
+    },
+    {
+      "name": "Four Sides",
+      "url": "/play/foursides"
+    },
+    {
+      "name": "Pocket Crossword",
+      "short_name": "Pocket",
+      "url": "/play/pocket"
+    }
+  ]
+}

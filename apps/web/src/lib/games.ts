@@ -1,0 +1,21 @@
+/** What the home screen lists. `ready: false` entries are on the roadmap. */
+export interface GameInfo {
+	id: string;
+	name: string;
+	blurb: string;
+	/** Shorter line for the small "coming soon" cards. */
+	short: string;
+	ready: boolean;
+}
+
+export const GAMES: GameInfo[] = [
+	{ id: 'fiver', name: 'Fiver', blurb: 'Find the hidden five-letter word in six guesses.', short: 'Five letters, six guesses', ready: true },
+	{ id: 'wordwheel', name: 'Wordwheel', blurb: 'Make words from seven letters. Always use the centre.', short: 'Seven letters, one centre', ready: true },
+	{ id: 'clusters', name: 'Clusters', blurb: 'Sort sixteen words into four hidden groups.', short: 'Sort 16 words into 4 groups', ready: false },
+	{ id: 'foursides', name: 'Four Sides', blurb: 'Chain words around a square of letters.', short: 'Chain words round a square', ready: true },
+	{ id: 'weave', name: 'Weave', blurb: 'Trace themed words through a letter grid.', short: 'Trace themed words in a grid', ready: false },
+	{ id: 'spots', name: 'Spots', blurb: 'Place dominoes so every region’s rule holds.', short: 'Domino logic, region rules', ready: false },
+	{ id: 'pocket', name: 'Pocket Crossword', blurb: 'A five-by-five crossword for the bus.', short: 'A 5×5 for the bus', ready: true },
+	{ id: 'sudoku', name: 'Sudoku', blurb: 'Classic nine-by-nine, three difficulties.', short: 'Classic 9×9, three levels', ready: false }];
+
+export const gameById = (id: string) => GAMES.find((g) => g.id === id);

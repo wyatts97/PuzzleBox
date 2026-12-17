@@ -1,0 +1,18 @@
+import { DATABASE_URL, PUZZLE_DAYS_AHEAD, PUZZLE_SECRET, PUZZLE_TZ, SOURCE_URL } from '$app/env/private';
+import { dateInZone } from '@puzzlebox/engine';
+
+export const config = {
+	get databaseUrl(): string {
+		if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
+		return DATABASE_URL;
+	},
+	/** Seeds every generator. Change it and your instance gets a different puzzle sequence. */
+	secret: PUZZLE_SECRET,
+	/** The server's idea of "today", used to stop clients fetching puzzles far in the future. */
+	timeZone: PUZZLE_TZ,
+	daysAhead: PUZZLE_DAYS_AHEAD,
+	/** Source of the running version, offered to users as AGPL-3.0 §13 requires. */
+	sourceUrl: SOURCE_URL
+};
+
+export const serverToday = () => dateInZone(config.timeZone);

@@ -1,0 +1,268 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { FIVER_GUESSES, FIVER_LENGTH, PANGRAM_BONUS, SIDES_MIN, SIDES_PAR, WHEEL_MIN, WHEEL_RANKS } from '@puzzlebox/engine';
+
+	/** Rules sheet for one game. Opened from the ? button in the header. */
+	let { game, onclose }: { game: string; onclose: () => void } = $props();
+
+	let closeBtn: HTMLButtonElement | undefined = $state();
+
+	// A guess of SHORE against SALON: S right spot, O wrong spot, the rest not in the word.
+	const EXAMPLE = [
+		{ ch: 's', mark: 'hit' },
+		{ ch: 'h', mark: 'miss' },
+		{ ch: 'o', mark: 'near' },
+		{ ch: 'r', mark: 'miss' },
+		{ ch: 'e', mark: 'miss' }
+	];
+
+	onMount(() => {
+		const opener = document.activeElement as HTMLElement | null;
+		closeBtn?.focus();
+		// Capture keys before the game's own keyboard handler sees them, so typing doesn't play behind the sheet.
+		const onKey = (e: KeyboardEvent) => {
+			e.stopPropagation();
+			if (e.key === 'Escape') onclose();
+		};
+		window.addEventListener('keydown', onKey, { capture: true });
+		return () => {
+			window.removeEventListener('keydown', onKey, { capture: true });
+			opener?.focus();
+		};
+	});
+</script>
+
+<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && onclose()}>
+	<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="how-title">
+		<div class="head">
+			<h2 id="how-title">How to play</h2>
+			<button class="close box" bind:this={closeBtn} onclick={onclose} aria-label="Close">
+				<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+			</button>
+		</div>
+
+		{#if game === 'fiver'}
+			<p class="lead">Guess the hidden {FIVER_LENGTH}-letter word in {FIVER_GUESSES} tries.</p>
+			<ul class="rules">
+				<li>Each guess must be a real {FIVER_LENGTH}-letter word. Press <span class="kbd">Enter</span> to check it.</li>
+				<li>After each guess, the tiles change colour to show how close you were.</li>
+			</ul>
+
+			<h3>What the colours mean</h3>
+			<div class="example" role="img" aria-label="Example guess SHORE: S is ink, O is red, H, R and E are grey">
+				{#each EXAMPLE as t, i (i)}<span class="tile {t.mark}">{t.ch}</span>{/each}
+			</div>
+			<dl class="legend">
+				<div>
+					<dt><span class="tile hit small">s</span></dt>
+					<dd><strong>Ink:</strong> the letter is in the word and in the right spot.</dd>
+				</div>
+				<div>
+					<dt><span class="tile near small">o</span></dt>
+					<dd><strong>Red:</strong> the letter is in the word, but in a different spot.</dd>
+				</div>
+				<div>
+					<dt><span class="tile miss small">e</span></dt>
+					<dd><strong>Grey:</strong> the letter isn’t in the word (or not as many times as you used it).</dd>
+				</div>
+			</dl>
+			<p class="note">
+				Letters can repeat. The keyboard keys take the same colours, so you can see which letters are left.
+			</p>
+		{:else if game === 'wordwheel'}
+			<p class="lead">Make as many words as you can from the seven letters.</p>
+			<ul class="rules">
+				<li>Words must be at least {WHEEL_MIN} letters long.</li>
+				<li>Every word must use the <strong class="red">red centre letter</strong>.</li>
+				<li>Letters can be used more than once.</li>
+				<li>Tap the letters or type, then press <span class="kbd">Enter</span>. Shuffle the outer letters with the shuffle button or the space bar.</li>
+			</ul>
+
+			<h3>Scoring</h3>
+			<ul class="rules">
+				<li>A {WHEEL_MIN}-letter word scores 1 point. Longer words score 1 point for each extra letter.</li>
+				<li>
+					A <strong class="red">pangram</strong> uses all seven letters and earns a {PANGRAM_BONUS}-point bonus. It shows in red in
+					your word list.
+				</li>
+			</ul>
+
+			<h3>Ranks</h3>
+			<p class="note">Your rank grows with your score. Tap the rank bar to see how many points each one needs.</p>
+			<ol class="ranks">
+				{#each WHEEL_RANKS as [name] (name)}<li>{name}</li>{/each}
+			</ol>
+		{:else if game === 'foursides'}
+			<p class="lead">Use all twelve letters around the square, in as few words as you can.</p>
+			<ul class="rules">
+				<li>Tap letters (or type) to spell words of {SIDES_MIN} or more letters.</li>
+				<li><strong>Two letters in a row can’t come from the same side.</strong> Jump across or around the square instead.</li>
+				<li>Each new word starts with the <strong class="red">last letter</strong> of the word before, so words chain together.</li>
+				<li>Letters can be used more than once.</li>
+				<li>
+					<span class="kbd">Delete</span> past the first letter reopens your previous word. <span class="kbd">Restart</span> clears them
+					all.
+				</li>
+			</ul>
+
+			<h3>Scoring</h3>
+			<ul class="rules">
+				<li>You’re done when every letter has been used at least once. Used letters fill in solid.</li>
+				<li>
+					Par is {SIDES_PAR} words. Every puzzle can be solved in 2, and fewer words score more: 2 words earn 6 points, 3 earn 5, down to
+					1 point.
+				</li>
+			</ul>
+		{:else if game === 'pocket'}
+			<p class="lead">Fill the 5×5 grid so every across and down answer matches its clue.</p>
+			<ul class="rules">
+				<li>Tap a square to pick it. Tap it again, or press <span class="kbd">Space</span>, to switch between across and down.</li>
+				<li>The bar under the grid shows the current clue. Use its arrows, <span class="kbd">Tab</span> or <span class="kbd">Enter</span> to move between clues.</li>
+				<li>Type to fill squares. The cursor moves on to the next empty square for you.</li>
+				<li>A clue ending in “(2 wds)” has a two-word answer, written without the space.</li>
+			</ul>
+
+			<h3>Stuck? Use the life preserver</h3>
+			<ul class="rules">
+				<li><strong>Autocheck</strong> marks wrong letters in <strong class="red">red with a slash</strong> as you type, and locks in right ones.</li>
+				<li><strong>Check</strong> a square, word or the whole puzzle once. <strong>Reveal</strong> fills in the answer; revealed squares get a red corner.</li>
+				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
+			</ul>
+			<p class="note">The clock pauses while the app is in the background.</p>
+		{/if}
+
+		<p class="note">A new puzzle arrives every day at midnight, your time.</p>
+		<button class="btn primary done" onclick={onclose}>Got it</button>
+	</div>
+</div>
+
+<style>
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	h2 {
+		margin: 0;
+	}
+	.close {
+		width: 2.6rem;
+		height: 2.6rem;
+		display: grid;
+		place-items: center;
+		padding: 0;
+		color: var(--text);
+	}
+	.close svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+	h3 {
+		font-size: 1rem;
+		margin: 1.4rem 0 0.6rem;
+		padding-top: 1rem;
+		border-top: 1.5px solid var(--line);
+	}
+	.lead {
+		font-size: 1.05rem;
+		margin: 0.75rem 0 0.5rem;
+	}
+	.rules {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.4rem;
+		line-height: 1.45;
+	}
+	.note {
+		color: var(--muted);
+		line-height: 1.45;
+		margin: 1rem 0 0;
+	}
+	.red {
+		color: var(--accent-text);
+	}
+	.kbd {
+		font-family: var(--font-mono);
+		font-size: 0.8em;
+		font-weight: 600;
+		text-transform: uppercase;
+		border: 1.5px solid var(--line);
+		padding: 0.05rem 0.35rem;
+	}
+	.example {
+		display: flex;
+		gap: 0.4rem;
+		margin-bottom: 1rem;
+	}
+	.tile {
+		width: 2.75rem;
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		font-family: var(--font-display);
+		font-size: 1.4rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		border: 2px solid var(--line);
+		background: var(--surface);
+	}
+	.tile.small {
+		width: 2.25rem;
+		font-size: 1.1rem;
+	}
+	.tile.hit {
+		background: var(--hit);
+		border-color: var(--hit);
+		color: var(--hit-text);
+	}
+	.tile.near {
+		background: var(--near);
+		border-color: var(--near);
+		color: #fff;
+	}
+	.tile.miss {
+		background: var(--miss);
+		border-color: var(--miss);
+		color: var(--miss-text);
+	}
+	.legend {
+		margin: 0;
+		display: grid;
+		gap: 0.7rem;
+	}
+	.legend div {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.legend dd {
+		margin: 0;
+		line-height: 1.4;
+	}
+	.ranks {
+		margin: 0.6rem 0 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.ranks li {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		border: 1.5px solid var(--line);
+		padding: 0.2rem 0.5rem;
+	}
+	.ranks li:first-child {
+		background: var(--text);
+		color: var(--bg);
+	}
+	.done {
+		width: 100%;
+		margin-top: 1.25rem;
+	}
+</style>

@@ -1,0 +1,8 @@
+node_modules/
+.svelte-kit/
+apps/web/build/
+packages/engine/data/
+.env
+*.log
+.DS_Store
+packages/engine/.cache/

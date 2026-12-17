@@ -1,0 +1,40 @@
+// SvelteKit 3 environment variables: declared here, read from `$app/env/private`.
+// None are `static`, so they are read when the server starts (set them in compose.yaml / .env).
+import { defineEnvVars } from '@sveltejs/kit/env';
+
+export const variables = defineEnvVars({
+	DATABASE_URL: {
+		description: 'Postgres connection string, e.g. postgres://user:pass@db:5432/puzzlebox',
+		// Optional here so builds (which prerender without a database) don't need it; db.ts checks it at startup.
+		schema: (v) => v || undefined
+	},
+	PUZZLE_SECRET: {
+		description: 'Seeds every puzzle generator. A different secret gives a different puzzle sequence.',
+		schema: (v) => v || 'puzzlebox'
+	},
+	PUZZLE_TZ: {
+		description: 'IANA time zone for the server’s idea of "today".',
+		schema: (v) => {
+			const tz = v || 'UTC';
+			new Intl.DateTimeFormat('en-US', { timeZone: tz }); // throws on an unknown zone
+			return tz;
+		}
+	},
+	SOURCE_URL: {
+		description: 'Where users can get the source of the version you run (AGPL-3.0 §13). Shown in Settings.',
+		schema: (v) => {
+			if (!v) return '';
+			const url = new URL(v); // throws on garbage
+			if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('SOURCE_URL must be an http(s) URL');
+			return url.href;
+		}
+	},
+	PUZZLE_DAYS_AHEAD: {
+		description: 'How many days of puzzles to generate in advance.',
+		schema: (v) => {
+			const n = Number(v ?? 14);
+			if (!Number.isInteger(n) || n < 0) throw new Error('PUZZLE_DAYS_AHEAD must be a whole number');
+			return n;
+		}
+	}
+});

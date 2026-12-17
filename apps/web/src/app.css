@@ -1,0 +1,200 @@
+/*
+ * Ink theme: black ink, cream paper and one red, with square edges and hard offset shadows.
+ * Every colour is a light-dark() pair. The page follows the system setting unless
+ * <html data-theme="light|dark"> pins it (see #lib/theme.ts and the script in app.html).
+ */
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#f3efe4, #14130f);
+	--surface: light-dark(#fbf9f3, #1e1c18);
+	--text: light-dark(#121212, #f3efe4);
+	--muted: light-dark(#5e584c, #aba496);
+	--line: light-dark(#121212, #f3efe4);
+	--border: light-dark(#ddd6c6, #36332c);
+	--shadow: light-dark(#121212, #4a463d);
+	/* "accent" is the red used for fills (white text on it); "accent-text" is red used as text. */
+	--accent: light-dark(#b3122b, #d8324a);
+	--accent-text: light-dark(#b3122b, #ff7a8a);
+	--feature: light-dark(#b3122b, #a3182d);
+	/* Game marks. Each differs in lightness as well as hue. */
+	--hit: var(--text);
+	--hit-text: var(--bg);
+	--near: var(--accent);
+	--miss: var(--border);
+	--miss-text: var(--muted);
+
+	--font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Space Grotesk', var(--font);
+	--font-serif: 'DM Serif Display', Georgia, serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font);
+	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	letter-spacing: -0.01em;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+a {
+	color: var(--accent-text);
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent-text);
+	outline-offset: 2px;
+}
+
+.mono {
+	font-family: var(--font-mono);
+}
+
+.serif {
+	font-family: var(--font-serif);
+	font-weight: 400;
+}
+
+/* A bordered card or control. Add .lift for the hard shadow that presses in on tap. */
+.box {
+	border: 1.5px solid var(--line);
+	background: var(--surface);
+}
+
+.lift {
+	box-shadow: 4px 4px 0 var(--shadow);
+	transition:
+		transform 0.08s,
+		box-shadow 0.08s;
+}
+
+.lift:active {
+	transform: translate(3px, 3px);
+	box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.btn {
+	border: 1.5px solid var(--line);
+	background: var(--surface);
+	box-shadow: 3px 3px 0 var(--shadow);
+	min-height: 2.9rem;
+	padding: 0 1.2rem;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	transition:
+		transform 0.08s,
+		box-shadow 0.08s;
+}
+
+.btn:active {
+	transform: translate(2px, 2px);
+	box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.btn.primary {
+	background: var(--text);
+	color: var(--bg);
+}
+
+.btn.accent {
+	background: var(--accent);
+	color: #fff;
+}
+
+.toast {
+	position: fixed;
+	top: calc(env(safe-area-inset-top) + 4.5rem);
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--text);
+	color: var(--bg);
+	box-shadow: 3px 3px 0 var(--accent);
+	padding: 0.55rem 1rem;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	z-index: 50;
+	pointer-events: none;
+}
+
+.sheet-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgb(0 0 0 / 0.5);
+	display: grid;
+	place-items: end center;
+	z-index: 40;
+}
+
+.sheet {
+	background: var(--bg);
+	width: min(100%, 480px);
+	max-height: 85vh;
+	overflow: auto;
+	border-top: 2px solid var(--line);
+	padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.sheet h2 {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	font-style: italic;
+	font-size: 2.2rem;
+	letter-spacing: 0;
+	line-height: 1.05;
+}
+
+@media (min-width: 600px) {
+	.sheet-backdrop {
+		place-items: center;
+	}
+	.sheet {
+		border: 1.5px solid var(--line);
+		box-shadow: 6px 6px 0 var(--shadow);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lift,
+	.btn {
+		transition: none;
+	}
+}

@@ -1,0 +1,21 @@
+{
+  "name": "puzzlebox",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "words": "npm run words -w @puzzlebox/engine",
+    "icons": "node scripts/make-icons.mjs",
+    "dev": "npm run words && npm run dev -w @puzzlebox/web",
+    "build": "npm run words && npm run build -w @puzzlebox/web",
+    "test": "npm test -w @puzzlebox/engine",
+    "check": "npm run check -w @puzzlebox/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

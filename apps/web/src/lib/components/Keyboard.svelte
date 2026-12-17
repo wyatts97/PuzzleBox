@@ -1,0 +1,70 @@
+<script lang="ts">
+	import type { Mark } from '@puzzlebox/engine';
+	import Icon from './Icon.svelte';
+
+	let { marks = {}, onkey }: { marks?: Record<string, Mark>; onkey: (key: string) => void } = $props();
+
+	const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r) => r.split(''));
+</script>
+
+<div class="kb" role="group" aria-label="Keyboard">
+	{#each rows as row, ri (ri)}
+		<div class="row">
+			{#if ri === 2}<button class="key wide" onclick={() => onkey('enter')}>Enter</button>{/if}
+			{#each row as k (k)}
+				<button class="key {marks[k] ?? ''}" onclick={() => onkey(k)}>{k}</button>
+			{/each}
+			{#if ri === 2}<button class="key wide" aria-label="Delete" onclick={() => onkey('back')}><Icon name="backspace" size={22} /></button>{/if}
+		</div>
+	{/each}
+</div>
+
+<style>
+	.kb {
+		display: grid;
+		gap: 0.45rem;
+		user-select: none;
+	}
+	.row {
+		display: flex;
+		gap: 0.3rem;
+		justify-content: center;
+	}
+	.key {
+		flex: 1;
+		max-width: 2.7rem;
+		height: 3.4rem;
+		padding: 0;
+		border: 1.5px solid var(--line);
+		background: var(--surface);
+		box-shadow: 2px 2px 0 var(--shadow);
+		font-family: var(--font-mono);
+		font-weight: 600;
+		text-transform: uppercase;
+		font-size: 0.9rem;
+	}
+	.key:active {
+		transform: translate(2px, 2px);
+		box-shadow: none;
+	}
+	.wide {
+		max-width: 4.3rem;
+		flex: 1.6;
+		font-size: 0.7rem;
+	}
+	.hit {
+		background: var(--hit);
+		color: var(--hit-text);
+	}
+	.near {
+		background: var(--near);
+		border-color: var(--near);
+		color: #fff;
+	}
+	.miss {
+		background: var(--miss);
+		border-color: var(--miss);
+		color: var(--miss-text);
+		box-shadow: none;
+	}
+</style>

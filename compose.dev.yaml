@@ -1,0 +1,19 @@
+# Just the database, published on localhost, for `npm run dev`:
+#   docker compose -f compose.dev.yaml up -d      (or: kiri compose -f compose.dev.yaml up -d)
+# then run the app with DATABASE_URL=postgres://puzzlebox:puzzlebox@localhost:5433/puzzlebox
+name: puzzlebox-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: puzzlebox
+      POSTGRES_PASSWORD: puzzlebox
+      POSTGRES_DB: puzzlebox
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+
+volumes:
+  pgdata-dev:
