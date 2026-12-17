@@ -12,6 +12,7 @@ services:
       DATABASE_URL: postgres://puzzlebox:${POSTGRES_PASSWORD:-puzzlebox}@db:5432/puzzlebox
       PUZZLE_SECRET: ${PUZZLE_SECRET:-change-me}
       PUZZLE_TZ: ${PUZZLE_TZ:-UTC}
+      PUZZLE_DAYS_AHEAD: ${PUZZLE_DAYS_AHEAD:-14}
       SOURCE_URL: ${SOURCE_URL:-}
     depends_on:
       db:

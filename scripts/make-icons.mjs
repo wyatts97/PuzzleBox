@@ -117,3 +117,29 @@ for (const [name, size, fullBleed] of icons) {
 	writeFileSync(join(outDir, name), png(size, render(size, fullBleed)));
 	console.log(`wrote ${name}`);
 }
+
+// The same mark as a vector, for the README.
+const svgHex = (rgb) => `#${rgb.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
+const u = (n) => +(n * 100).toFixed(2); // unit square -> 0..100 viewBox
+const SCALE = 0.86;
+const at = (c) => (c - 0.5) * SCALE + 0.5;
+const side = 2 * HALF * SCALE;
+const stroke = LINE * SCALE;
+const marks = SQUARES.map(([cx, cy, color, outline]) => {
+	const x = at(cx) - HALF * SCALE;
+	const y = at(cy) - HALF * SCALE;
+	return outline
+		? `<rect x="${u(x + stroke / 2)}" y="${u(y + stroke / 2)}" width="${u(side - stroke)}" height="${u(side - stroke)}" fill="none" stroke="${svgHex(color)}" stroke-width="${u(stroke)}"/>`
+		: `<rect x="${u(x)}" y="${u(y)}" width="${u(side)}" height="${u(side)}" fill="${svgHex(color)}"/>`;
+});
+const svg = [
+	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">',
+	`<rect width="100" height="100" rx="12" fill="${svgHex(BG)}"/>`,
+	...marks,
+	'</svg>',
+	''
+].join('\n');
+const docsDir = join(outDir, '..', '..', '..', '..', 'docs');
+mkdirSync(docsDir, { recursive: true });
+writeFileSync(join(docsDir, 'logo.svg'), svg);
+console.log('wrote docs/logo.svg');
