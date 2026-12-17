@@ -179,6 +179,7 @@ To update WordNet, change the URL in `SOURCES` at the top of the script and dele
 - [ ] Archive of past puzzles
 - [ ] Optional sign-in through OIDC (Authelia, Authentik) behind a reverse proxy
 - [ ] A larger list of accepted Fiver guesses, and a maintained profanity list
+- [ ] Theme picker, once all the games are done, starting with the "Soft tiles" look in [docs/design.md](docs/design.md)
 
 ## License and credits
 

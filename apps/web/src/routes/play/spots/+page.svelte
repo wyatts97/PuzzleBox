@@ -39,9 +39,24 @@
 		done: boolean;
 	}
 
+	/** A domino being dragged: where it came from, where the pointer is, and where it would land. */
+	interface Drag {
+		d: number;
+		from: 'tray' | 'board';
+		turn: Turn;
+		/** Centre of the dragged domino, in viewport pixels. */
+		x: number;
+		y: number;
+		/** Size of one half, in pixels (a board square). */
+		size: number;
+		fit: SpotsPlacement | null;
+	}
+
 	let puzzle = $state<Puzzle | null>(null);
 	let s = $state<Saved>({ placed: [], turns: [], seconds: 0, done: false });
 	let picked = $state<number | null>(null);
+	let drag = $state<Drag | null>(null);
+	let boardEl = $state<HTMLDivElement | null>(null);
 	let loadError = $state('');
 	let toast = $state('');
 	let note = $state<{ text: string; id: number } | null>(null);
@@ -83,7 +98,15 @@
 		});
 		return m;
 	});
-	const tray = $derived(puzzle ? puzzle.dominoes.map((_, d) => d).filter((d) => !s.placed[d]) : []);
+	const placedCount = $derived(s.placed.filter(Boolean).length);
+	const brokenCount = $derived(states.filter((st) => st === 'broken').length);
+	const status = $derived(
+		s.done
+			? `Solved in ${formatTime(s.seconds)}`
+			: brokenCount
+				? `${brokenCount} ${brokenCount === 1 ? 'rule' : 'rules'} broken`
+				: `${placedCount} of ${puzzle?.dominoes.length ?? 0} placed`
+	);
 
 	const adjacent = (a: number, b: number) => (Math.abs(a - b) === 1 && Math.floor(a / W) === Math.floor(b / W)) || Math.abs(a - b) === W;
 	const rc = (c: number) => [Math.floor(c / W), c % W] as const;
@@ -143,13 +166,34 @@
 		}, ms);
 	}
 
-	// ---- moving dominoes ----
+	// ---- where a domino can go ----
 
-	function pickUp(d: number) {
+	/** Which way a placed domino lies, as a turn. */
+	function turnOf(p: SpotsPlacement): Turn {
+		const lead = Math.min(p.a, p.b);
+		const across = Math.abs(p.a - p.b) === 1;
+		return across ? (p.a === lead ? 0 : 2) : p.a === lead ? 1 : 3;
+	}
+
+	/** Domino d with turn t, its top-left half on square lead: the placement, or null if it doesn't fit. */
+	function fit(d: number, t: Turn, lead: number): SpotsPlacement | null {
+		const across = t % 2 === 0;
+		const other = across ? lead + 1 : lead + W;
+		if (!present.has(lead) || !present.has(other) || !adjacent(lead, other)) return null;
+		for (const c of [lead, other]) {
+			const there = occupied.get(c);
+			if (there !== undefined && there !== d) return null;
+		}
+		return t < 2 ? { a: lead, b: other } : { a: other, b: lead };
+	}
+
+	// ---- tapping ----
+
+	/** Tapping a tray domino turns it and holds it, ready to drop on a tapped square. */
+	function tapPiece(d: number) {
 		if (s.done) return;
-		// Tapping the domino you're holding turns it.
-		if (picked === d) return turn();
 		picked = d;
+		turn();
 	}
 
 	function turn() {
@@ -158,33 +202,43 @@
 		persist();
 	}
 
-	/** Tapped square: lift the domino there, or put the held one down with its first-drawn half here. */
+	/** Tapped an empty square while holding a domino: put it down with the tapped square as either half. */
 	function tapCell(c: number) {
 		if (!puzzle || s.done) return;
-		const there = occupied.get(c);
-		if (there !== undefined) {
-			s.placed[there] = null;
-			picked = there;
-			persist();
-			return;
-		}
-		if (picked === null) return say('Pick a domino first');
+		if (picked === null) return say('Drag a domino here');
 		const t = s.turns[picked];
-		const across = t % 2 === 0;
-		const step = across ? 1 : W;
-		// Try the tapped square as the left/top half, then as the right/bottom half.
-		for (const [lead, other] of [
-			[c, c + step],
-			[c - step, c]
-		]) {
-			if (!present.has(lead) || !present.has(other) || occupied.has(lead) || occupied.has(other) || !adjacent(lead, other)) continue;
-			const firstLeads = t === 0 || t === 1;
-			s.placed[picked] = firstLeads ? { a: lead, b: other } : { a: other, b: lead };
-			picked = null;
-			afterChange();
-			return;
+		const step = t % 2 === 0 ? 1 : W;
+		const p = fit(picked, t, c) ?? fit(picked, t, c - step);
+		if (!p) return say('It doesn’t fit there');
+		s.placed[picked] = p;
+		picked = null;
+		afterChange();
+	}
+
+	/** Tapping a placed domino turns it where it lies, if there's room. */
+	function turnPlaced(d: number) {
+		const p = s.placed[d];
+		if (!p || s.done) return;
+		const t = turnOf(p);
+		for (const lead of [Math.min(p.a, p.b), Math.max(p.a, p.b)]) {
+			for (let k = 1; k < 4; k++) {
+				// Either way the turned domino keeps one of its squares.
+				const next = fit(d, ((t + k) % 4) as Turn, lead);
+				if (next) {
+					s.placed[d] = next;
+					return afterChange();
+				}
+			}
 		}
-		say('It doesn’t fit there');
+		say('No room to turn it');
+	}
+
+	function liftPlaced(d: number) {
+		const p = s.placed[d];
+		if (!p || s.done) return;
+		s.turns[d] = turnOf(p);
+		s.placed[d] = null;
+		persist();
 	}
 
 	function reset() {
@@ -203,10 +257,91 @@
 
 	function onKeydown(e: KeyboardEvent) {
 		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult) return;
-		if (e.key === 'r' || e.key === 'R' || e.key === ' ') turn();
-		else if (e.key === 'Escape') picked = null;
-		else return;
+		if (e.key === 'r' || e.key === 'R') turn();
+		else if (e.key === 'Escape') {
+			picked = null;
+			drag = null;
+			press = null;
+		} else return;
 		e.preventDefault();
+	}
+
+	// ---- dragging ----
+
+	/** The pointer that went down on a domino, before and during a drag. */
+	let press: { d: number; from: 'tray' | 'board'; id: number; x0: number; y0: number; touch: boolean } | null = null;
+	/** When the last drag ended, so the click the browser fires right after it is ignored. */
+	let dragEnded = 0;
+
+	function pointerDown(e: PointerEvent, d: number, from: 'tray' | 'board') {
+		if (s.done || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+		try {
+			(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+		} catch {
+			// The pointer is already gone; the drag simply won't start.
+		}
+		press = { d, from, id: e.pointerId, x0: e.clientX, y0: e.clientY, touch: e.pointerType !== 'mouse' };
+	}
+
+	function pointerMove(e: PointerEvent) {
+		if (!press || e.pointerId !== press.id || !boardEl || !puzzle) return;
+		if (!drag && Math.hypot(e.clientX - press.x0, e.clientY - press.y0) < 6) return;
+		const box = boardEl.getBoundingClientRect();
+		const size = box.width / puzzle.width;
+		const p = s.placed[press.d];
+		const t = press.from === 'board' && p ? turnOf(p) : s.turns[press.d];
+		const across = t % 2 === 0;
+		// On touch screens the domino rides above the finger so it stays in sight.
+		const x = e.clientX;
+		const y = e.clientY - (press.touch ? size * (across ? 0.9 : 1.3) : 0);
+		const col = Math.round((x - box.left - (across ? size : size / 2)) / size);
+		const row = Math.round((y - box.top - (across ? size / 2 : size)) / size);
+		const lead = col >= 0 && row >= 0 && col < puzzle.width && row < puzzle.height ? row * puzzle.width + col : -1;
+		if (!drag) picked = null;
+		drag = { d: press.d, from: press.from, turn: t, x, y, size, fit: lead >= 0 ? fit(press.d, t, lead) : null };
+	}
+
+	function pointerUp(e: PointerEvent) {
+		if (!press || e.pointerId !== press.id) return;
+		const done = drag;
+		press = null;
+		drag = null;
+		if (!done) return; // A tap: the click handler takes it.
+		dragEnded = performance.now();
+		if (done.fit) {
+			s.placed[done.d] = done.fit;
+			s.turns[done.d] = done.turn;
+			afterChange();
+			return;
+		}
+		if (done.from === 'board' && boardEl) {
+			const box = boardEl.getBoundingClientRect();
+			const margin = done.size * 0.3;
+			const off = done.x < box.left - margin || done.x > box.right + margin || done.y < box.top - margin || done.y > box.bottom + margin;
+			if (off) liftPlaced(done.d);
+		} else if (boardEl) {
+			const box = boardEl.getBoundingClientRect();
+			if (done.x > box.left && done.x < box.right && done.y > box.top && done.y < box.bottom) say('It doesn’t fit there');
+		}
+	}
+
+	function pointerCancel() {
+		press = null;
+		drag = null;
+	}
+
+	/** Clicks that end a drag are not taps. */
+	function unlessDragged(fn: () => void) {
+		return () => {
+			if (performance.now() - dragEnded > 400) fn();
+		};
+	}
+
+	function placedKey(e: KeyboardEvent, d: number) {
+		if (e.key === 'Backspace' || e.key === 'Delete') {
+			e.preventDefault();
+			liftPlaced(d);
+		}
 	}
 
 	// ---- finish ----
@@ -229,17 +364,21 @@
 
 	// ---- drawing ----
 
-	/** Thick edges where a square meets another region or the board's edge. */
-	function edges(c: number): string {
+	/**
+	 * Lines around a square. Each square draws its own top and left line (thick between regions,
+	 * dashed inside one) and its right and bottom line only at the board's edge.
+	 */
+	function lines(c: number): string {
 		const mine = regionOf.get(c);
+		const near = (n: number, inside: boolean) => inside && present.has(n);
+		const same = (n: number) => regionOf.get(n) === mine;
 		const out: string[] = [];
-		const sides: Array<[string, number, boolean]> = [
-			['t', c - W, c >= W],
-			['r', c + 1, c % W < W - 1],
-			['b', c + W, true],
-			['l', c - 1, c % W > 0]
-		];
-		for (const [side, n, inside] of sides) if (!inside || !present.has(n) || regionOf.get(n) !== mine) out.push(`e${side}`);
+		const up = c - W;
+		const left = c - 1;
+		out.push(near(up, c >= W) ? (same(up) ? 'st' : 'et') : 'et');
+		out.push(near(left, c % W > 0) ? (same(left) ? 'sl' : 'el') : 'el');
+		if (!near(c + 1, c % W < W - 1)) out.push('er');
+		if (!near(c + W, true)) out.push('eb');
 		return out.join(' ');
 	}
 
@@ -262,12 +401,12 @@
 <div class="game">
 	<div class="bar">
 		<div class="title">
+			{#if puzzle}<span class="kicker">No. {puzzle.number}</span>{/if}
 			<h1>Spots</h1>
-			{#if puzzle}<span>#{puzzle.number}</span>{/if}
 		</div>
 		{#if puzzle}
 			<span class="clock mono" aria-label="Time">{formatTime(s.seconds)}</span>
-			<button class="square" aria-label="Clear the board" disabled={s.done} onclick={reset}><Icon name="reset" size="1.3rem" /></button>
+			<button class="square" aria-label="Clear the board" disabled={s.done} onclick={reset}><Icon name="reset" size="1.25rem" /></button>
 		{/if}
 	</div>
 
@@ -276,6 +415,7 @@
 	{:else if puzzle}
 		<div
 			class="board"
+			bind:this={boardEl}
 			style="--cols: {puzzle.width}; --rows: {puzzle.height}"
 			role="grid"
 			aria-label="Board, {puzzle.cells.length} squares"
@@ -283,7 +423,7 @@
 			{#each puzzle.cells as c (c)}
 				{@const ri = regionOf.get(c)}
 				<button
-					class="cell {edges(c)}"
+					class="cell {lines(c)}"
 					class:ruled={ri !== undefined}
 					style="grid-area: {rc(c)[0] + 1} / {rc(c)[1] + 1}; {ri !== undefined ? `--fill: var(--r${colourOf[ri]})` : ''}"
 					role="gridcell"
@@ -292,16 +432,28 @@
 				></button>
 			{/each}
 
+			{#if drag?.fit}
+				{#each [drag.fit.a, drag.fit.b] as c (c)}
+					<span class="target" style="grid-area: {rc(c)[0] + 1} / {rc(c)[1] + 1}" aria-hidden="true"></span>
+				{/each}
+			{/if}
+
 			{#each s.placed as p, d (d)}
 				{#if p}
 					{@const sp = spanOf(p)}
 					{@const [x, y] = puzzle.dominoes[d]}
 					<button
 						class="placed"
-						class:done={s.done}
+						class:lifted={drag?.d === d}
+						disabled={s.done}
 						style="grid-area: {sp.r + 1} / {sp.c + 1} / span {sp.across ? 1 : 2} / span {sp.across ? 2 : 1}"
-						aria-label="Domino {x} and {y}. Tap to pick it up."
-						onclick={() => tapCell(p.a)}
+						aria-label="Domino {x} and {y}. Tap to turn it, drag it to move it, or press Delete to put it back."
+						onpointerdown={(e) => pointerDown(e, d, 'board')}
+						onpointermove={pointerMove}
+						onpointerup={pointerUp}
+						onpointercancel={pointerCancel}
+						onkeydown={(e) => placedKey(e, d)}
+						onclick={unlessDragged(() => turnPlaced(d))}
 					>
 						<Domino a={sp.flipped ? y : x} b={sp.flipped ? x : y} vertical={!sp.across} />
 					</button>
@@ -309,40 +461,58 @@
 			{/each}
 
 			{#each puzzle.regions as r, i (i)}
-				{@const [lr, lc] = rc(r.cells[0])}
+				{@const [lr, lc] = rc(Math.min(...r.cells))}
 				<span class="tag mono {states[i]}" style="grid-area: {lr + 1} / {lc + 1}" aria-hidden="true">
-					{#if states[i] === 'ok'}<Icon name="check" size="0.8em" />{/if}{ruleLabel(r.rule)}
+					{#if states[i] === 'ok'}<Icon name="check" size="0.75em" />{/if}{ruleLabel(r.rule)}
 				</span>
 			{/each}
 		</div>
 
-		<div class="note-slot" aria-live="polite">
-			{#if note}{#key note.id}<span class="note">{note.text}</span>{/key}{/if}
+		<div class="status-slot" aria-live="polite">
+			{#if note}
+				{#key note.id}<span class="status note">{note.text}</span>{/key}
+			{:else}
+				<span class="status" class:bad={brokenCount > 0 && !s.done} class:won={s.done}>{status}</span>
+			{/if}
 		</div>
 
 		{#if !s.done}
-			<div class="tray" aria-label="Dominoes to place">
-				{#each tray as d (d)}
-					{@const [x, y] = puzzle.dominoes[d]}
-					{@const t = s.turns[d]}
-					<button
-						class="piece"
-						class:held={picked === d}
-						class:down={t % 2 === 1}
-						aria-pressed={picked === d}
-						aria-label="Domino {x} and {y}{picked === d ? ', held. Tap again to turn it.' : ''}"
-						onclick={() => pickUp(d)}
-					>
-						<Domino a={t >= 2 ? y : x} b={t >= 2 ? x : y} vertical={t % 2 === 1} />
-					</button>
-				{:else}
-					<p class="muted">All dominoes are down.</p>
-				{/each}
-			</div>
-			<div class="tools">
-				<button class="tool" disabled={picked === null} onclick={turn}><Icon name="rotate" size={20} /><span>Turn</span></button>
-				<button class="tool" onclick={() => (showRules = !showRules)} aria-expanded={showRules}><span>Rules list</span></button>
-			</div>
+			<section class="tray box" aria-label="Dominoes to place">
+				<header>
+					<span>Dominoes</span>
+					<span class="left">{puzzle.dominoes.length - placedCount} left</span>
+				</header>
+				<div class="slots">
+					{#each puzzle.dominoes as [x, y], d (d)}
+						{@const t = s.turns[d]}
+						<div class="slot">
+							{#if s.placed[d]}
+								<span class="gap" aria-hidden="true"></span>
+							{:else}
+								<button
+									class="piece"
+									class:held={picked === d}
+									class:lifted={drag?.d === d}
+									class:down={t % 2 === 1}
+									aria-pressed={picked === d}
+									aria-label="Domino {x} and {y}{picked === d ? ', held. Tap to turn it again, or tap a square to put it there.' : '. Drag it onto the board, or tap to turn it and hold it.'}"
+									onpointerdown={(e) => pointerDown(e, d, 'tray')}
+									onpointermove={pointerMove}
+									onpointerup={pointerUp}
+									onpointercancel={pointerCancel}
+									onclick={unlessDragged(() => tapPiece(d))}
+								>
+									<Domino a={t >= 2 ? y : x} b={t >= 2 ? x : y} vertical={t % 2 === 1} />
+								</button>
+							{/if}
+						</div>
+					{/each}
+				</div>
+			</section>
+			<p class="hint">
+				Drag a domino onto the board. Tap it to turn it. Drag it off the board to put it back.
+				<button class="link" onclick={() => (showRules = !showRules)} aria-expanded={showRules}>{showRules ? 'Hide' : 'Show'} the rules</button>
+			</p>
 			{#if showRules}
 				<ul class="rules box">
 					{#each puzzle.regions as r, i (i)}
@@ -359,6 +529,19 @@
 		{/if}
 	{/if}
 </div>
+
+{#if drag}
+	{@const [x, y] = puzzle?.dominoes[drag.d] ?? [0, 0]}
+	{@const across = drag.turn % 2 === 0}
+	<div
+		class="ghost"
+		class:fits={drag.fit !== null}
+		style="left: {drag.x}px; top: {drag.y}px; width: {drag.size * (across ? 2 : 1)}px; height: {drag.size * (across ? 1 : 2)}px"
+		aria-hidden="true"
+	>
+		<Domino a={drag.turn >= 2 ? y : x} b={drag.turn >= 2 ? x : y} vertical={!across} />
+	</div>
+{/if}
 
 {#if toast}<div class="toast" role="status">{toast}</div>{/if}
 
@@ -379,46 +562,55 @@
 
 <style>
 	.game {
-		/* Region tints: quiet in both themes so the dominoes stand out. */
-		--r0: light-dark(#f1d3cb, #4a2924);
-		--r1: light-dark(#d5e2cb, #2b3a25);
-		--r2: light-dark(#d3daec, #252c42);
-		--r3: light-dark(#efe0b8, #41371d);
-		--r4: light-dark(#e2d2e8, #3a293f);
-		--r5: light-dark(#cde5e3, #213937);
+		/* Region tints: soft pastels by day, deep but clearly coloured by night. */
+		--r0: light-dark(#f2cfc5, #5b3530);
+		--r1: light-dark(#cfe0c3, #34492c);
+		--r2: light-dark(#c9d5ee, #2f3d5e);
+		--r3: light-dark(#f0dfae, #574826);
+		--r4: light-dark(#dccbe6, #4a3558);
+		--r5: light-dark(#c3e3df, #284b47);
+		--w: min(100%, 24rem);
 		display: grid;
-		gap: 0.8rem;
+		gap: 0.9rem;
 		justify-items: center;
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
 	}
 	.bar {
-		width: min(100%, 24rem);
+		width: var(--w);
 		display: grid;
 		grid-template-columns: 1fr auto auto;
-		align-items: center;
+		align-items: end;
 		gap: 0.75rem;
 	}
 	.title {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
+		display: grid;
+		gap: 0.25rem;
+	}
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
 	}
 	.title h1 {
 		margin: 0;
-		font-size: 1.5rem;
-	}
-	.title span {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		color: var(--muted);
+		font-size: 2rem;
+		line-height: 1;
+		letter-spacing: -0.02em;
 	}
 	.clock {
-		font-size: 1rem;
+		font-size: 1.1rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+		align-self: center;
 	}
 	.square {
-		width: 2.6rem;
-		height: 2.6rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		display: grid;
 		place-items: center;
 		padding: 0;
@@ -431,61 +623,92 @@
 		opacity: 0.4;
 		box-shadow: none;
 	}
+
+	/* ---- board ---- */
 	.board {
-		--cell: min(calc(92vw / var(--cols)), calc(23rem / var(--cols)), 4rem);
+		--cell: min(calc(88vw / var(--cols)), calc(21rem / var(--cols)), 3.75rem);
+		--edge: 2.5px solid var(--line);
+		--soft: 1px dashed color-mix(in srgb, var(--line) 22%, transparent);
 		display: grid;
 		grid-template-columns: repeat(var(--cols), var(--cell));
 		grid-template-rows: repeat(var(--rows), var(--cell));
-		margin: 0.4rem 0;
+		margin: 0.9rem 0 0.2rem;
 	}
 	.cell {
+		box-sizing: border-box;
 		padding: 0;
 		margin: 0;
-		border: 1px dashed color-mix(in srgb, var(--line) 35%, transparent);
+		border: 0 solid transparent;
 		background: var(--fill, var(--surface));
 	}
 	.cell:not(.ruled) {
-		background: repeating-linear-gradient(-45deg, var(--surface) 0 6px, color-mix(in srgb, var(--text) 5%, var(--surface)) 6px 7px);
+		background: radial-gradient(circle, color-mix(in srgb, var(--text) 22%, transparent) 1px, transparent 1.6px) 0 0 / 10px 10px, var(--surface);
 	}
 	.cell.et {
-		border-top: 2px solid var(--line);
+		border-top: var(--edge);
 	}
-	.cell.er {
-		border-right: 2px solid var(--line);
-	}
-	.cell.eb {
-		border-bottom: 2px solid var(--line);
+	.cell.st {
+		border-top: var(--soft);
 	}
 	.cell.el {
-		border-left: 2px solid var(--line);
+		border-left: var(--edge);
+	}
+	.cell.sl {
+		border-left: var(--soft);
+	}
+	.cell.er {
+		border-right: var(--edge);
+	}
+	.cell.eb {
+		border-bottom: var(--edge);
+	}
+	.target {
+		z-index: 1;
+		margin: calc(var(--cell) * 0.08);
+		outline: 2.5px dashed var(--accent);
+		outline-offset: -1px;
+		background: color-mix(in srgb, var(--accent) 10%, transparent);
+		pointer-events: none;
 	}
 	.placed {
-		z-index: 1;
-		padding: 4%;
+		z-index: 2;
+		padding: calc(var(--cell) * 0.07);
 		margin: 0;
 		border: 0;
 		background: none;
 		min-width: 0;
 		min-height: 0;
+		touch-action: none;
+		cursor: grab;
 	}
-	.placed :global(.domino) {
-		filter: drop-shadow(2px 2px 0 var(--shadow));
+	.placed:disabled {
+		cursor: default;
+	}
+	.placed :global(.domino),
+	.piece :global(.domino) {
+		filter: drop-shadow(3px 3px 0 color-mix(in srgb, var(--shadow) 35%, transparent));
+	}
+	.lifted {
+		opacity: 0.25;
 	}
 	.tag {
-		z-index: 2;
+		z-index: 3;
 		align-self: start;
 		justify-self: start;
-		margin: -0.45rem 0 0 -0.45rem;
-		padding: 0.08rem 0.3rem;
+		margin: -0.65rem 0 0 -0.55rem;
+		height: 1.35rem;
+		box-sizing: border-box;
+		padding: 0 0.35rem;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.15rem;
-		border: 1.5px solid var(--line);
-		background: var(--bg);
+		border: 2px solid var(--line);
+		background: var(--surface);
 		color: var(--text);
-		font-size: 0.72rem;
+		font-size: 0.78rem;
 		font-weight: 600;
-		line-height: 1.2;
+		line-height: 1;
+		white-space: nowrap;
 		pointer-events: none;
 	}
 	.tag.ok {
@@ -497,47 +720,90 @@
 		border-color: var(--accent);
 		color: #fff;
 	}
-	.note-slot {
-		height: 1.9rem;
-		margin: -0.3rem 0;
+
+	/* ---- status ---- */
+	.status-slot {
+		height: 2rem;
 		display: grid;
 		place-items: center;
 	}
-	.note {
+	.status {
+		display: inline-flex;
+		align-items: center;
+		height: 1.9rem;
+		padding: 0 0.8rem;
+		border: 1.5px solid var(--line);
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: 0.74rem;
 		font-weight: 600;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		padding: 0.3rem 0.75rem;
+	}
+	.status.bad {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #fff;
+	}
+	.status.won,
+	.status.note {
 		background: var(--text);
 		color: var(--bg);
+	}
+	.status.note {
 		box-shadow: 3px 3px 0 var(--shadow);
 		animation: pop 0.18s ease-out;
 	}
+
+	/* ---- tray ---- */
 	.tray {
-		width: min(100%, 24rem);
-		min-height: 5.2rem;
+		width: var(--w);
+		box-sizing: border-box;
+		padding: 0;
+	}
+	.tray header {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.75rem;
-		border: 1.5px solid var(--line);
-		background: var(--surface);
+		justify-content: space-between;
+		padding: 0.6rem 0.75rem;
+		border-bottom: 1.5px solid var(--line);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+	.tray .left {
+		color: var(--muted);
+	}
+	.slots {
+		--half: min(1.85rem, 9vw);
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.35rem;
+		padding: 0.6rem;
+	}
+	.slot {
+		height: calc(var(--half) * 2 + 0.6rem);
+		display: grid;
+		place-items: center;
+	}
+	.gap {
+		width: calc(var(--half) * 2);
+		height: var(--half);
+		border: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent);
 	}
 	.piece {
-		width: 4.4rem;
-		height: 2.2rem;
+		width: calc(var(--half) * 2);
+		height: var(--half);
 		padding: 0;
 		border: 0;
 		background: none;
-		outline-offset: 3px;
+		outline-offset: 4px;
+		touch-action: none;
+		cursor: grab;
 	}
 	.piece.down {
-		width: 2.2rem;
-		height: 4.4rem;
+		width: var(--half);
+		height: calc(var(--half) * 2);
 	}
 	.piece.held {
 		outline: 2.5px solid var(--accent);
@@ -545,31 +811,43 @@
 		--domino-edge: var(--accent);
 		--domino-spot: #fff;
 	}
-	.tools {
-		width: min(100%, 24rem);
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.5rem;
+	.ghost {
+		position: fixed;
+		z-index: 50;
+		translate: -50% -50%;
+		rotate: -3deg;
+		pointer-events: none;
+		--domino: var(--accent);
+		--domino-edge: var(--accent);
+		--domino-spot: #fff;
+		filter: drop-shadow(5px 5px 0 color-mix(in srgb, var(--shadow) 45%, transparent));
 	}
-	.tool {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.4rem;
-		padding: 0.55rem 0;
-		border: 1.5px solid var(--line);
-		background: var(--surface);
+	/* Straight and a little see-through once it's over a spot it fits, so the outline shows. */
+	.ghost.fits {
+		rotate: 0deg;
+		opacity: 0.85;
+	}
+	.hint {
+		width: var(--w);
+		margin: 0;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		color: var(--muted);
+		text-align: center;
+	}
+	.link {
+		padding: 0;
+		border: 0;
+		background: none;
 		color: var(--text);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font: inherit;
 		font-weight: 600;
-		text-transform: uppercase;
-	}
-	.tool:disabled {
-		opacity: 0.4;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 	.rules {
-		width: min(100%, 24rem);
+		width: var(--w);
+		box-sizing: border-box;
 		margin: 0;
 		padding: 0.5rem 0.75rem;
 		list-style: none;
@@ -621,8 +899,11 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.note {
+		.status.note {
 			animation: none;
+		}
+		.ghost {
+			rotate: 0deg;
 		}
 	}
 </style>

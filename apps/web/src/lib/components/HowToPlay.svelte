@@ -151,8 +151,9 @@
 		{:else if game === 'spots'}
 			<p class="lead">Put every domino on the board so each coloured region keeps its rule.</p>
 			<ul class="rules">
-				<li>Tap a domino to pick it up, then tap a square to put it down. Tap the held domino again, or press <span class="kbd">R</span>, to turn it.</li>
-				<li>Tap a domino on the board to pick it back up.</li>
+				<li>Drag a domino onto the board. A dashed outline shows where it will land.</li>
+				<li>Tap a domino on the board to turn it where it lies. Drag it off the board to put it back.</li>
+				<li>Tap a domino in the tray to turn it. It stays held (outlined in red), so you can also tap a square to put it there. <span class="kbd">R</span> turns the held domino.</li>
 				<li>Each domino covers two squares, and every square gets covered.</li>
 			</ul>
 
@@ -162,7 +163,7 @@
 				<li><strong>&lt; or &gt; a number</strong>: the spots add up to less, or more, than that.</li>
 				<li><strong>=</strong>: every square in the region shows the same number of spots.</li>
 				<li><strong>≠</strong>: no two squares in the region match.</li>
-				<li>Striped squares have no rule.</li>
+				<li>Dotted squares have no rule.</li>
 			</ul>
 			<p class="note">A rule turns dark when its region is full and it holds, and <span class="red">red</span> when it’s full and broken.</p>
 		{/if}

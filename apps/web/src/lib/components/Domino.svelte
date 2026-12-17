@@ -48,7 +48,7 @@
 </script>
 
 <svg class="domino" viewBox={vertical ? '0 0 10 20' : '0 0 20 10'} role="img" aria-label="{a} and {b}">
-	<rect class="tile" x="0.4" y="0.4" width={vertical ? 9.2 : 19.2} height={vertical ? 19.2 : 9.2} />
+	<rect class="tile" x="0.4" y="0.4" rx="1.2" width={vertical ? 9.2 : 19.2} height={vertical ? 19.2 : 9.2} />
 	{#if vertical}
 		<path class="mid" d="M2 10h6" />
 	{:else}
