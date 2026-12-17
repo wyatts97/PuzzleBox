@@ -33,7 +33,9 @@ import {
 	verifySudoku,
 	type SudokuLevel,
 	generateSpots,
-	verifySpots
+	SPOTS_LEVELS,
+	verifySpots,
+	type SpotsLevel
 } from '@puzzlebox/engine';
 
 export interface Verified {
@@ -115,11 +117,17 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 		}
 	},
 
-	spots: {
-		// Submitted once, when solved. Any placement that keeps every rule counts, not just the generator's.
+	// Spots and Sudoku: one puzzle per level per day, each with its own leaderboard ("spots-easy" and so on).
+	...Object.fromEntries(SPOTS_LEVELS.map((level) => [`spots-${level}`, spotsGame(level)])),
+	...Object.fromEntries(SUDOKU_LEVELS.map((level) => [`sudoku-${level}`, sudokuGame(level)]))
+};
+
+/** Submitted once, when solved. Any placement that keeps every rule counts, not just the generator's. */
+function spotsGame(level: SpotsLevel): ServerGame {
+	return {
 		updatable: false,
 		build(date, secret) {
-			const p = generateSpots({ seed: `${secret}:${date}` });
+			const p = generateSpots({ seed: `${secret}:${date}`, level });
 			return { public: { ...p.public }, solution: { board: p.public, placements: p.solution.placements } };
 		},
 		verify(solution, detail) {
@@ -127,11 +135,8 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 			const seconds = Math.max(1, Math.min(86_400, Math.round(Number(detail?.seconds) || 0)));
 			return { score: pocketScore(seconds, false), solved: true, detail: { seconds } };
 		}
-	},
-
-	// Sudoku: one puzzle per level per day, each with its own leaderboard ("sudoku-easy" and so on).
-	...Object.fromEntries(SUDOKU_LEVELS.map((level) => [`sudoku-${level}`, sudokuGame(level)]))
-};
+	};
+}
 
 /** Timed like Pocket: the time is the player's own, and any check or reveal ranks after clean solves. */
 function sudokuGame(level: SudokuLevel): ServerGame {

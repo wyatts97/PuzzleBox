@@ -99,8 +99,12 @@ const adjacent = (a: number, b: number, width: number) =>
 
 // ---- solving ----
 
-/** Counts placements that satisfy every rule (a turned-over domino that changes nothing counts once), stopping at `limit`. */
-export function countSpots(p: SpotsPublic, limit = 2): { count: number; first: SpotsSolution | null } {
+/**
+ * Counts placements that satisfy every rule (a turned-over domino that changes nothing counts once), stopping at `limit`.
+ * `nodes` is how many partial placements were tried: a rough measure of how hard the board is to search.
+ * With `maxNodes`, a search that runs longer gives up and reports `limit` answers.
+ */
+export function countSpots(p: SpotsPublic, limit = 2, maxNodes = Infinity): { count: number; first: SpotsSolution | null; nodes: number } {
 	const present = new Set(p.cells);
 	const regionOf = new Map<number, number>();
 	p.regions.forEach((r, ri) => r.cells.forEach((c) => regionOf.set(c, ri)));
@@ -108,6 +112,7 @@ export function countSpots(p: SpotsPublic, limit = 2): { count: number; first: S
 	const used = new Array<boolean>(p.dominoes.length).fill(false);
 	const placed: SpotsPlacement[] = new Array(p.dominoes.length);
 	let count = 0;
+	let nodes = 0;
 	let first: SpotsSolution | null = null;
 
 	const regionOk = (cell: number) => {
@@ -141,6 +146,10 @@ export function countSpots(p: SpotsPublic, limit = 2): { count: number; first: S
 					value.set(cell, flip ? y : x);
 					value.set(partner, flip ? x : y);
 					if (regionOk(cell) && regionOk(partner)) {
+						if (++nodes > maxNodes) {
+							count = limit;
+							return true;
+						}
 						used[d] = true;
 						placed[d] = flip ? { a: partner, b: cell } : { a: cell, b: partner };
 						if (go(k + 1)) return true;
@@ -154,16 +163,99 @@ export function countSpots(p: SpotsPublic, limit = 2): { count: number; first: S
 		return false;
 	};
 	go(0);
-	return { count, first };
+	return { count, first, nodes };
 }
 
 // ---- generating ----
 
+export const SPOTS_LEVELS = ['easy', 'medium', 'hard'] as const;
+export type SpotsLevel = (typeof SPOTS_LEVELS)[number];
+export const SPOTS_LEVEL_NAMES: Record<SpotsLevel, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+
+interface LevelSpec {
+	/** Board the dominoes are laid inside (the finished board is cropped to fit). */
+	width: number;
+	height: number;
+	/** Fewest and most dominoes. */
+	dominoes: [number, number];
+	/** Region sizes to draw from. */
+	regionSizes: number[];
+	/** Chance a region grows only through squares with matching spots ("all the same"). */
+	matching: number;
+	/** Regions up to this size may get no rule, with this chance. */
+	noRuleUpTo: number;
+	noRule: number;
+	/** Chance cut-offs for "all different" and for an under/over rule; the rest are exact sums. */
+	different: number;
+	underOver: number;
+	/** How far an under/over rule starts from the real total. */
+	slack: [number, number];
+	/** Fold one-square regions into a neighbour, so no square's spots are simply given away. */
+	noSingles: boolean;
+	/**
+	 * Once there's one answer, drop or loosen every rule that isn't needed to keep it that way.
+	 * Boards made this way also split a region when exact rules alone leave more than one answer.
+	 */
+	pare: boolean;
+	/** Give up on a search that runs longer than this (treated as "more than one answer"). */
+	maxNodes: number;
+}
+
+const LEVELS: Record<SpotsLevel, LevelSpec> = {
+	// Small boards, mostly exact sums and single squares that give values away.
+	easy: {
+		width: 5,
+		height: 5,
+		dominoes: [5, 6],
+		regionSizes: [1, 2, 2, 2, 3, 3],
+		matching: 0.3,
+		noRuleUpTo: 0,
+		noRule: 0,
+		different: 0.15,
+		underOver: 0.35,
+		slack: [1, 1],
+		noSingles: false,
+		pare: false,
+		maxNodes: Infinity
+	},
+	// The original Spots board.
+	medium: {
+		width: 6,
+		height: 6,
+		dominoes: [7, 9],
+		regionSizes: [2, 2, 2, 3, 3, 3, 4, 4],
+		matching: 0.3,
+		noRuleUpTo: 2,
+		noRule: 0.15,
+		different: 0.4,
+		underOver: 0.75,
+		slack: [1, 2],
+		noSingles: false,
+		pare: false,
+		maxNodes: Infinity
+	},
+	// More dominoes and no single squares that give values away. It starts with every rule exact
+	// and then keeps only what the answer needs.
+	hard: {
+		width: 7,
+		height: 7,
+		dominoes: [9, 11],
+		regionSizes: [2, 2, 3, 3, 3, 4, 4],
+		matching: 0.25,
+		noRuleUpTo: 0,
+		noRule: 0,
+		different: 0,
+		underOver: 0,
+		slack: [1, 1],
+		noSingles: true,
+		pare: true,
+		maxNodes: 60_000
+	}
+};
+
 export interface SpotsOptions {
 	seed: string;
-	/** Board size the dominoes are laid inside. */
-	width?: number;
-	height?: number;
+	level?: SpotsLevel;
 }
 
 export interface SpotsPuzzle {
@@ -171,14 +263,19 @@ export interface SpotsPuzzle {
 	solution: SpotsSolution;
 }
 
-/** Same seed, same puzzle. */
+/** Same seed and level, same puzzle. */
 export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
-	const { width = 6, height = 6 } = opts;
-	const rand = rngFor(opts.seed, 'spots');
+	const level = opts.level ?? 'medium';
+	const spec = LEVELS[level];
+	const { width, height } = spec;
+	// Medium keeps the stream it always used, so boards made before levels existed come out the same.
+	const rand = rngFor(opts.seed, level === 'medium' ? 'spots' : `spots-${level}`);
 	const pick = <T>(items: readonly T[]): T => items[Math.floor(rand() * items.length)];
+	const count = (p: SpotsPublic) => countSpots(p, 2, spec.maxNodes);
 
 	for (let attempt = 0; attempt < 300; attempt++) {
-		const n = 7 + Math.floor(rand() * 3); // 7 to 9 dominoes
+		const [fewest, most] = spec.dominoes;
+		const n = fewest + Math.floor(rand() * (most - fewest + 1));
 
 		// 1. Lay dominoes edge to edge from the middle outwards.
 		const taken = new Set<number>();
@@ -224,8 +321,8 @@ export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
 		const groups: number[][] = [];
 		for (const seedCell of shuffle([...taken], rand)) {
 			if (!free.has(seedCell)) continue;
-			const size = pick([2, 2, 2, 3, 3, 3, 4, 4]);
-			const matching = rand() < 0.3;
+			const size = pick(spec.regionSizes);
+			const matching = rand() < spec.matching;
 			const group = [seedCell];
 			free.delete(seedCell);
 			while (group.length < size) {
@@ -239,6 +336,16 @@ export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
 			}
 			groups.push(group);
 		}
+		if (spec.noSingles) {
+			for (const single of groups.filter((g) => g.length === 1)) {
+				const near = groups.filter((g) => g !== single && g.length > 0 && g.some((c) => neighbours(single[0]).includes(c)));
+				if (!near.length) continue;
+				// Join the smallest neighbour, so regions stay a readable size.
+				near.sort((x, y) => x.length - y.length)[0].push(single[0]);
+				single.length = 0;
+			}
+			for (let i = groups.length - 1; i >= 0; i--) if (!groups[i].length) groups.splice(i, 1);
+		}
 
 		// 4. A rule for each region that the laid dominoes obey. Some squares get no rule at all.
 		type Draft = { cells: number[]; rule: SpotsRule | null };
@@ -247,10 +354,11 @@ export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
 			const sum = vals.reduce((a, b) => a + b, 0);
 			const roll = rand();
 			if (cells.length >= 2 && vals.every((v) => v === vals[0])) return { cells, rule: { kind: 'eq' } };
-			if (cells.length <= 2 && roll < 0.15) return { cells, rule: null };
-			if (cells.length >= 2 && new Set(vals).size === vals.length && roll < 0.4) return { cells, rule: { kind: 'ne' } };
-			if (roll < 0.75) {
-				const slack = 1 + Math.floor(rand() * 2);
+			if (cells.length <= spec.noRuleUpTo && roll < spec.noRule) return { cells, rule: null };
+			if (cells.length >= 2 && new Set(vals).size === vals.length && roll < spec.different) return { cells, rule: { kind: 'ne' } };
+			if (roll < spec.underOver) {
+				const [lo, hi] = spec.slack;
+				const slack = lo + Math.floor(rand() * (hi - lo + 1));
 				if (rand() < 0.5 && sum - slack >= 0) return { cells, rule: { kind: 'gt', n: sum - slack } };
 				if (sum + slack <= SPOTS_MAX * cells.length) return { cells, rule: { kind: 'lt', n: sum + slack } };
 			}
@@ -268,7 +376,7 @@ export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
 		// 5. Tighten rules until one answer is left: first pull an under or over rule to within one
 		//    of the real total, and only then turn a loose rule into an exact sum.
 		const sumOf = (d: Draft) => d.cells.reduce((s, c) => s + value.get(c)!, 0);
-		let solved = countSpots(board(), 2);
+		let solved = count(board());
 		while (solved.count > 1) {
 			const slack = drafts.filter(
 				(d) => (d.rule?.kind === 'lt' && d.rule.n > sumOf(d) + 1) || (d.rule?.kind === 'gt' && d.rule.n < sumOf(d) - 1)
@@ -279,17 +387,69 @@ export function generateSpots(opts: SpotsOptions): SpotsPuzzle {
 				d.rule = { kind: rule.kind, n: rule.kind === 'lt' ? sumOf(d) + 1 : sumOf(d) - 1 };
 			} else {
 				const loose = drafts.filter((d) => !d.rule || d.rule.kind === 'lt' || d.rule.kind === 'gt' || d.rule.kind === 'ne');
-				if (!loose.length) break;
+				if (!loose.length) {
+					// Every rule is already exact. Hard boards split their biggest region in two; others start over.
+					// Only regions of four or more, so neither half is a single square that gives its value away.
+					const biggest = spec.pare ? drafts.filter((d) => d.cells.length >= 4).sort((x, y) => y.cells.length - x.cells.length)[0] : undefined;
+					if (!biggest) break;
+					// The first half is how the region grew, so it's joined up; the rest may fall into pieces.
+					const rest = biggest.cells.splice(Math.floor(biggest.cells.length / 2));
+					while (rest.length) {
+						const part = [rest.shift()!];
+						for (let grew = true; grew; ) {
+							grew = false;
+							for (let i = rest.length - 1; i >= 0; i--)
+								if (part.some((c) => adjacent(c, rest[i], width))) {
+									part.push(...rest.splice(i, 1));
+									grew = true;
+								}
+						}
+						drafts.push({ cells: part, rule: { kind: 'sum', n: 0 } });
+					}
+					if (biggest.rule?.kind === 'eq') biggest.rule = { kind: 'sum', n: 0 };
+					for (const d of drafts) if (d.rule?.kind === 'sum') d.rule.n = sumOf(d);
+					solved = count(board());
+					continue;
+				}
 				pick(loose).rule = { kind: 'sum', n: 0 };
 				for (const d of drafts) if (d.rule?.kind === 'sum') d.rule.n = sumOf(d);
 			}
-			solved = countSpots(board(), 2);
+			solved = count(board());
 		}
 		if (solved.count !== 1) continue;
 
+		// 6. Hard boards keep only what the answer needs: each rule in turn is dropped, or failing
+		//    that loosened (an exact sum becomes "all different", or "under" or "over" by one), as
+		//    long as one answer remains. At least 70% of squares keep a rule, so the board isn't bare.
+		if (spec.pare) {
+			const unruled = () => drafts.reduce((n, d) => n + (d.rule ? 0 : d.cells.length), 0);
+			for (const d of shuffle(
+				drafts.filter((x) => x.rule),
+				rand
+			)) {
+				const before = d.rule!;
+				const sum = sumOf(d);
+				const vals = d.cells.map((c) => value.get(c)!);
+				const tries: Array<SpotsRule | null> = [];
+				if (unruled() + d.cells.length <= taken.size * 0.3) tries.push(null);
+				if (before.kind === 'sum' && d.cells.length > 1) {
+					if (new Set(vals).size === vals.length) tries.push({ kind: 'ne' });
+					const options: SpotsRule[] = [];
+					if (sum + 1 <= SPOTS_MAX * d.cells.length) options.push({ kind: 'lt', n: sum + 1 });
+					if (sum - 1 >= 0) options.push({ kind: 'gt', n: sum - 1 });
+					tries.push(...shuffle(options, rand));
+				}
+				d.rule = before;
+				for (const t of tries) {
+					d.rule = t;
+					if (count(board()).count === 1) break;
+					d.rule = before;
+				}
+			}
+		}
+
 		const pub = crop(board());
 		const solution = countSpots(pub, 1).first!;
-		// Dominoes are listed in a tidy order, not the order they were laid.
 		return { public: pub, solution };
 	}
 	throw new Error('Could not make a Spots board.');
@@ -358,6 +518,6 @@ export function verifySpots(p: SpotsPublic, placements: unknown): { solved: bool
 export const SPOTS_BUCKETS = POCKET_BUCKETS;
 export const spotsBucket = pocketBucket;
 
-export function shareSpots(number: number, seconds: number, appName = 'Puzzlebox'): string {
-	return [`${appName} Spots #${number}`, `Solved in ${formatTime(seconds)}`].join('\n');
+export function shareSpots(number: number, level: SpotsLevel, seconds: number, appName = 'Puzzlebox'): string {
+	return [`${appName} Spots #${number} · ${SPOTS_LEVEL_NAMES[level]}`, `Solved in ${formatTime(seconds)}`].join('\n');
 }

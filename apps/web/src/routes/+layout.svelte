@@ -13,8 +13,13 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import HowToPlay from '#lib/components/HowToPlay.svelte';
+	import { migrateLocal } from '#lib/migrate.ts';
 	import { flush } from '#lib/sync.ts';
 	import { effectiveTheme, setThemePref, syncThemeColor } from '#lib/theme.ts';
+
+	// Before any page reads saved data (this runs ahead of the pages inside the layout).
+	// On the server there's no localStorage, so it does nothing.
+	migrateLocal();
 
 	let { children } = $props();
 	let dark = $state(false);

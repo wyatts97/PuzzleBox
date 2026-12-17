@@ -3,7 +3,7 @@
 	import { localDate } from '@puzzlebox/engine';
 	import GameIcon from '#lib/components/GameIcon.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { GAMES, SUDOKU_IDS } from '#lib/games.ts';
+	import { GAMES, LEVELLED } from '#lib/games.ts';
 	import { getPlayer } from '#lib/player.ts';
 	import { getHistory, getStats } from '#lib/stats.ts';
 
@@ -29,15 +29,16 @@
 
 		const today = localDate();
 		for (const g of ready) {
-			if (g.id === 'sudoku') {
-				const done = SUDOKU_IDS.filter((id) => getHistory(id)[today]?.solved);
+			const levels = LEVELLED[g.id];
+			if (levels) {
+				const done = levels.filter((id) => getHistory(id)[today]?.solved);
 				if (done.length) played++;
-				status.sudoku = !done.length
+				status[g.id] = !done.length
 					? 'Play today'
-					: done.length === 3
+					: done.length === levels.length
 						? 'Solved all three'
-						: `Solved · ${done.map((id) => id.slice(7)).join(', ')}`;
-				for (const id of SUDOKU_IDS) streak = Math.max(streak, getStats(id, today).streak);
+						: `Solved · ${done.map((id) => id.slice(g.id.length + 1)).join(', ')}`;
+				for (const id of levels) streak = Math.max(streak, getStats(id, today).streak);
 				continue;
 			}
 			const day = getHistory(g.id)[today];

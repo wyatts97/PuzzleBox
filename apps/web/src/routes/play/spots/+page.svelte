@@ -8,8 +8,11 @@
 		ruleText,
 		shareSpots,
 		SPOTS_BUCKETS,
+		SPOTS_LEVEL_NAMES,
+		SPOTS_LEVELS,
 		spotsBucket,
 		spotsValues,
+		type SpotsLevel,
 		type SpotsPlacement,
 		type SpotsPublic
 	} from '@puzzlebox/engine';
@@ -19,7 +22,7 @@
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
 	import { shareText } from '#lib/share.ts';
-	import { recordResult } from '#lib/stats.ts';
+	import { getHistory, recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
 
@@ -52,6 +55,10 @@
 		fit: SpotsPlacement | null;
 	}
 
+	const gameId = (l: SpotsLevel) => `spots-${l}`;
+
+	let level = $state<SpotsLevel>('easy');
+	let solvedLevels = $state<Set<SpotsLevel>>(new Set());
 	let puzzle = $state<Puzzle | null>(null);
 	let s = $state<Saved>({ placed: [], turns: [], seconds: 0, done: false });
 	let picked = $state<number | null>(null);
@@ -70,7 +77,7 @@
 		puzzle?.regions.forEach((r, i) => r.cells.forEach((c) => m.set(c, i)));
 		return m;
 	});
-	/** Region colours: neighbouring regions never share one. */
+	/** Region colours: neighbouring regions never share one, and each starts looking at a different colour so the board isn't two-tone. */
 	const colourOf = $derived.by(() => {
 		const out: number[] = [];
 		if (!puzzle) return out;
@@ -82,8 +89,8 @@
 					if (j !== undefined && j < i && adjacent(c, n)) taken.add(out[j]);
 				}
 			let k = 0;
-			while (taken.has(k)) k++;
-			out[i] = k % 6;
+			while (k < 6 && taken.has((i + k) % 6)) k++;
+			out[i] = (i + k) % 6;
 		});
 		return out;
 	});
@@ -112,24 +119,9 @@
 	const rc = (c: number) => [Math.floor(c / W), c % W] as const;
 
 	onMount(() => {
-		const date = localDate();
-		(async () => {
-			try {
-				const p = await fetchPuzzle<Puzzle>('spots', date);
-				const saved = load<Partial<Saved>>(`spots:${p.date}`, {});
-				s = {
-					placed: saved.placed?.length === p.dominoes.length ? saved.placed : p.dominoes.map(() => null),
-					turns: saved.turns?.length === p.dominoes.length ? saved.turns : p.dominoes.map(() => 0 as Turn),
-					seconds: saved.seconds ?? 0,
-					done: saved.done ?? false
-				};
-				puzzle = p;
-				if (s.done) showResult = true;
-				prefetchTomorrow('spots', date);
-			} catch {
-				loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
-			}
-		})();
+		const asked = new URL(location.href).searchParams.get('level');
+		const pick = (SPOTS_LEVELS as readonly string[]).includes(asked ?? '') ? (asked as SpotsLevel) : load<SpotsLevel>('spots:level', 'easy');
+		void open(pick);
 
 		// The clock runs only while the puzzle is on screen.
 		const tick = setInterval(() => {
@@ -146,8 +138,44 @@
 		};
 	});
 
+	function refreshSolved(date: string) {
+		solvedLevels = new Set(SPOTS_LEVELS.filter((l) => getHistory(gameId(l))[date]?.solved));
+	}
+
+	/** Switch to a level's puzzle for today, picking up where you left it. */
+	async function open(l: SpotsLevel) {
+		persist();
+		puzzle = null;
+		level = l;
+		save('spots:level', l);
+		showResult = false;
+		picked = null;
+		drag = null;
+		press = null;
+		const date = localDate();
+		refreshSolved(date);
+		try {
+			const p = await fetchPuzzle<Puzzle>(gameId(l), date);
+			if (level !== l) return; // switched again while loading
+			const saved = load<Partial<Saved>>(`${gameId(l)}:${p.date}`, {});
+			s = {
+				placed: saved.placed?.length === p.dominoes.length ? saved.placed : p.dominoes.map(() => null),
+				turns: saved.turns?.length === p.dominoes.length ? saved.turns : p.dominoes.map(() => 0 as Turn),
+				seconds: saved.seconds ?? 0,
+				done: saved.done ?? false
+			};
+			puzzle = p;
+			loadError = '';
+			if (s.done) showResult = true;
+			prefetchTomorrow(gameId(l), date);
+		} catch {
+			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+		}
+	}
+
+	/** Saved under the puzzle's own level, so it's safe to call while switching. */
 	function persist() {
-		if (puzzle) save(`spots:${puzzle.date}`, s);
+		if (puzzle) save(`${gameId(level)}:${puzzle.date}`, s);
 	}
 
 	function flash(text: string, ms = 1600) {
@@ -350,15 +378,22 @@
 		if (!puzzle) return;
 		s.done = true;
 		persist();
-		recordResult('spots', puzzle.date, { solved: true, bucket: spotsBucket(s.seconds) });
-		submitResult('spots', puzzle.date, { placements: s.placed, seconds: s.seconds });
+		recordResult(gameId(level), puzzle.date, { solved: true, bucket: spotsBucket(s.seconds) });
+		submitResult(gameId(level), puzzle.date, { placements: s.placed, seconds: s.seconds });
+		refreshSolved(puzzle.date);
 		say(`Solved in ${formatTime(s.seconds)}`);
-		setTimeout(() => (showResult = true), 1400);
+		const l = level;
+		setTimeout(() => {
+			if (level === l) showResult = true;
+		}, 1400);
 	}
+
+	/** The next level not yet solved today, to offer after a solve. */
+	const nextLevel = $derived(SPOTS_LEVELS.find((l) => l !== level && !solvedLevels.has(l)));
 
 	async function share() {
 		if (!puzzle) return;
-		const msg = await shareText(shareSpots(puzzle.number, s.seconds));
+		const msg = await shareText(shareSpots(puzzle.number, level, s.seconds));
 		if (msg) flash(msg);
 	}
 
@@ -408,6 +443,15 @@
 			<span class="clock mono" aria-label="Time">{formatTime(s.seconds)}</span>
 			<button class="square" aria-label="Clear the board" disabled={s.done} onclick={reset}><Icon name="reset" size="1.25rem" /></button>
 		{/if}
+	</div>
+
+	<div class="levels" role="tablist" aria-label="Difficulty">
+		{#each SPOTS_LEVELS as l (l)}
+			<button role="tab" aria-selected={level === l} class:on={level === l} onclick={() => level !== l && open(l)}>
+				{SPOTS_LEVEL_NAMES[l]}
+				{#if solvedLevels.has(l)}<Icon name="check" size="0.95em" label="solved" />{/if}
+			</button>
+		{/each}
 	</div>
 
 	{#if loadError}
@@ -549,12 +593,16 @@
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
 		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
 			<h2>Solved.</h2>
-			<p class="muted">Your time: <strong class="time">{formatTime(s.seconds)}</strong></p>
-			<Stats game="spots" buckets={SPOTS_BUCKETS} highlight={spotsBucket(s.seconds)} winLabel="Solved %" />
-			<Leaderboard game="spots" date={puzzle.date} value={boardTime} />
+			<p class="muted">{SPOTS_LEVEL_NAMES[level]} in <strong class="time">{formatTime(s.seconds)}</strong></p>
+			<Stats game={gameId(level)} buckets={SPOTS_BUCKETS} highlight={spotsBucket(s.seconds)} winLabel="Solved %" />
+			<Leaderboard game={gameId(level)} date={puzzle.date} value={boardTime} />
 			<div class="sheet-actions">
 				<button class="btn accent" onclick={share}>Share</button>
-				<button class="btn" onclick={() => (showResult = false)}>Close</button>
+				{#if nextLevel}
+					<button class="btn" onclick={() => open(nextLevel)}>Try {SPOTS_LEVEL_NAMES[nextLevel]}</button>
+				{:else}
+					<button class="btn" onclick={() => (showResult = false)}>Close</button>
+				{/if}
 			</div>
 		</div>
 	</div>
@@ -622,6 +670,36 @@
 	.square:disabled {
 		opacity: 0.4;
 		box-shadow: none;
+	}
+
+	.levels {
+		width: var(--w);
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		border: 1.5px solid var(--line);
+	}
+	.levels button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.35rem;
+		min-height: 2.5rem;
+		padding: 0;
+		border: 0;
+		background: var(--surface);
+		color: var(--text);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.levels button + button {
+		border-left: 1.5px solid var(--line);
+	}
+	.levels button.on {
+		background: var(--text);
+		color: var(--bg);
 	}
 
 	/* ---- board ---- */

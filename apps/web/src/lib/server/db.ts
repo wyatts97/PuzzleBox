@@ -1,9 +1,13 @@
 import postgres from 'postgres';
 import { config } from './config';
 import init from './migrations/001_init.sql?raw';
+import spotsLevels from './migrations/002_spots_levels.sql?raw';
 
 /** Ordered migrations. Append new files here; never edit one that has shipped. */
-const MIGRATIONS: Array<[id: string, sql: string]> = [['001_init', init]];
+const MIGRATIONS: Array<[id: string, sql: string]> = [
+	['001_init', init],
+	['002_spots_levels', spotsLevels]
+];
 
 let client: postgres.Sql | null = null;
 

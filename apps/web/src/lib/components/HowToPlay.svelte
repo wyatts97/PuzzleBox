@@ -149,7 +149,7 @@
 				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
 			</ul>
 		{:else if game === 'spots'}
-			<p class="lead">Put every domino on the board so each coloured region keeps its rule.</p>
+			<p class="lead">Put every domino on the board so each coloured region keeps its rule. There's an easy, a medium and a hard board every day.</p>
 			<ul class="rules">
 				<li>Drag a domino onto the board. A dashed outline shows where it will land.</li>
 				<li>Tap a domino on the board to turn it where it lies. Drag it off the board to put it back.</li>

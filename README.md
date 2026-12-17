@@ -44,7 +44,7 @@
 | **Four Sides** | Playable | Use all 12 letters around a square in chained words, never two letters in a row from the same side |
 | **Pocket Crossword** | Playable | A 5×5 mini crossword, with autocheck, check and reveal when you're stuck |
 | **Sudoku** | Playable | Classic 9×9: easy, medium and hard every day, each solvable by logic alone, with notes, undo, autocheck and reveal |
-| **Spots** | Playable | Place every domino so each region's rule holds: a sum, under or over a number, all the same, or all different |
+| **Spots** | Playable | Place every domino so each region's rule holds: a sum, under or over a number, all the same, or all different. Easy, medium and hard every day, with drag and drop |
 | Clusters | Planned | Sort 16 words into four hidden groups |
 | Weave | Planned | Trace themed words through a letter grid |
 

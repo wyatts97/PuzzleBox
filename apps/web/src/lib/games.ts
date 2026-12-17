@@ -14,11 +14,15 @@ export const GAMES: GameInfo[] = [
 	{ id: 'clusters', name: 'Clusters', blurb: 'Sort sixteen words into four hidden groups.', short: 'Sort 16 words into 4 groups', ready: false },
 	{ id: 'foursides', name: 'Four Sides', blurb: 'Chain words around a square of letters.', short: 'Chain words round a square', ready: true },
 	{ id: 'weave', name: 'Weave', blurb: 'Trace themed words through a letter grid.', short: 'Trace themed words in a grid', ready: false },
-	{ id: 'spots', name: 'Spots', blurb: 'Place dominoes so every region’s rule holds.', short: 'Domino logic, region rules', ready: true },
+	{ id: 'spots', name: 'Spots', blurb: 'Place dominoes so every region’s rule holds: easy, medium and hard every day.', short: 'Domino logic, three levels', ready: true },
 	{ id: 'pocket', name: 'Pocket Crossword', blurb: 'A five-by-five crossword for the bus.', short: 'A 5×5 for the bus', ready: true },
 	{ id: 'sudoku', name: 'Sudoku', blurb: 'Classic nine-by-nine: easy, medium and hard every day.', short: 'Classic 9×9, three levels', ready: true }];
 
-/** Sudoku has a puzzle, history and leaderboard per level, stored under these ids. */
+/** Sudoku and Spots have a puzzle, history and leaderboard per level, stored under these ids. */
 export const SUDOKU_IDS = ['sudoku-easy', 'sudoku-medium', 'sudoku-hard'] as const;
+export const SPOTS_IDS = ['spots-easy', 'spots-medium', 'spots-hard'] as const;
+
+/** Games played at three levels, by the id their card uses. */
+export const LEVELLED: Record<string, readonly string[]> = { sudoku: SUDOKU_IDS, spots: SPOTS_IDS };
 
 export const gameById = (id: string) => GAMES.find((g) => g.id === id);
