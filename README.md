@@ -78,6 +78,20 @@ All settings live in `.env`:
 
 Back up the `pgdata` Docker volume to keep leaderboards and results.
 
+> [!IMPORTANT]
+> Postgres sets its password only once, when it first creates the `pgdata` volume. Set `POSTGRES_PASSWORD` in `.env` **before** the first `docker compose up`.
+
+### Troubleshooting
+
+**`password authentication failed for user "puzzlebox"`:** the database volume was created with a different `POSTGRES_PASSWORD` than the one in `.env` now, for example when the first start used the default. Keep your data and set the database to the current password, then restart the app:
+
+```sh
+docker compose exec db sh -c 'psql -U puzzlebox -d puzzlebox -c "ALTER USER puzzlebox PASSWORD '"'"'$POSTGRES_PASSWORD'"'"'"'
+docker compose restart app
+```
+
+Any characters are fine in the password, including `@ / % # +`.
+
 ### Install on your phone
 
 Any phone browser can play over plain HTTP. **Installing the app and playing offline need HTTPS** with a certificate the phone trusts. Put HTTPS in front of port 4817:

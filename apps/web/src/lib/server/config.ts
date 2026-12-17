@@ -1,4 +1,4 @@
-import { DATABASE_URL, PUZZLE_DAYS_AHEAD, PUZZLE_SECRET, PUZZLE_TZ, SOURCE_URL } from '$app/env/private';
+import { DATABASE_PASSWORD, DATABASE_URL, PUZZLE_DAYS_AHEAD, PUZZLE_SECRET, PUZZLE_TZ, SOURCE_URL } from '$app/env/private';
 import { dateInZone } from '@puzzlebox/engine';
 
 export const config = {
@@ -6,6 +6,7 @@ export const config = {
 		if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
 		return DATABASE_URL;
 	},
+	databasePassword: DATABASE_PASSWORD,
 	/** Seeds every generator. Change it and your instance gets a different puzzle sequence. */
 	secret: PUZZLE_SECRET,
 	/** The server's idea of "today", used to stop clients fetching puzzles far in the future. */

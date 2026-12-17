@@ -9,7 +9,9 @@ services:
     ports:
       - "${APP_PORT:-4817}:3000"
     environment:
-      DATABASE_URL: postgres://puzzlebox:${POSTGRES_PASSWORD:-puzzlebox}@db:5432/puzzlebox
+      # The password is passed on its own, not inside the URL, so special characters in it can't break the URL.
+      DATABASE_URL: postgres://puzzlebox@db:5432/puzzlebox
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-puzzlebox}
       PUZZLE_SECRET: ${PUZZLE_SECRET:-change-me}
       PUZZLE_TZ: ${PUZZLE_TZ:-UTC}
       PUZZLE_DAYS_AHEAD: ${PUZZLE_DAYS_AHEAD:-14}

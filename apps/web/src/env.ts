@@ -8,6 +8,11 @@ export const variables = defineEnvVars({
 		// Optional here so builds (which prerender without a database) don't need it; db.ts checks it at startup.
 		schema: (v) => v || undefined
 	},
+	DATABASE_PASSWORD: {
+		description:
+			'Postgres password, passed on its own so any characters work (a password inside DATABASE_URL must be URL-encoded). Overrides one in the URL.',
+		schema: (v) => v || undefined
+	},
 	PUZZLE_SECRET: {
 		description: 'Seeds every puzzle generator. A different secret gives a different puzzle sequence.',
 		schema: (v) => v || 'puzzlebox'
