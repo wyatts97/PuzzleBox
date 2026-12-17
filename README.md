@@ -26,26 +26,22 @@ cp .env.example .env          # then edit the passwords and PUZZLE_SECRET
 docker compose up -d --build  # or: kiri compose up -d --build
 ```
 
-Open https://localhost. Caddy serves it with a certificate from its own local CA, so browsers will warn until you trust that CA.
-
-If ports 80/443 are taken, set `HTTP_PORT` and `HTTPS_PORT` in `.env`. To serve plain HTTP (for example behind another reverse proxy, or for a quick local test at http://localhost:8080), set `SITE_ADDRESS=:80`.
+Open http://localhost:4817, or `http://<server-ip>:4817` from another device on your network. If 4817 is taken, set `APP_PORT` in `.env`.
 
 ### Getting it onto phones
 
-Installing a PWA, and running its offline service worker, **requires HTTPS with a certificate the phone trusts**. Pick one:
+Any phone browser can play over plain HTTP. Installing it as an app and playing offline are different: browsers only allow those over **HTTPS with a certificate the phone trusts**. Put HTTPS in front of port 4817 with whatever you already use:
 
-1. **A real domain:** point `games.example.com` at your server, open ports 80/443, and set `SITE_ADDRESS=games.example.com`. Caddy gets a Let's Encrypt certificate automatically.
-2. **Tailscale:** put the server on your tailnet and use its MagicDNS name with `tailscale cert`, or run [Tailscale Serve](https://tailscale.com/kb/1312/serve) in front of port 80. Only your devices can reach it.
-3. **Caddy's local CA:** keep `SITE_ADDRESS` as a LAN hostname and install Caddy's root certificate (in the `caddy_data` volume) on each phone.
+1. **Tailscale (simplest):** on the server, run `tailscale serve --bg 4817`. Then open `https://<machine>.<tailnet>.ts.net` on any of your devices. Only devices on your tailnet can reach it. See [Tailscale Serve](https://tailscale.com/kb/1312/serve).
+2. **A reverse proxy you already run** (Nginx Proxy Manager, Traefik, Cloudflare Tunnel and so on): point a hostname at `http://<server>:4817`.
 
-Then on the phone: **iOS** Safari → Share → *Add to Home Screen*. **Android** Chrome → *Install app*.
+Then on the phone, install it from the share or menu: **iOS** Safari, then Share, then *Add to Home Screen*. **Android** Chrome, then *Install app*.
 
 ### Configuration (`.env`)
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SITE_ADDRESS` | `localhost` | Hostname Caddy serves (see above) |
-| `HTTP_PORT` / `HTTPS_PORT` | `80` / `443` | Host ports |
+| `APP_PORT` | `4817` | Host port the app is published on |
 | `POSTGRES_PASSWORD` | `puzzlebox` | Database password |
 | `PUZZLE_SECRET` | `change-me` | Seeds every generator, so your instance has its own puzzle sequence |
 | `PUZZLE_TZ` | `UTC` | Server time zone, used to refuse requests for future puzzles |
@@ -59,7 +55,7 @@ Back up the `pgdata` volume to keep leaderboards and history.
 ```
 apps/web/          SvelteKit 3 app: pages, API routes, service worker
 packages/engine/   Pure TypeScript game rules, generators, verifiers (shared by browser and server)
-compose.yaml       app + Postgres + Caddy
+compose.yaml       app (port 4817) + Postgres
 ```
 
 - **Daily puzzles** are generated deterministically from `PUZZLE_SECRET` and the date, then **stored** in Postgres (`puzzles` table). Past puzzles stay fixed even if word lists or generators change, and an admin tool can hand-edit future ones later. The server tops up the next 14 days at startup and every 6 hours.
@@ -115,7 +111,7 @@ To move to a newer WordNet release, change the URL in `SOURCES` at the top of th
 - [ ] Spots, Weave
 - [ ] Hand-edited crossword clues via the admin page
 - [ ] Admin page: preview, edit and schedule puzzles
-- [ ] Optional sign-in via OIDC (Authelia, Authentik) using Caddy `forward_auth`
+- [ ] Optional sign-in via OIDC (Authelia, Authentik) behind a reverse proxy
 - [ ] Archive of past puzzles
 - [ ] Larger accepted-guess list for Fiver (currently about 6.5k words) and a maintained profanity list (LDNOOBW)
 

@@ -5,16 +5,14 @@ services:
     build: .
     image: puzzlebox:latest
     restart: unless-stopped
+    # Open http://<this machine>:4817. Change APP_PORT in .env if 4817 is taken.
+    ports:
+      - "${APP_PORT:-4817}:3000"
     environment:
       DATABASE_URL: postgres://puzzlebox:${POSTGRES_PASSWORD:-puzzlebox}@db:5432/puzzlebox
       PUZZLE_SECRET: ${PUZZLE_SECRET:-change-me}
       PUZZLE_TZ: ${PUZZLE_TZ:-UTC}
       SOURCE_URL: ${SOURCE_URL:-}
-      # Caddy terminates HTTPS; tell SvelteKit where the real origin is.
-      PROTOCOL_HEADER: x-forwarded-proto
-      HOST_HEADER: x-forwarded-host
-      ADDRESS_HEADER: x-forwarded-for
-      XFF_DEPTH: "1"
     depends_on:
       db:
         condition: service_healthy
@@ -34,22 +32,5 @@ services:
       timeout: 5s
       retries: 10
 
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    ports:
-      - "${HTTP_PORT:-80}:80"
-      - "${HTTPS_PORT:-443}:443"
-    environment:
-      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - app
-
 volumes:
   pgdata:
-  caddy_data:
-  caddy_config:
