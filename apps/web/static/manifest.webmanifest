@@ -44,6 +44,14 @@
       "name": "Pocket Crossword",
       "short_name": "Pocket",
       "url": "/play/pocket"
+    },
+    {
+      "name": "Sudoku",
+      "url": "/play/sudoku"
+    },
+    {
+      "name": "Spots",
+      "url": "/play/spots"
     }
   ]
 }

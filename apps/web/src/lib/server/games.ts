@@ -26,7 +26,14 @@ import {
 	toSidesPublic,
 	toWheelPublic,
 	verifySides,
-	verifyWheel
+	verifyWheel,
+	generateSudoku,
+	SUDOKU_LEVELS,
+	toSudokuPublic,
+	verifySudoku,
+	type SudokuLevel,
+	generateSpots,
+	verifySpots
 } from '@puzzlebox/engine';
 
 export interface Verified {
@@ -106,7 +113,42 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 			const helped = detail?.helped === true;
 			return { score: pocketScore(seconds, helped), solved: true, detail: { seconds, helped } };
 		}
-	}
+	},
+
+	spots: {
+		// Submitted once, when solved. Any placement that keeps every rule counts, not just the generator's.
+		updatable: false,
+		build(date, secret) {
+			const p = generateSpots({ seed: `${secret}:${date}` });
+			return { public: { ...p.public }, solution: { board: p.public, placements: p.solution.placements } };
+		},
+		verify(solution, detail) {
+			if (!verifySpots(solution.board, detail?.placements).solved) throw new Error('rules broken');
+			const seconds = Math.max(1, Math.min(86_400, Math.round(Number(detail?.seconds) || 0)));
+			return { score: pocketScore(seconds, false), solved: true, detail: { seconds } };
+		}
+	},
+
+	// Sudoku: one puzzle per level per day, each with its own leaderboard ("sudoku-easy" and so on).
+	...Object.fromEntries(SUDOKU_LEVELS.map((level) => [`sudoku-${level}`, sudokuGame(level)]))
 };
+
+/** Timed like Pocket: the time is the player's own, and any check or reveal ranks after clean solves. */
+function sudokuGame(level: SudokuLevel): ServerGame {
+	return {
+		updatable: false,
+		build(date, secret) {
+			const p = generateSudoku(`${secret}:${date}`, level);
+			return { public: { ...toSudokuPublic(p, (s) => sealWord(s, date)) }, solution: { grid: p.solution, tier: p.tier } };
+		},
+		verify(solution, detail) {
+			const grid = typeof detail?.grid === 'string' ? detail.grid.slice(0, 81) : '';
+			if (!verifySudoku(grid, solution.grid).solved) throw new Error('wrong grid');
+			const seconds = Math.max(1, Math.min(86_400, Math.round(Number(detail?.seconds) || 0)));
+			const helped = detail?.helped === true;
+			return { score: pocketScore(seconds, helped), solved: true, detail: { seconds, helped } };
+		}
+	};
+}
 
 export const isGame = (id: string): boolean => Object.hasOwn(SERVER_GAMES, id);

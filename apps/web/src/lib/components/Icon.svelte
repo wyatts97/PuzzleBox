@@ -1,5 +1,16 @@
 <script lang="ts" module>
-	export type IconName = 'arrow-right' | 'chevron-left' | 'chevron-right' | 'backspace' | 'buoy' | 'more-vert';
+	export type IconName =
+		| 'arrow-right'
+		| 'chevron-left'
+		| 'chevron-right'
+		| 'backspace'
+		| 'buoy'
+		| 'more-vert'
+		| 'pencil'
+		| 'undo'
+		| 'check'
+		| 'rotate'
+		| 'reset';
 </script>
 
 <script lang="ts">
@@ -36,6 +47,20 @@
 		<rect x="10.5" y="3.5" width="3" height="3" class="fill" />
 		<rect x="10.5" y="10.5" width="3" height="3" class="fill" />
 		<rect x="10.5" y="17.5" width="3" height="3" class="fill" />
+	{:else if name === 'pencil'}
+		<path d="M4 20l1-5L16 4l4 4L9 19z" />
+		<path d="M13.5 6.5l4 4" />
+	{:else if name === 'undo'}
+		<path d="M9 5L4 10l5 5" />
+		<path d="M4 10h10a6 6 0 010 12h-3" />
+	{:else if name === 'check'}
+		<path d="M4 12.5l5 5L20 6.5" />
+	{:else if name === 'rotate'}
+		<path d="M20 12a8 8 0 11-2.3-5.6" />
+		<path d="M20 3.5v5h-5" />
+	{:else if name === 'reset'}
+		<path d="M4 12a8 8 0 102.3-5.6" />
+		<path d="M4 3.5v5h5" />
 	{/if}
 </svg>
 

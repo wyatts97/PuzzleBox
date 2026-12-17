@@ -21,7 +21,7 @@
 	let showHelp = $state(false);
 
 	/** Games that have a How to play sheet. */
-	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket'];
+	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket', 'sudoku', 'spots'];
 	const game = $derived(page.url.pathname.match(/^\/play\/([^/]+)/)?.[1] ?? '');
 	const hasHelp = $derived(HELP_GAMES.includes(game));
 

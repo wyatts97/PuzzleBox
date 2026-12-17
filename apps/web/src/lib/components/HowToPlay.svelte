@@ -129,6 +129,42 @@
 				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
 			</ul>
 			<p class="note">The clock pauses while the app is in the background.</p>
+		{:else if game === 'sudoku'}
+			<p class="lead">Fill the grid so every row, column and 3×3 box holds the digits 1 to 9 once each.</p>
+			<ul class="rules">
+				<li>Tap a square, then a digit. Tap the same digit again to clear it. On a keyboard, type digits and move with the arrows.</li>
+				<li>
+					Turn on <strong>Notes</strong> (or press <span class="kbd">N</span>) to pencil in small candidates. Placing a digit clears it from
+					the notes around it.
+				</li>
+				<li>A digit that repeats in its row, column or box is <strong class="red">underlined in red</strong>.</li>
+				<li>There are three puzzles a day: Easy, Medium and Hard. Each has its own leaderboard.</li>
+				<li>Every puzzle can be solved by logic alone, with no guessing.</li>
+			</ul>
+
+			<h3>Stuck? Use the life preserver</h3>
+			<ul class="rules">
+				<li><strong>Autocheck</strong> marks wrong digits with a <strong class="red">red slash</strong>.</li>
+				<li><strong>Check</strong> a square or the whole grid once, or <strong>Reveal</strong> the answer; revealed squares get a red corner.</li>
+				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
+			</ul>
+		{:else if game === 'spots'}
+			<p class="lead">Put every domino on the board so each coloured region keeps its rule.</p>
+			<ul class="rules">
+				<li>Tap a domino to pick it up, then tap a square to put it down. Tap the held domino again, or press <span class="kbd">R</span>, to turn it.</li>
+				<li>Tap a domino on the board to pick it back up.</li>
+				<li>Each domino covers two squares, and every square gets covered.</li>
+			</ul>
+
+			<h3>Region rules</h3>
+			<ul class="rules">
+				<li><strong>A number</strong>: the spots in the region add up to exactly that.</li>
+				<li><strong>&lt; or &gt; a number</strong>: the spots add up to less, or more, than that.</li>
+				<li><strong>=</strong>: every square in the region shows the same number of spots.</li>
+				<li><strong>≠</strong>: no two squares in the region match.</li>
+				<li>Striped squares have no rule.</li>
+			</ul>
+			<p class="note">A rule turns dark when its region is full and it holds, and <span class="red">red</span> when it’s full and broken.</p>
 		{/if}
 
 		<p class="note">A new puzzle arrives every day at midnight, your time.</p>

@@ -43,10 +43,10 @@
 | **Wordwheel** | Playable | Make words of four or more letters from seven, always using the centre letter |
 | **Four Sides** | Playable | Use all 12 letters around a square in chained words, never two letters in a row from the same side |
 | **Pocket Crossword** | Playable | A 5×5 mini crossword, with autocheck, check and reveal when you're stuck |
+| **Sudoku** | Playable | Classic 9×9: easy, medium and hard every day, each solvable by logic alone, with notes, undo, autocheck and reveal |
+| **Spots** | Playable | Place every domino so each region's rule holds: a sum, under or over a number, all the same, or all different |
 | Clusters | Planned | Sort 16 words into four hidden groups |
 | Weave | Planned | Trace themed words through a letter grid |
-| Spots | Planned | Place dominoes so every region's rule holds |
-| Sudoku | Planned | Classic 9×9 in three difficulties |
 
 ## Quickstart
 
@@ -171,8 +171,8 @@ To update WordNet, change the URL in `SOURCES` at the top of the script and dele
 ## Roadmap
 
 - [x] Fiver, Wordwheel, Four Sides, Pocket Crossword
-- [ ] Clusters and Sudoku
-- [ ] Spots and Weave
+- [x] Sudoku and Spots
+- [ ] Clusters and Weave (these need hand-written themes, so they wait for the admin page)
 - [ ] Admin page to preview, edit and schedule puzzles, including crossword clues
 - [ ] Archive of past puzzles
 - [ ] Optional sign-in through OIDC (Authelia, Authentik) behind a reverse proxy
