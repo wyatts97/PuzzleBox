@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { restFrom } from './rotation';
 import pocketWords from '../data/pocket-words.json';
 import {
 	answerFor,
@@ -7,6 +8,7 @@ import {
 	formatTime,
 	pocketBucket,
 	pocketScore,
+	pocketUses,
 	refreshPocketClues,
 	sharePocket,
 	slotsFor,
@@ -67,6 +69,22 @@ describe('real clues', () => {
 			const used = g.clues.map((c) => entryOf.get(answerFor(g.grid, c))!);
 			used.forEach((a, i) => used.slice(i + 1).forEach((b) => expect(clashes(a, b), `${a[0]} and ${b[0]}`).toBe(false)));
 		}
+	});
+	it('holds back recent answers and never repeats a grid', () => {
+		const used: [string, number][] = [];
+		let soon = 0;
+		for (let day = 0; day < 60; day++) {
+			const rest = restFrom(used, day);
+			const g = fillPocket({ entries: real, seed: `r${day}`, rest });
+			const keys = pocketUses(g.grid);
+			expect(keys).toEqual([...g.clues.map((c) => answerFor(g.grid, c)), g.grid]);
+			soon += keys.filter((k) => rest(k) <= 7).length;
+			used.push(...keys.map((k): [string, number] => [k, day]));
+		}
+		expect(soon).toBe(0);
+		const opts = { entries: real, seed: 'same' };
+		const first = fillPocket(opts).grid;
+		expect(fillPocket({ ...opts, rest: (k) => (k === first ? 9999 : Infinity) }).grid).not.toBe(first);
 	});
 	it('updates the clues of a stored puzzle and nothing else', () => {
 		const { clues, grid } = grids[0];

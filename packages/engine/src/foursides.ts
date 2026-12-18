@@ -5,9 +5,14 @@
  * the one before. Use every letter at least once, in as few words as you can.
  */
 import { cyrb53, rngFor, shuffle } from './rng';
+import { longestRested, neverUsed, type Rest } from './rotation';
 
 export const SIDES_MIN = 3;
 export const SIDES_PAR = 5;
+/** Days before the same twelve letters can come back. */
+const LETTERS_REST = 730;
+/** Days before a word can be part of the two-word solution again. */
+const WORD_REST = 180;
 
 export interface SidesSolution {
 	/** Four sides of three letters, clockwise from the top. */
@@ -112,22 +117,29 @@ export interface GenerateSidesOptions {
 	/** Everyday words to build the two-word solution from. */
 	seeds: readonly string[];
 	seed: string;
+	/** By solution word and by letters, as in `sidesUses`. */
+	rest?: Rest;
 	/** Fewest accepted words a board needs, so there's room to play. */
 	minWords?: number;
 }
 
+const lettersKey = (words: readonly string[]): string => [...new Set(words.join(''))].sort().join('');
+
+/** What a board uses up: its two-word solution and its twelve letters. */
+export const sidesUses = (sol: Pick<SidesSolution, 'pair'>): string[] => [...sol.pair, lettersKey(sol.pair)];
+
 export function generateSides(opts: GenerateSidesOptions): SidesSolution {
-	const { minWords = 60 } = opts;
+	const { minWords = 60, rest = neverUsed } = opts;
 	const rand = rngFor(opts.seed, 'sides');
 	const seeds = opts.seeds.filter(isSeedWord);
 	const byFirst = new Map<string, string[]>();
 	for (const w of seeds) byFirst.set(w[0], [...(byFirst.get(w[0]) ?? []), w]);
 
-	for (const first of shuffle(seeds, rand).slice(0, 4000)) {
-		const nexts = byFirst.get(first[first.length - 1]) ?? [];
-		for (const second of shuffle(nexts, rand).slice(0, 300)) {
+	for (const first of longestRested(seeds, (w) => w, rest, opts.seed).slice(0, 4000)) {
+		const nexts = (byFirst.get(first[first.length - 1]) ?? []).filter((w) => rest(w) >= WORD_REST);
+		for (const second of longestRested(nexts, (w) => w, rest, `${opts.seed}:${first}`).slice(0, 300)) {
 			const letters = [...new Set(first + second)];
-			if (letters.length !== 12) continue;
+			if (letters.length !== 12 || rest(lettersKey([first, second])) < LETTERS_REST) continue;
 			const sides = assignSides(letters, [first, second], rand);
 			if (!sides) continue;
 			const words = sidesWordsFor(opts.words, sides);

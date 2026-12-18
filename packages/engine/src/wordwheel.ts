@@ -4,6 +4,7 @@
  * all seven letters is a pangram and earns a bonus.
  */
 import { cyrb53, rngFor, shuffle } from './rng';
+import { longestRested, neverUsed, type Rest } from './rotation';
 
 export const WHEEL_MIN = 4;
 export const PANGRAM_BONUS = 5;
@@ -68,24 +69,31 @@ export interface GenerateWheelOptions {
 	/** Familiar words with exactly seven distinct letters, used to choose the letter set. */
 	pangrams: readonly string[];
 	seed: string;
+	/** By letters, as in `wheelKey`. A set of letters only comes back once every other one has been used. */
+	rest?: Rest;
 	minWords?: number;
 	maxWords?: number;
 }
 
+/** What marks a set of letters as used. The answers include a word with all seven, so they're enough to tell. */
+export const wheelKey = (words: readonly string[]): string => [...new Set(words.join(''))].sort().join('');
+
 export function generateWheel(opts: GenerateWheelOptions): WheelSolution {
-	const { minWords = 20, maxWords = 60 } = opts;
+	const { minWords = 20, maxWords = 60, rest = neverUsed } = opts;
 	const rand = rngFor(opts.seed, 'wheel');
 	const masks = opts.words.filter((w) => w.length >= WHEEL_MIN).map((w) => [w, letterMask(w)] as const);
 	const tried = new Set<number>();
 
-	for (const p of shuffle(opts.pangrams, rand)) {
+	for (const p of longestRested(opts.pangrams, (w) => wheelKey([w]), rest, opts.seed)) {
 		const set = letterMask(p);
 		if (tried.has(set)) continue;
 		tried.add(set);
 		const letters = [...new Set(p)];
+		const inSet = masks.filter(([, m]) => (m & ~set) === 0);
+		if (inSet.length < minWords) continue;
 		for (const center of shuffle(letters, rand)) {
 			const c = letterMask(center);
-			const words = masks.filter(([, m]) => (m & ~set) === 0 && (m & c) !== 0).map(([w]) => w);
+			const words = inSet.filter(([, m]) => (m & c) !== 0).map(([w]) => w);
 			if (words.length >= minWords && words.length <= maxWords) {
 				return {
 					center,

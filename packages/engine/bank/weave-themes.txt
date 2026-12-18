@@ -9,3 +9,325 @@
 #
 # After editing, run `npm run words`, which checks all of this. To add a batch and test
 # it in real grids first, use `npm run add-weave`.
+
+Picnic things: blanket, sandwich, lemonade, napkin, cooler, grapes, cookies, cheese, thermos, salad, fruit, crackers, pickles, plates | PICNICBASKET | Lunch on the lawn, ants not invited
+Snow day fun: sledding, skating, skiing, shovel, igloo, angel, cocoa, mittens, fort, slide, boots, scarf, icicle, flakes | SNOWEDIN | School's out, wrap up warm
+Laundry room: detergent, bleach, dryer, hamper, iron, hanger, basket, rinse, spin, soak, fold, starch, lint, stain, softener | WASHDAY | Where odd socks go missing
+Ways to say no: nope, never, refuse, decline, reject, deny, forbid, negative, pass, veto, rebuff, spurn | NOTHANKS | Turn it down
+Ways to say yes: sure, okay, agree, accept, approve, absolutely, certainly, indeed, gladly, confirm, permit, allow | SOUNDSGOOD | You're on board
+Ways to laugh: giggle, chuckle, cackle, snicker, guffaw, titter, chortle, snort, howl, roar, crow, hoot | COMICRELIEF | That's a funny one
+Ways to cry: weep, sniffle, wail, bawl, blubber, whimper, howl, mourn, snivel, lament, grieve, whine | CRYMEARIVER | Pass the tissues
+Ways to eat: chew, munch, nibble, gobble, devour, swallow, bite, gulp, scoff, slurp, feast, graze, dine, snack | TABLEMANNERS | Don't talk with your mouth full
+Ways to look: stare, gaze, peek, glance, peer, squint, watch, glimpse, ogle, gawk, view, behold, scan, observe | EYESPY | Something beginning with S
+Ways to cut: slice, chop, dice, carve, snip, trim, slash, shave, mince, shear, clip, hack, prune, sever | SHORTCUTS | Look sharp
+Ways to hold on: grasp, clutch, clasp, cling, squeeze, grab, seize, hold, clench, embrace, cuddle, hang | GETAGRIP | Don't let go
+Ways to throw: toss, pitch, hurl, fling, chuck, heave, sling, launch, flip, cast, project, bowl | FASTBALL | Give it some arm
+Ways to take a break: rest, pause, relax, recess, holiday, interval, vacation, siesta, weekend, breather, lull, leave, snooze | TIMEOUT | You've earned it
+Things that are small: tiny, little, petite, minute, mini, compact, teeny, slight, micro, dwarf, dinky, short | PINTSIZED | You might need a magnifying glass
+Things that are big: giant, huge, massive, enormous, vast, immense, colossal, jumbo, mammoth, gigantic, hefty, large, titanic | SUPERSIZED | You can't miss it
+Things that are old: ancient, antique, vintage, aged, elderly, relic, classic, fossil, retro, ruins, veteran, historic | GOLDENOLDIES | They've been around a while
+Things that are sharp: knife, razor, needle, thorn, blade, scissors, shark, cactus, talon, spike, dagger, tack, tooth, skewer | SHARPEDGES | Mind your fingers
+Things that are round: ball, coin, wheel, plate, globe, button, ring, pizza, marble, orange, clock, bubble, pancake, halo | INCIRCLES | Roll with it
+Things that are sticky: glue, honey, syrup, tape, toffee, molasses, paste, caramel, label, taffy, resin, sticker | STUCKFAST | It won't come off your fingers
+Things that are yellow: lemon, banana, canary, butter, mustard, custard, daffodil, sunflower, corn, duckling, taxi, cheese, yolk | MELLOWYELLOW | Sunny side up
+Things that are green: grass, emerald, lettuce, frog, pickle, cactus, jade, moss, clover, cucumber, shamrock, broccoli, avocado, leaf | GREENLIGHT | Go right ahead
+Things that are red: cherry, tomato, ruby, rose, strawberry, lobster, brick, ketchup, beet, cardinal, poppy, ladybug, cranberry | REDCARPET | Stop right there
+Things that are white: snow, milk, paper, pearl, cloud, salt, swan, sugar, flour, chalk, ivory, cotton, igloo, cream | WHITEOUT | Blank as a fresh page
+Things that are black: coal, raven, licorice, panther, tire, soot, tuxedo, shadow, night, olive, ebony, beetle, onyx | BLACKOUT | Dark as midnight
+Things that are orange: carrot, tangerine, apricot, tiger, salmon, marigold, papaya, mango, basketball, cheddar, satsuma, squash | PUMPKINPATCH | Between red and yellow
+Things that are pink: flamingo, bubblegum, salmon, piglet, peony, shrimp, lipstick, grapefruit, carnation, raspberry, tutu, tulip | ROSYCHEEKS | Pretty shade to blush
+Things that are brown: walnut, coffee, leather, acorn, toast, bear, gravy, cinnamon, sparrow, chestnut, caramel, bark | CHOCOLATEBAR | The shade of autumn
+Things that are loud: siren, thunder, drum, trumpet, alarm, cannon, whistle, concert, explosion, firework, engine, crowd, scream | NOISELEVEL | Turn it down, will you
+Things that are quiet: library, mouse, whisper, snowfall, shadow, museum, statue, butterfly, church, hush, peace, calm | SILENTNIGHT | Shh, not a peep
+Things with wings: eagle, plane, angel, butterfly, fairy, dragon, pigeon, beetle, theater, mansion, hospital, glider | WINGSPAN | Flap them and see
+Things with wheels: wagon, bicycle, skateboard, scooter, stroller, tractor, tricycle, suitcase, trolley, unicycle, carriage, truck, train | FREEWHEEL | Let them roll
+Things with teeth: comb, zipper, shark, gear, rake, piranha, crocodile, beaver, wolf, vampire, mouth, walrus | TOOTHFAIRY | Nothing to do with a dentist
+Things with a tail: kite, comet, monkey, lizard, plane, coin, mermaid, tuxedo, donkey, squirrel, beaver, peacock, tadpole | HAPPYTAILS | Wag it if you're pleased
+Things with buttons: shirt, remote, elevator, blazer, calculator, keyboard, coat, phone, snowman, cardigan, doorbell, microwave, accordion, teddy | BUTTONHOLE | Press here
+Things with pages: book, diary, magazine, novel, atlas, calendar, notebook, album, website, passport, dictionary, manual, journal, comic | PAGETURNER | Read all about it
+Things with keys: piano, keyboard, door, janitor, safe, typewriter, organ, flute, hotel, accordion, jailer, diary, trunk | LOCKANDKEY | Turn, tap or play them
+Things with handles: door, suitcase, bucket, kettle, umbrella, basket, shovel, drawer, teapot, hammer, broom, saucepan, briefcase | HANDLEIT | A firm grip helps
+Things with strings: guitar, kite, violin, puppet, harp, apron, balloon, banjo, cello, hoodie, beans, ukulele, teabag, racket | PULLSTRINGS | No attachments? Yes, attachments
+Things with lids: saucepan, kettle, trash, teapot, laptop, piano, cooler, casserole, yogurt, trunk, blender | KEEPALIDON | Pop it off the top
+Things with legs: table, chair, spider, pants, stool, octopus, desk, crab, ladder, tripod, lobster, insect, human, sofa, relay | LONGLEGS | Some have two, some have eight
+Things with points: pencil, arrow, star, needle, compass, game, triangle, dart, argument, anchor, antler, fork, crown, spear | POINTTAKEN | Get straight to it
+Things with bark or bite: poodle, terrier, birch, maple, mosquito, beagle, willow, snake, collie, piranha, redwood, tick | BARKINGMAD | Down, boy
+Superhero gear: cape, mask, shield, gadget, boots, sidekick, villain, lair, powers, costume, disguise, strength, flight, identity | SUPERHERO | Saving the day, in tights
+Detective story: clue, motive, alibi, suspect, witness, evidence, mystery, detective, culprit, weapon, sleuth, inspector, hunch, magnifier | CASECLOSED | The butler did it
+Spy story: agent, code, disguise, gadget, mission, briefcase, cipher, handler, double, cover, passport, dossier, traitor, wiretap | TOPSECRET | This message will self-destruct
+Ghost story: phantom, spirit, attic, creak, cobweb, spook, candle, graveyard, shadow, chill, shriek, mansion, specter | HAUNTEDHOUSE | Who goes bump in the night
+Western movie: sheriff, cowboy, saloon, outlaw, horse, lasso, duel, posse, saddle, stagecoach, desert, bandit, holster, ranch, spurs | WILDWEST | This town ain't big enough
+Pirate talk: ahoy, matey, booty, plunder, doubloon, cutlass, swab, scurvy, buccaneer, parrot, gangplank, treasure | WALKTHEPLANK | Avast, landlubber
+Wizard school: spell, potion, cauldron, cloak, broomstick, sorcerer, enchant, scroll, robe, riddle, charm, staff | MAGICWAND | Robes on, brooms ready
+Dragons and dungeons: dungeon, knight, treasure, quest, monster, tower, sword, armor, goblin, torch, maze, cave, shield, wizard | DRAGONSLAYER | Beware of what's below
+Mythical creatures: unicorn, dragon, mermaid, phoenix, griffin, centaur, troll, pixie, goblin, werewolf, giant, kraken, sphinx, yeti | MYTHORMAGIC | You won't find them in a zoo
+Ancient Egypt: pharaoh, mummy, sphinx, tomb, papyrus, scarab, desert, camel, obelisk, temple, scribe, dynasty, river | PYRAMIDSCHEME | Walk this way, sideways
+Ancient Rome: gladiator, emperor, legion, senator, chariot, forum, aqueduct, arena, centurion, villa, empire, mosaic, sandals | TOGAPARTY | When there, do as they do
+The Stone Age: mammoth, flint, spear, hunter, gatherer, fire, club, bone, tribe, painting, hide, boulder, tool | CAVEDWELLER | Before the wheel was invented
+In the jungle: monkey, tiger, vine, parrot, gorilla, swamp, canopy, toucan, python, jaguar, fern, orchid, safari, machete | JUNGLEGYM | It's a tangle out there
+In the desert: cactus, camel, dune, oasis, mirage, scorpion, lizard, nomad, caravan, coyote, tumbleweed, rattler, snake | DESERTHEAT | Bring lots of water
+In the Arctic: iceberg, seal, walrus, husky, tundra, glacier, igloo, parka, sled, reindeer, frost, narwhal, blizzard | POLAROPPOSITE | The top of the world
+In the forest: deer, moss, fern, mushroom, squirrel, acorn, trail, pine, stream, badger, cabin, bear, twig, leaves | FORESTFLOOR | Can you see it for the trees
+In the mountains: summit, peak, glacier, ridge, cliff, goat, climber, cabin, slope, valley, avalanche, snow, boulder, eagle, trail | MOUNTAINTOP | Climb every one
+In a swamp: alligator, reed, frog, heron, mosquito, moss, snake, cypress, turtle, marsh, leech, toad, crocodile | SWAMPTHING | It's bog standard
+On safari: lion, elephant, giraffe, zebra, hippo, rhino, leopard, cheetah, buffalo, ostrich, gazelle, warthog, hyena, antelope | SAFARIPARK | Keep your hands inside the jeep
+Australian animals: kangaroo, koala, wombat, platypus, dingo, wallaby, possum, echidna, crocodile, cockatoo, kookaburra, numbat | DOWNUNDER | G'day, mate
+Nocturnal animals: badger, hedgehog, raccoon, possum, moth, firefly, skunk, coyote, aardvark, lemur, porcupine, hamster, cricket | NIGHTSHIFT | They're just getting up
+Rodents and friends: mouse, hamster, gerbil, squirrel, beaver, chipmunk, porcupine, gopher, vole, lemming, marmot, muskrat, groundhog, chinchilla | RATRACE | Small, quick and whiskery
+Horse words: saddle, bridle, gallop, stable, mane, hoof, trot, pony, jockey, stallion, canter, reins, mare, stirrup, foal | HORSEPLAY | Giddy up
+Dog words: leash, collar, kennel, fetch, bark, biscuit, treat, growl, muzzle, whistle, basket, howl, breed | PUPPYLOVE | Man's best friend
+Cat words: whiskers, purr, litter, claws, kitten, tabby, meow, scratch, hiss, tail, mouser, pounce, calico | CATNAP | Nine lives and counting
+Beekeeping: honey, queen, drone, worker, swarm, nectar, pollen, colony, sting, smoker, flower, comb, veil | BEEHIVE | What's all the buzz about
+Chicken coop: rooster, henhouse, feather, peck, nest, chick, cluck, brood, scratch, yolk, grain, perch, scramble | RULETHEROOST | Which came first
+Garden pests: aphid, slug, snail, weed, beetle, mole, rabbit, mite, earwig, grub, whitefly, gopher, deer | GREENTHUMB | Not the guests you planted for
+Life cycle of a plant: seed, sprout, stem, leaf, root, flower, petal, pollen, fruit, shoot, bulb, blossom, wither, harvest | GROWYOUROWN | Just add water
+Parts of a flower or plant: stem, petal, leaf, stamen, pistil, sepal, thorn, pollen, seed, bulb, ovary, bark, twig, nectar | ROOTANDBRANCH | Botany class
+Parts of a tree: trunk, bark, leaf, root, bough, twig, crown, knot, ring, acorn, blossom, canopy, stump, cone | TREEHOUSE | Go out on a limb
+Spring: blossom, daffodil, lamb, shower, bunny, tulip, chick, puddle, bloom, robin, sunshine, march, nest, sprout | SPRINGCLEAN | New beginnings
+Summer: sunshine, beach, sandals, swimming, barbecue, vacation, camping, lemonade, august, picnic, heat, sprinkler | SUMMERBREAK | Long days, short sleeves
+Fall: pumpkin, harvest, acorn, sweater, rake, cider, scarecrow, hayride, orchard, squash, chestnut, bonfire, football | FALLINGLEAVES | Crunch underfoot
+Rainy day: umbrella, galoshes, puddle, drizzle, downpour, cloud, gutter, thunder, splash, storm, boots, shower, soggy, drench | RAINCHECK | Puddles ahead
+Stormy weather: thunder, lightning, hail, gale, rain, flood, squall, gust, cyclone, downpour, rumble, shelter, flash, siren | STORMCLOUD | Batten down, it's blowing in
+Sunny day: shades, lotion, beach, shadow, picnic, warmth, glare, parasol, lounger, garden, freckle, burn, glow, visor | SUNBATHER | Not a cloud up there
+In the bakery: bread, bagel, muffin, croissant, oven, dough, pastry, scone, brioche, roll, flour, strudel, apron, danish | BAKERSDOZEN | One extra for luck
+At the butcher: steak, sausage, bacon, chop, mince, ribs, brisket, sirloin, loin, cleaver, apron, roast, patty, veal | MEATCOUNTER | The choicest cuts
+At the deli: salami, pastrami, turkey, pickle, mustard, bagel, olive, provolone, baloney, coleslaw, sandwich, herring, knish, brisket | COLDCUTS | Take a number
+At the cinema: popcorn, screen, ticket, trailer, usher, aisle, soda, projector, sequel, credits, seat, candy, foyer | MOVIENIGHT | Phones off, please
+At the museum: statue, painting, dinosaur, curator, guide, fossil, ticket, gallery, relic, mummy, armor, sculpture, pottery, display, guard | ARTEXHIBIT | Please don't touch
+At the zoo: lion, monkey, penguin, giraffe, keeper, cage, reptile, zebra, panda, otter, seal, flamingo, feeding, elephant, tiger | ANIMALHOUSE | Please don't feed them
+At the library: shelf, book, novel, librarian, catalog, desk, atlas, borrow, stamp, reader, story, card, whisper, magazine, fine | QUIETPLEASE | It's all overdue
+At the post office: stamp, letter, parcel, envelope, postcard, address, package, scale, courier, delivery, postmark, carrier, counter, sort | INTHEMAIL | Neither snow nor rain
+At the bank: teller, vault, loan, deposit, check, cash, coins, safe, interest, account, credit, savings, guard, mortgage, withdraw | PIGGYBANK | It all adds up
+At the hairdresser: scissors, comb, mirror, shampoo, curler, dryer, trim, color, fringe, rinse, brush, perm, stylist, highlights, razor | SPLITENDS | Just a little off the back
+At the dentist: drill, filling, floss, crown, cavity, braces, plaque, molar, mirror, rinse, chair, enamel, retainer, gums, toothpaste | OPENWIDE | Say ahh
+At the optician: lens, glasses, frame, chart, pupil, contact, iris, bifocals, focus, monocle, vision, squint, retina, blink, spectacles | SECONDGLANCE | Can you read the bottom line
+At the hotel: lobby, suite, porter, minibar, towel, concierge, elevator, checkout, pillow, maid, bellhop, buffet, guest, balcony | ROOMSERVICE | Do not disturb
+At a restaurant: waiter, menu, napkin, chef, starter, dessert, bill, wine, host, kitchen, appetizer, reserve, special | TABLEFORTWO | Are you ready to order
+At the supermarket: cart, basket, checkout, aisle, cashier, coupon, bakery, produce, frozen, dairy, receipt, scanner, bargain, trolley, shelf | SHOPPINGLIST | Clean-up in row three
+At the garage: mechanic, wrench, engine, jack, brake, battery, exhaust, clutch, gasket, piston, rust, repair, grease | SPARETIRE | Pop the hood and sigh
+At the gas station: pump, nozzle, diesel, hose, tire, snacks, coffee, gallon, tank, attendant, squeegee, restroom, unleaded, receipt | FILLITUP | Regular or premium
+At the harbor: dock, crane, ferry, anchor, buoy, sailor, yacht, pier, lighthouse, tugboat, cargo, seagull, fishing, mooring, rope | SAFEHARBOR | Ships come and go
+At the bowling alley: strike, pins, lane, gutter, split, frame, shoes, ball, score, roll, league, turkey, bumper, arrow | SPARETIME | Right up your street
+At the skate park: ramp, wheels, trick, rail, grind, flip, bowl, skater, pipe, bearing, deck, truck, jump, elbow | ONBOARD | Drop in, if you dare
+At the pool: goggles, lifeguard, ladder, towel, splash, chlorine, float, swimsuit, lane, dive, snorkel, whistle, paddle, backstroke, slide | DEEPEND | No running, no diving
+At the gym class: whistle, relay, sneakers, shorts, jump, sweat, basketball, vault, locker, stretch, coach, sprint | CLIMBTHEROPE | Who'll get picked first
+At a wedding reception: toast, bouquet, speech, buffet, champagne, band, confetti, cake, guest, favor, tuxedo, table, bridesmaid, waltz | FIRSTDANCE | They've done it, let's party
+At a campfire: smoke, ember, story, guitar, kindling, flame, stick, spark, logs, song, blanket, crackle, cocoa, match | CAMPFIRE | Gather round and sing
+Kinds of cake: carrot, sponge, cheese, chocolate, coffee, angel, pound, fruit, marble, lemon, layer, wedding, velvet | PIECEOFCAKE | Easy as can be
+Kinds of pie: apple, cherry, pumpkin, pecan, lemon, peach, blueberry, chicken, custard, rhubarb, mince, cream, shepherd, strawberry | PIECRUST | Simple as three point one four
+Ice cream flavors: vanilla, chocolate, mint, strawberry, pistachio, caramel, coffee, banana, coconut, cookie, mango, cherry, fudge | DOUBLESCOOP | Cone or cup
+Ice cream toppings: sprinkles, fudge, caramel, nuts, cream, cookie, cherry, syrup, candy, brownie, banana, wafer, peanuts | SUNDAEBEST | Pile it high
+Candy: toffee, lollipop, caramel, licorice, gumdrop, chocolate, taffy, mint, fudge, nougat, jellybean, marzipan, truffle, sherbet | CANDYSTORE | Sweets for the sweet
+Soups: tomato, chicken, noodle, lentil, onion, mushroom, minestrone, chowder, pumpkin, barley, gazpacho, bisque, potato, broth | SOUPSPOON | It's on today's specials
+Salads and dressings: caesar, garden, potato, ranch, vinegar, honey, mustard, tuna, pasta, balsamic, fruit, chicken | SIDESALAD | Toss it
+Ways to cook potatoes: mashed, baked, roasted, fries, chips, hash, wedges, scalloped, boiled, salad, gratin, skins, tots, pancake, dumpling | HOTPOTATO | Spuds you like
+Japanese food: ramen, tempura, noodle, rice, miso, teriyaki, wasabi, tofu, seaweed, edamame, ginger, sake | SUSHIROLL | Chopsticks at the ready
+Indian food: naan, samosa, chutney, rice, lentil, korma, tandoori, turmeric, yogurt, chapati, cumin | CURRYFAVOR | Mild, medium or hot
+Tea time: kettle, saucer, biscuit, scone, teaspoon, honey, lemon, steep, chamomile, green, mint, sugar, milk, cake, herbal | CUPOFTEA | One lump or two
+Coffee words: bean, roast, espresso, latte, grinder, filter, cream, decaf, mocha, brew, barista, aroma, foam, sugar | COFFEEBREAK | Wake up and smell it
+Smoothie ingredients: banana, strawberry, yogurt, mango, spinach, kale, blueberry, honey, milk, peach, oats, avocado, pineapple, almond | BLENDITUP | Press the button and stand back
+Berries: strawberry, blueberry, raspberry, cranberry, blackberry, gooseberry, mulberry, elderberry, juniper, holly, currant | BERRYPICKING | Come home with purple fingers
+Citrus and sour things: lemon, lime, vinegar, grapefruit, pickle, rhubarb, yogurt, orange, tamarind, kumquat, tangerine, cranberry, sauerkraut, buttermilk | SOURPUSS | They'll make you pucker
+Spicy things: pepper, chili, ginger, mustard, salsa, curry, wasabi, paprika, cayenne, radish, kimchi, salami | HOTSTUFF | Have a glass of milk handy
+Things made from milk: cheese, butter, yogurt, cream, custard, pudding, whey, curds, fudge, latte, milkshake, ghee, sherbet | DAIRYFARM | Straight from the cow
+Things in a lunch box: sandwich, apple, juice, cookie, carrot, yogurt, crackers, raisins, pretzel, banana, cheese, napkin, celery, pudding, grapes | BROWNBAG | Trade you for your dessert
+Things in a fridge: milk, butter, eggs, cheese, yogurt, lettuce, leftovers, juice, ketchup, mustard, jelly, pickles, cream, magnet | KEEPITCOOL | Shut the door
+Things in a pantry: flour, sugar, rice, pasta, beans, cereal, vinegar, lentils, soup, crackers, honey, spices, oatmeal, raisins | WELLSTOCKED | A can for every occasion
+Kitchen verbs: stir, whisk, pour, knead, chop, grate, peel, slice, mash, sift, drain, blend, measure, sprinkle, garnish | COOKSCORNER | Follow the recipe
+Kitchen linens and tableware: plate, knife, spoon, napkin, glass, bowl, candle, saucer, goblet, coaster, platter, cutlery, tureen, doily | SETTHETABLE | Forks on the left
+Dishes to put food in: plate, bowl, saucer, platter, pitcher, glass, ramekin, casserole, skillet, teapot, gravy, tureen, ladle | DISHWASHER | Who's on drying duty
+Crunchy foods: carrot, celery, apple, chips, pretzel, cracker, cereal, popcorn, toast, peanut, granola, radish, lettuce | CRUNCHTIME | Loud enough to hear next door
+Things on toast: butter, honey, marmalade, cheese, avocado, beans, jelly, cinnamon, margarine, peanut, tomato, hummus, sardine | TOASTRACK | Pop up for breakfast
+Food that comes in a can: beans, soup, tuna, corn, soda, tomato, sardine, peach, peas, chili, pineapple, ravioli, salmon, spam, anchovy | TINOPENER | Keep the sharp lid away
+Barbecue: burger, sausage, charcoal, tongs, ribs, steak, smoke, skewer, marinade, apron, sauce, chicken, corn, patty, brisket | GRILLMASTER | Light the coals
+Thanksgiving table: turkey, stuffing, gravy, cranberry, pumpkin, corn, yams, pecan, potato, cornbread, family, squash, rolls, wishbone | GIVETHANKS | Save room for seconds
+Birthday party games: charades, limbo, balloon, musical, chairs, parcel, statues, bingo, twister, donkey, treasure, scavenger | PARTYTIME | Everyone gets a prize
+Playground: swing, slide, seesaw, sandbox, climber, tunnel, ladder, monkey, bars, carousel, hopscotch, marbles, tetherball, bench, chalk | RECESSBELL | Last one out is it
+Children's games: leapfrog, hopscotch, marbles, charades, jacks, kickball, checkers, jump, rope, hangman, conkers, pretend | HIDEANDSEEK | Ready or not
+Card games: poker, rummy, bridge, snap, solitaire, blackjack, hearts, whist, canasta, cribbage, euchre, spades, baccarat, pinochle | DECKOFCARDS | Read them and weep
+Card table words: shuffle, deal, joker, queen, jack, trump, flush, bluff, hand, trick, fold, dealer, suit, wild, ante | FULLHOUSE | Keep a straight face
+Chess words: knight, bishop, pawn, rook, queen, king, castle, board, opening, gambit, clock, capture, stalemate, resign, fork | CHECKMATE | It's your move
+Puzzles: crossword, jigsaw, riddle, maze, anagram, rebus, trivia, cipher, logic, clue, solve, hangman, acrostic | BRAINTEASER | Put your thinking cap on
+Magic show props: wand, rabbit, dove, cape, deck, scarf, coin, mirror, handcuffs, smoke, curtain, assistant, rope | SLEIGHTOFHAND | Is this your card
+Knitting: needle, wool, stitch, scarf, pattern, sweater, gauge, cable, mittens, skein, crochet, cast, ball, ribbing | KNITANDPURL | Grandma's good yarn
+Quilt and sewing words: quilt, needle, thread, fabric, square, pattern, border, seam, batting, cushion, scissors | PATCHWORK | A stitched-up story
+Painting words: canvas, brush, easel, palette, portrait, landscape, color, acrylic, watercolor, roller, primer, varnish, mural, gloss, sketch | FRESHPAINT | Don't lean on that
+Drawing words: pencil, sketch, shade, eraser, doodle, outline, paper, charcoal, crayon, cartoon, tracing, ruler, marker, scribble | DRAWALINE | Stay inside it if you can
+Pottery: clay, kiln, glaze, vase, bowl, slip, ceramic, spin, mold, fire, sculpt, coil, porcelain | POTTERYWHEEL | Throw one and keep it
+Crafts: glue, scissors, felt, ribbon, beads, stencil, origami, sequins, stapler, crochet, collage, yarn, sticker, pottery, buttons | ARTSANDCRAFTS | Glitter gets everywhere
+Paper things: envelope, napkin, receipt, ticket, card, magazine, plane, towel, notebook, origami, poster, wallpaper, label | PAPERTRAIL | Easily crumpled
+At the office: meeting, printer, desk, memo, deadline, boss, coffee, report, phone, email, cubicle, stapler, payroll, agenda, elevator | NINETOFIVE | Is it the weekend yet
+Job interview: resume, suit, handshake, salary, question, skills, manager, reference, nerves, career, answer, smile, offer, panel | DRESSTOIMPRESS | Where do you see yourself
+Money words: cash, coin, dollar, wallet, budget, credit, penny, bill, savings, wage, profit, purse, debt, nickel, quarter | SMALLCHANGE | It makes the world go round
+Coins and currency: dollar, euro, pound, penny, dime, nickel, peso, franc, rupee, shekel, ruble, quarter, rand | FOREIGNMONEY | Can you change this for me
+Sale signs: discount, clearance, coupon, special, half, price, deal, reduced, free, bonus, savings, offer, final, rebate | BARGAINBIN | Everything must go
+Bags and cases: purse, backpack, suitcase, satchel, tote, briefcase, duffel, clutch, pouch, wallet, rucksack, basket, sack, holdall, handbag | BAGFORLIFE | Carry on
+Makeup: lipstick, mascara, blush, eyeliner, powder, foundation, concealer, gloss, brush, rouge, mirror, polish, perfume | MAKEUP | Put on your best face
+At the spa: massage, sauna, facial, robe, steam, towel, manicure, pedicure, candle, lotion, bubbles, slippers, relax | PAMPERDAY | Cucumber slices on the eyes
+Bathroom cabinet: toothpaste, aspirin, bandage, razor, floss, lotion, tweezers, comb, deodorant, ointment, mouthwash, cotton, plaster | MEDICINECHEST | Behind the mirror
+Parts of a shirt or coat: collar, cuff, button, pocket, sleeve, lining, zipper, lapel, seam, hood, placket, label, yoke, belt | SHIRTTAILS | Dress the part
+Fashion show: model, runway, designer, dress, gown, makeup, spotlight, heels, stylist, trend, couture, sequins, glamour | CATWALK | Strike a pose
+Patterns on fabric: check, plaid, floral, polka, paisley, tartan, gingham, leopard, zigzag, pinstripe, argyle, camouflage, tweed | SPOTTHESTRIPE | Make it match
+Old-fashioned clothes: corset, bonnet, petticoat, bustle, cape, breeches, waistcoat, gloves, shawl, bloomers, girdle, tunic, cravat, spats, doublet | DRESSCODE | Straight out of grandma's trunk
+Baby things: bottle, diaper, crib, rattle, stroller, blanket, pacifier, cradle, booties, lullaby, mobile, monitor, powder | BABYSTEPS | Sleepless nights ahead
+Around the fireplace: mantel, chimney, poker, grate, ember, logs, stocking, flame, bellows, smoke, coal, kindling, screen, soot | HOMEANDHEARTH | Pull up a chair
+Living room things: sofa, television, cushion, lamp, bookcase, armchair, curtain, painting, fireplace, blanket, coaster, vase, speaker | COUCHPOTATO | Where's the remote
+Parts of a house: roof, wall, window, door, chimney, attic, floor, ceiling, porch, garage, gutter, basement, stairs, hallway, foundation | HOUSEPROUD | No place like it
+Cleaning supplies: broom, bucket, sponge, duster, bleach, vacuum, polish, gloves, soap, brush, detergent, scrubber, dustpan | CLEANSWEEP | Dirt doesn't stand a chance
+Moving house: boxes, tape, truck, lease, keys, bubble, wrap, furniture, label, neighbor, unpack, mortgage, mover, storage | MOVINGVAN | Lift with your knees
+Building site: crane, cement, brick, digger, scaffold, girder, ladder, plumber, concrete, bulldozer, gravel, welder, foreman, blueprint, mixer | HARDHATAREA | Mind your head
+Building materials: cement, timber, steel, glass, stone, concrete, plaster, tile, slate, marble, gravel, copper, lumber, granite, plywood | BRICKBYBRICK | What your walls are up to
+Plumbing: pipe, faucet, sink, toilet, plunger, valve, leak, wrench, washer, boiler, sewer, clog, shower, tank, drip | DOWNTHEDRAIN | Call before it floods
+Electrician's words: fuse, wire, plug, socket, switch, voltage, current, circuit, cable, outlet, battery, breaker, bulb, spark, meter | POWERCUT | Who turned the lights off
+In the workshop: hammer, drill, vise, bench, sawdust, chisel, sandpaper, plane, clamp, timber, pliers, toolbox, varnish, goggles, nails | DOITYOURSELF | Measure twice
+Hiking: trail, boots, compass, backpack, summit, water, pole, ridge, blister, socks, scenery, canteen, valley, marker | TAKEAHIKE | One foot after another
+Fishing: hook, line, bait, reel, worm, tackle, lure, float, sinker, trout, angler, waders, cast | GONEFISHING | It was this big, honest
+Sailing words: mast, anchor, rudder, knot, deck, hull, tiller, breeze, rigging, boom, tack, buoy, yacht, skipper, harbor | PLAINSAILING | Catch the wind
+Surfing: wave, board, wetsuit, beach, paddle, tide, swell, leash, barrel, sand, break, lagoon, balance, shark | SURFSUP | Hang ten
+Scuba diving: mask, fins, tank, snorkel, reef, bubbles, wreck, wetsuit, coral, oxygen, shark, depth, treasure, regulator | DEEPSEADIVER | Sixty feet and still going
+Lifeguard on duty: whistle, tower, rescue, float, current, swimmer, sunscreen, tide, buoy, shorts, umbrella, jellyfish, binoculars, wave | BEACHPATROL | Swim between the flags
+Skiing words: poles, goggles, lift, lodge, powder, slalom, helmet, mogul, chalet, boots, mountain, jump, gloves, avalanche, resort | SKISLOPE | It's all downhill from here
+Ice skating: blade, spin, glide, lace, hockey, figure, jump, twirl, frozen, pond, puck, helmet, scarf, fall | SKATINGRINK | Hold on to the side
+Ice hockey: stick, goalie, rink, skates, mask, penalty, slap, check, helmet, period, winger, referee, assist | POWERPLAY | Drop the puck
+Basketball words: hoop, dribble, rebound, court, foul, guard, jersey, layup, forward, center, jumper, pivot, steal, buzzer, assist | SLAMDUNK | Nothing but net
+Football words: quarter, tackle, huddle, helmet, punt, fumble, blitz, kicker, field, goal, center, lineman, safety, sack, pass | TOUCHDOWN | Hut, hut, hike
+Boxing words: glove, ring, hook, round, referee, uppercut, corner, robe, canvas, champion, punch, belt, bell, footwork | KNOCKOUT | Seconds out
+Running a race: sprint, finish, medal, sneakers, pace, water, stretch, hurdle, relay, baton, track, sweat, stopwatch, stamina, starter | MARATHONRUN | Twenty six miles and a bit
+Gymnastics: vault, somersault, leotard, tumble, handstand, rings, chalk, cartwheel, flip, splits, ribbon, dismount, trampoline | BALANCEBEAM | Bend over backwards
+Ballet: tutu, slipper, leap, pirouette, dancer, tights, stage, barre, twirl, leotard, arabesque, orchestra, nutcracker | SWANLAKE | On your toes
+Yoga: cobra, lotus, warrior, plank, tree, stretch, balance, bridge, pose, calm, dolphin, pigeon, mountain, meditate, crow | YOGAMAT | Breathe in, breathe out
+Wrestling: ring, belt, mask, throw, hold, slam, referee, spandex, champion, grapple, villain, ropes, headlock | TAGTEAM | Pinned for three
+Archery and darts: arrow, quiver, target, dart, board, feather, string, score, double, treble, archer, flight, shaft, longbow | BULLSEYE | Aim for the middle
+Awards: trophy, medal, ribbon, plaque, crown, rosette, badge, title, honor, bronze, silver, laurel, statuette | PRIZEWINNER | I'd like to thank my agent
+School room: teacher, desk, chalk, pupil, lesson, homework, blackboard, ruler, textbook, eraser, locker, recess, detention, crayon, report | BACKTOSCHOOL | Who threw that
+College words: lecture, campus, dorm, professor, essay, exam, thesis, major, diploma, library, tuition, graduate, semester, tutor | COLLEGEDEGREE | Pulling an all-nighter
+Math words: divide, multiply, fraction, decimal, equation, algebra, product, percent, angle, number, formula, graph, minus, subtract | ADDITUP | Show your working
+Geometry: triangle, circle, radius, diameter, parallel, vertex, area, volume, degree, compass, protractor, ruler, polygon, hexagon, cube | RIGHTANGLE | It's all in the proof
+Number words: three, four, five, seven, eight, nine, eleven, twelve, twenty, thirty, hundred, thousand, million, zero, dozen | BYTHENUMBERS | Count on these
+Science lab: beaker, microscope, flask, burner, chemical, pipette, acid, experiment, goggles, magnet, sample, formula, scale, reaction | TESTTUBE | Don't mix these at home
+Physics words: gravity, force, energy, mass, speed, friction, magnet, atom, velocity, particle, quantum, inertia, wave, pressure | LAWOFMOTION | What goes up
+Biology words: cell, gene, species, organ, tissue, nucleus, enzyme, protein, habitat, mammal, evolution, bacteria, blood, reptile | LIVINGTHINGS | It's a matter of life
+Geography words: equator, continent, river, mountain, island, border, capital, ocean, desert, climate, latitude, compass, atlas, volcano | AROUNDTHEGLOBE | X marks nothing here
+Volcano words: magma, crater, eruption, smoke, dormant, molten, rock, steam, explode, vent, mountain, pumice, cinder | LAVAFLOW | Best seen from a distance
+Grammar: noun, verb, adjective, adverb, pronoun, sentence, clause, plural, tense, article, comma, subject, object, prefix, syllable | PARTSOFSPEECH | Mind your language
+Poetry: rhyme, verse, sonnet, haiku, stanza, meter, limerick, ballad, couplet, metaphor, epic, rhythm, simile | POETICLICENSE | Roses are red
+Types of book: novel, mystery, romance, thriller, biography, cookbook, atlas, dictionary, memoir, fantasy, poetry, textbook, comic, anthology | BOOKCLUB | Something for the nightstand
+Newspaper words: headline, editor, reporter, column, cartoon, crossword, article, journalist, deadline, print, obituary, weather, sports, caption, scoop | FRONTPAGE | Extra, extra
+TV shows: drama, comedy, news, quiz, cartoon, reality, weather, sports, soap, sitcom, western, mystery, variety, pilot | CHANNELSURFING | Nothing on, as usual
+News broadcast: anchor, reporter, headline, weather, camera, interview, live, studio, traffic, bulletin, sports, report, satellite, microphone, desk | BREAKINGNEWS | We interrupt this program
+Radio: antenna, station, tuner, static, signal, broadcast, music, volume, frequency, podcast, request, jingle, speaker, presenter, traffic | ONTHEAIR | Don't touch that dial
+Rock band: guitar, drummer, singer, amplifier, bass, tour, encore, album, concert, lyrics, microphone, roadie, stage, solo | ROCKANDROLL | Turn it up to eleven
+Types of music: jazz, blues, country, opera, classical, reggae, disco, folk, rock, techno, gospel, soul, punk, metal, swing | FACETHEMUSIC | One for every mood
+Percussion: cymbal, bongo, tambourine, triangle, maracas, gong, xylophone, snare, timpani, castanets, cowbell, marimba, bells, shaker, sticks | DRUMROLL | Hit it
+Singing voices: soprano, alto, tenor, bass, baritone, choir, solo, croon, yodel, chorus, duet, harmony, falsetto, warble | SINGALONG | Do re mi
+Karaoke night: singer, lyrics, duet, stage, screen, ballad, crowd, applause, chorus, machine, queue, pitch, cheer, confidence | OPENMIC | Who picked this song
+On the dance floor: twist, shimmy, spin, twirl, shuffle, groove, sway, slide, stomp, kick, jive, bounce, hustle, moonwalk | DANCEFEVER | Show us your moves
+Social media: post, share, comment, follower, hashtag, selfie, profile, friend, video, story, feed, emoji, meme, tweet | GOINGVIRAL | Like and follow
+On your phone: camera, text, alarm, contacts, calendar, battery, screen, email, music, games, weather, charger, voicemail, maps, photos | SPEEDDIAL | Put it down at dinner
+Internet words: browser, website, email, search, link, password, server, router, download, upload, blog, cookie, domain, spam, wireless | WORLDWIDEWEB | Try turning it off and on
+Computer trouble: virus, crash, error, freeze, glitch, hacker, spam, backup, reboot, password, popup, malware, update | BLUESCREEN | Have you tried restarting it
+Video games: level, player, controller, console, score, boss, arcade, avatar, joystick, power, lives, bonus, quest, pixel, cheat | GAMEOVER | Insert coin to continue
+Robots: android, circuit, metal, sensor, battery, program, machine, antenna, laser, gear, cyborg, drone, wires, factory, beep | ROBOTDANCE | Does not compute
+Time machine: past, future, history, portal, clock, century, dinosaur, paradox, machine, travel, present, dial, inventor, lever | BACKINTIME | See you yesterday
+Clock and watch words: hand, face, tick, alarm, chime, gear, dial, hour, minute, second, pendulum, cuckoo, spring, strap, digital | CLOCKWORK | Wind it up
+Times of day: dawn, dusk, sunrise, sunset, midnight, evening, afternoon, twilight, bedtime, lunchtime, daybreak, breakfast, sundown, teatime | AROUNDTHECLOCK | Morning, noon and so on
+Morning routine: alarm, shower, breakfast, coffee, toothbrush, stretch, yawn, dress, commute, shave, mirror, sunrise, toast, snooze, makeup | RISEANDSHINE | Five more minutes
+Commuting: traffic, train, subway, ticket, delay, crowd, platform, carpool, highway, bicycle, horn, taxi, transfer | RUSHHOUR | Stuck here with everyone else
+On the road: highway, motel, diner, snacks, playlist, suitcase, traffic, bridge, detour, rest, luggage, billboard, sign | ROADTRIP | Are we nearly there yet
+Road signs: stop, yield, merge, detour, school, speed, limit, crossing, exit, slippery, curve, parking, dead, closed, caution | SIGNPOST | Keep your eyes open, driver
+Driving verbs: steer, brake, park, reverse, signal, accelerate, turn, merge, honk, overtake, swerve, speed, shift, yield, stall | BEHINDTHEWHEEL | Both hands, please
+Types of car: sedan, coupe, minivan, hatchback, wagon, hybrid, jeep, limousine, taxi, sports, electric, pickup, roadster, racer, buggy | CARPOOL | Which one's yours
+Types of road: avenue, lane, highway, alley, boulevard, drive, freeway, turnpike, parkway, crescent, track, bypass, path, causeway | STREETSMART | Pick a way to go
+Emergency services: ambulance, siren, police, fireman, paramedic, rescue, hydrant, stretcher, helicopter, ladder, hose, badge, oxygen, radio | FIRSTRESPONDER | Flashing lights, pull over
+Fire station: hose, ladder, helmet, engine, siren, hydrant, smoke, alarm, boots, rescue, bell, dalmatian, flames, truck | FIREDRILL | Slide down the pole
+Police station: badge, siren, handcuffs, detective, sergeant, patrol, whistle, cell, warrant, clue, statement, uniform, cruiser, officer | UNDERARREST | Anything you say may be used
+In court: judge, jury, lawyer, witness, gavel, verdict, trial, evidence, oath, bailiff, defendant, objection, appeal, robe, guilty | ORDERINCOURT | All rise
+Air travel words: pilot, cabin, runway, luggage, steward, cockpit, landing, tray, turbulence, altitude, wing, boarding, snack, headset, aisle | WINDOWSEAT | Please fasten your belts
+Packing a suitcase: socks, toothbrush, passport, shirt, swimsuit, sandals, charger, pajamas, sunscreen, camera, razor, underwear, book, adapter, shorts | TRAVELLIGHT | Sit on it until it shuts
+Vacation types: cruise, camping, safari, beach, skiing, resort, honeymoon, city, hiking, road, sailing, tour, adventure, backpack | AWAYWEGO | Out of the office
+On a cruise: deck, cabin, captain, port, pool, casino, buffet, ocean, porthole, excursion, lifeboat, sunset, steward, anchor, gangway | ALLATSEA | Dress for dinner, then bingo
+City sights: taxi, skyscraper, subway, park, traffic, museum, bridge, statue, theater, market, crowd, pigeon, tourist, plaza, billboard | CITYSLICKER | It never sleeps
+In the countryside: meadow, barn, fence, tractor, stream, hedge, sheep, cottage, village, haystack, orchard, field, stile, pasture | COUNTRYLANE | Fresh air and far away
+Castle life: throne, crown, knight, jester, feast, banquet, moat, tower, servant, prince, princess, dungeon, minstrel, royal, joust | KINGANDQUEEN | Pull up the drawbridge
+Royal things: crown, throne, scepter, castle, robe, jewels, prince, duke, carriage, curtsy, palace, guard, regal, duchess, banquet | ROYALFLUSH | Fit for a monarch
+Fairy tale objects: mirror, apple, beanstalk, spindle, wand, pumpkin, porridge, cottage, basket, crown, lamp, tower, frog, carpet | GLASSSLIPPER | And what big teeth you have
+Nursery rhyme words: spider, lamb, fiddle, cradle, mitten, bucket, spoon, moon, mice, shoe, garden, pail, star | MOTHERGOOSE | Up above the world so high
+Toys from the past: marbles, jacks, kite, puppet, teddy, whistle, blocks, spinner, soldier, doll, rocker, slinky, hoop, tops, puzzle | TOYCHEST | Before screens came along
+Stuffed animals: bunny, elephant, penguin, unicorn, monkey, tiger, kitten, puppy, lamb, dolphin, panda, dinosaur, turtle, giraffe, koala | TEDDYBEARS | Squeeze them tight
+Puppets and clowns: juggler, mask, balloon, nose, mime, puppet, jester, unicycle, makeup, trick, stilts, horn, giggle | CLOWNAROUND | Laugh, and I'll squirt you
+Carnival food and games: popcorn, pretzel, prize, ring, balloon, goldfish, darts, ticket, lemonade, candy, raffle, funnel, teddy | FAIRGROUND | Three throws for a dollar
+Holiday baking: sugar, icing, cinnamon, dough, sprinkles, nutmeg, flour, butter, tray, oven, shortbread, fruitcake, molasses, vanilla | COOKIECUTTER | The kitchen smells wonderful
+New Year's Eve: countdown, champagne, midnight, confetti, kiss, party, toast, firework, calendar, resolve, balloon, streamer, cheer | HAPPYNEWYEAR | Ten, nine, eight
+Valentine's Day: heart, cupid, chocolate, rose, card, kiss, date, romance, sweet, bouquet, crush, candle, darling, arrow, poem | LOVELETTER | Roses, violets and you
+Love words: adore, cherish, darling, romance, passion, crush, devotion, embrace, honey, kiss, sweetheart, fond, smitten, tender | TRUELOVE | Head over heels
+Gift giving: ribbon, paper, present, card, surprise, tissue, birthday, tape, label, package, thanks, receipt, bows, scissors | GIFTWRAPPED | You shouldn't have
+Retirement: pension, garden, travel, golf, watch, relax, cruise, hobby, savings, crossword, leisure, fishing, knitting, freedom | GOLDENYEARS | No more alarm clocks
+Hobbies: knitting, painting, reading, gardening, baking, fishing, chess, pottery, cycling, hiking, dancing, origami, singing, sewing, yoga | SPAREHOURS | What do you do for fun
+Performers: actor, singer, dancer, juggler, magician, comedian, acrobat, clown, mime, musician, puppeteer, busker, diva, poet | SHOWTIME | The spotlight's on them
+People in charge: boss, manager, chief, captain, director, president, principal, coach, mayor, general, leader, queen, foreman, editor | BIGCHEESE | Because they say so
+People who help: nurse, teacher, doctor, fireman, tutor, volunteer, neighbor, guide, carer, mentor, friend, counselor, janitor, assistant, coach | LENDAHAND | What would we do without them
+People who build and fix: plumber, carpenter, mechanic, welder, roofer, joiner, builder, painter, glazier, locksmith, tiler, mason, engineer, cobbler | HANDYMAN | Call them when it breaks
+Bygone jobs: blacksmith, cobbler, cooper, thatcher, milkman, squire, scribe, minstrel, weaver, miller, tanner, chimney, alchemist, jester | ODDJOBS | You won't see these advertised
+Farm jobs: plow, harvest, milk, plant, shear, feed, herd, fence, weed, rake, bale, groom, fertilize, water | FARMHAND | Up with the rooster
+Military ranks and words: captain, major, general, sergeant, private, corporal, salute, march, barracks, uniform, colonel, medal, parade, admiral, troop | ATEASE | Attention, left, right
+Feeling happy: joyful, cheerful, glad, merry, jolly, elated, content, pleased, thrilled, delighted, sunny, ecstatic, gleeful, blissful | HAPPYFEET | On cloud nine
+Feeling sad: gloomy, unhappy, tearful, glum, upset, lonely, miserable, sorry, melancholy, mournful, somber, forlorn | FEELINGBLUE | Down in the dumps
+Feeling angry: furious, cross, livid, irate, annoyed, fuming, enraged, seething, outraged, grumpy, steaming, heated, bitter, incensed | HOPPINGMAD | Count to ten first
+Feeling tired: sleepy, weary, drowsy, exhausted, drained, yawning, bushed, beat, worn, pooped, groggy, fatigued, drooping, spent | HITTHEHAY | Can hardly keep them open
+Feeling scared: afraid, terrified, nervous, petrified, spooked, anxious, shaking, frightened, alarmed, trembling, timid, startled, panicky, jumpy | GOOSEBUMPS | Don't look behind you
+Feeling surprised: shocked, amazed, stunned, astonished, startled, speechless, astounded, awed, floored, dazed, staggered, bewildered | JAWDROP | Didn't see that coming
+Brave words: bold, fearless, daring, heroic, valiant, plucky, gallant, gutsy, spirited, dashing, intrepid, gritty, hardy | LIONHEART | Fortune favors them
+Clever words: bright, brainy, genius, wise, witty, sharp, gifted, shrewd, brilliant, quick, canny, astute, learned, sage, cunning | SMARTYPANTS | Top of the class
+Silly words: goofy, wacky, zany, foolish, absurd, crazy, ridiculous, loony, nutty, daffy, bonkers, kooky, clownish, batty | SILLYBILLY | Don't be daft
+Being lazy: lounge, idle, slouch, loaf, snooze, dawdle, laze, loiter, slack, recline, sprawl, dally, doze, potter, linger | LAZYBONES | Maybe tomorrow
+Nice things to call someone: honey, darling, sweetheart, angel, sugar, dear, buttercup, sunshine, treasure, beloved, pumpkin, precious, cupcake, petal | PETNAMES | Sweet nothings
+Words for friend: buddy, chum, mate, comrade, companion, crony, confidant, amigo, partner, ally, sidekick, neighbor, classmate, playmate, teammate | BESTFRIEND | Through thick and thin
+Groups of animals: flock, pack, pride, swarm, school, gaggle, colony, litter, brood, troop, shoal, murder, covey, drove | HERDMENTALITY | One's company, this is more
+Animal sounds: bark, meow, quack, growl, squeak, chirp, hiss, bleat, neigh, oink, roar, squawk, cluck, howl, croak | ANIMALNOISES | Old MacDonald knew them all
+Sounds of a kitchen: sizzle, bubble, whistle, clatter, clink, drip, hiss, chop, simmer, ding, splash, scrape, gurgle, slurp, whir | KITCHENNOISE | Listen, something's cooking
+Sound effects: bang, crash, whoosh, splat, thud, zoom, clang, crunch, wham, smash, buzz, clatter, thump | BOOMBOX | Straight from the comic book
+Water verbs: drip, splash, pour, trickle, gush, spray, flood, stream, leak, ripple, squirt, dribble, swirl, soak, surge | GOWITHTHEFLOW | Make waves
+Wind words: breeze, gust, gale, draft, hurricane, zephyr, blow, squall, tornado, whistle, chime, kite, blast, flurry, cyclone | SECONDWIND | Hold on to your hat
+Fire words: flame, spark, ember, blaze, smoke, burn, torch, match, scorch, inferno, heat, kindle, flicker, glow | PLAYWITHFIRE | Stand well back
+Light verbs: shine, glow, sparkle, twinkle, glitter, flash, flicker, gleam, glimmer, shimmer, dazzle, beam, blaze, glint | BRIGHTSPARK | Turn it on
+Movement of animals: gallop, slither, waddle, crawl, swoop, trot, pounce, flutter, scurry, prowl, swim, leap, glide, scamper | ONTHEMOVE | Creatures get about like so
+Moving up or down: climb, rise, drop, fall, soar, descend, ascend, sink, plunge, scale, mount, dive, tumble, hoist, lower | UPSANDDOWNS | Elevator not needed
+Ways to fix something: mend, repair, patch, glue, tape, restore, renew, rebuild, weld, solder, darn, replace, service, adjust, overhaul | FIXITUP | Good as new
+Ways to break something: smash, shatter, snap, crack, crush, split, crumble, fracture, burst, chip, wreck, splinter, demolish, destroy | BUTTERFINGERS | Oops
+Ways to hide: bury, conceal, mask, disguise, camouflage, duck, crouch, lurk, stash, veil, shelter, cloak, secrete, vanish | UNDERCOVER | You'll never find me
+Ways to speak softly: whisper, murmur, mumble, mutter, breathe, sigh, purr, hint, confide, undertone, croon, soothe | HUSHHUSH | Just between you and me
+Ways to ask: plead, inquire, request, question, query, demand, quiz, invite, appeal, implore, petition, propose, wonder | ASKAWAY | Got a minute
+Ways to think: ponder, reflect, consider, wonder, imagine, reason, muse, dream, study, guess, believe, suppose, reckon, recall | DEEPTHOUGHT | A penny for them
+Ways to win: triumph, conquer, defeat, beat, succeed, prevail, champion, outscore, victory, score, crush, trounce, outdo, finish | WINNINGSTREAK | Second place is first loser
+Beginnings: launch, begin, open, dawn, birth, origin, kickoff, debut, introduce, opening, genesis, prologue, first, onset, commence | STARTINGLINE | On your marks
+Endings: finish, close, conclude, stop, last, curtain, goodbye, epilogue, finale, complete, sunset, halt, cease, expire | THEFINALWORD | That's all, folks
+Ways to say hello: howdy, greetings, welcome, aloha, hello, hiya, salute, wave, handshake, curtsy, ciao | GOODMORNING | Nice to see you
+Ways to say goodbye: farewell, adieu, later, cheers, cheerio, depart, ciao, leave, goodnight, wave, sayonara, godspeed | SOLONG | Parting is such sweet sorrow
+Words of praise: bravo, super, excellent, great, terrific, perfect, awesome, brilliant, splendid, superb, wonderful, fantastic, marvelous, amazing | WELLDONE | Give yourself a pat on the back
+Things you turn: page, knob, wheel, corner, tables, dial, steak, handle, crank, faucet, screw, pancake, heel, mattress | TURNAROUND | One good one deserves another
+Things you can break: glass, promise, record, window, heart, habit, news, bread, code, rule, silence, vase, bone, curse | LUCKYBREAK | Handle with care
+Things you catch: ball, train, cold, fish, thief, wave, butterfly, breath, flight, glimpse, bouquet, mouse, rumor | GOODCATCH | Keep your hands ready
+Things you open: door, window, present, letter, umbrella, bottle, mouth, book, curtain, account, envelope, parachute, wallet | OPENSESAME | Say the magic words
+Things you plug in: toaster, lamp, charger, kettle, vacuum, television, computer, blender, hairdryer, speaker, fridge, heater, printer, guitar, microwave | PLUGGEDIN | Not working? Check the wall
+Things you can climb: ladder, tree, mountain, rope, fence, wall, steps, cliff, vine, hill, tower, beanstalk, trellis, scaffold | STAIRMASTER | Don't look down
+Things you fold: napkin, towel, laundry, paper, blanket, shirt, letter, umbrella, chair, arms, sheet, origami, stroller, tent | FOLDINHALF | Crease along the dotted line
+Things you can ride: bicycle, horse, scooter, train, camel, elephant, carousel, wave, donkey, motorcycle, coaster, elevator, pony, escalator | SADDLEUP | Hold on tight and steer
+Things you peel: banana, orange, potato, sticker, onion, carrot, label, shrimp, grape, paint, mango, apple, garlic, wallpaper | PEELBACK | Beauty's only this deep
+Things you pour: milk, coffee, syrup, gravy, juice, concrete, cereal, wine, batter, lemonade, water, custard, sauce, cream | POURITON | Say when
+Things that melt: butter, candle, chocolate, snowman, cheese, icicle, glacier, sundae, igloo, sherbet, margarine | MELTINGPOT | Too hot to handle
+Things that stretch: elastic, rubber, spandex, taffy, slingshot, leggings, balloon, dough, muscle, limousine, bungee, sock | STRETCHOUT | There's some give in them
+Things that grow: hair, plant, child, tree, nail, beard, city, crystal, garden, mold, puppy, business, grass, appetite, family | GROWTHSPURT | Up and up they go
+Things that shine: diamond, mirror, star, chrome, gold, silver, polish, trophy, sequin, jewel, foil, crystal, glitter, satin, coin | SHINYTHINGS | Magpies can't resist
+Things that bounce: ball, kangaroo, trampoline, check, spring, rabbit, pogo, rubber, echo, castle, balloon, frog, curls | BOUNCINGBACK | Boing
+Things that swing: pendulum, hammock, gate, monkey, door, golf, trapeze, hinge, jazz, mood, vine, racket, lantern | SWINGTIME | To and fro
+Things that leak: faucet, roof, pipe, boat, secret, bottle, tire, diaper, hose, battery, radiator, bucket, balloon, shower | DRIPDRY | Better call someone about that
+Things that come in pairs: shoes, gloves, socks, earrings, twins, scissors, glasses, wings, pants, skates, mittens, boots, chopsticks, dice, tweezers | TWOBYTWO | Where's the other one
+Things in a set: drum, chess, luggage, cards, dishes, tennis, knives, train, tools, dominoes, stamps, tires, trilogy | COMPLETESET | Collect them all
+Things with rings: planet, phone, bell, tree, circus, finger, bride, binder, alarm, shower, boxing, onion, doorbell, bathtub | RINGLEADER | Ding ding or round and round
+Lucky things: horseshoe, clover, penny, rabbit, seven, wishbone, ladybug, dice, rainbow, star, cricket, acorn, coin, amulet | LUCKYCHARM | Fingers crossed
+Unlucky things: ladder, mirror, umbrella, thirteen, magpie, curse, salt, jinx, crack, albatross, raven, omen | BADLUCK | Better touch wood
+Secrets and codes: cipher, password, whisper, hidden, morse, message, symbol, private, clue, decode, encrypt, riddle, signal, vault, invisible | SECRETCODE | Don't tell a soul
+Dreams: sleep, pillow, nightmare, flying, falling, fantasy, snore, vision, lullaby, imagine, blanket, yawn, wish, slumber | SWEETDREAMS | See you in the morning
+Crime caper: robber, vault, getaway, mask, safe, alarm, loot, driver, plan, crook, tunnel, guard, blueprint, gloves, thief | BANKHEIST | Nobody move
+Pets' needs: leash, cage, litter, collar, treats, aquarium, brush, bowl, kennel, hamster, seed, toys, puppy, carrier | PETSHOP | How much is that doggy
+Bird parts and things: beak, wing, feather, nest, talon, tail, crest, perch, claw, plumage, flock, cage, gizzard, down | BIRDSEYEVIEW | High above it all

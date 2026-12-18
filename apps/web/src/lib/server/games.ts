@@ -17,6 +17,7 @@ import {
 	fillPocket,
 	fiverScore,
 	pocketScore,
+	pocketUses,
 	refreshPocketClues,
 	toPocketPublic,
 	verifyPocket,
@@ -27,6 +28,7 @@ import {
 	replayFiver,
 	sealWord,
 	sidesScore,
+	sidesUses,
 	type SidesSolution,
 	toSidesPublic,
 	toWheelPublic,
@@ -34,6 +36,7 @@ import {
 	verifyWheel,
 	wheelBonus,
 	wheelHash,
+	wheelKey,
 	widenSides,
 	generateSudoku,
 	SUDOKU_LEVELS,
@@ -108,8 +111,9 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 
 	wordwheel: {
 		updatable: true,
-		build(date, secret) {
-			const sol = generateWheel({ words: wheelWords, pangrams: wheelPangrams, seed: `${secret}:${date}` });
+		uses: (solution) => [wheelKey(solution.words)],
+		build(date, secret, rest) {
+			const sol = generateWheel({ words: wheelWords, pangrams: wheelPangrams, seed: `${secret}:${date}`, rest });
 			const bonus = wheelBonus(dictionary, sol);
 			return { public: { ...toWheelPublic(sol, date, bonus) }, solution: { words: sol.words, bonus } };
 		},
@@ -126,8 +130,9 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 	foursides: {
 		// Submitted once, when solved; players can undo words freely before that.
 		updatable: false,
-		build(date, secret) {
-			const sol = widenSides(generateSides({ words: sidesWords, seeds: sidesSeeds, seed: `${secret}:${date}` }), dictionary);
+		uses: (solution) => sidesUses(solution),
+		build(date, secret, rest) {
+			const sol = widenSides(generateSides({ words: sidesWords, seeds: sidesSeeds, seed: `${secret}:${date}`, rest }), dictionary);
 			return {
 				// The two-word solution is sealed (obfuscated, like Fiver's answer) so it can be shown after solving.
 				public: { ...toSidesPublic(sol, date), sealed: sealWord(sol.pair.join(' '), date) },
@@ -150,8 +155,9 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 		// Submitted once, when solved. The time is the player's own (it can't be checked);
 		// any use of check, reveal or autocheck ranks the solve after every clean one.
 		updatable: false,
-		build(date, secret) {
-			const sol = fillPocket({ entries: pocketWords as unknown as PocketEntry[], seed: `${secret}:${date}` });
+		uses: (solution) => pocketUses(solution.grid),
+		build(date, secret, rest) {
+			const sol = fillPocket({ entries: pocketWords as unknown as PocketEntry[], seed: `${secret}:${date}`, rest });
 			return { public: { ...toPocketPublic(sol, (s) => sealWord(s, date)) }, solution: { grid: sol.grid } };
 		},
 		refresh({ public: pub, solution }) {

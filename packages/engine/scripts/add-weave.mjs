@@ -44,7 +44,8 @@ const trie = module.buildTrie(module.weaveWords(words));
 /** Builds real puzzles from a theme. Clean means no theme word is hidden in the grid without being an answer. */
 function cleanGrids(theme) {
 	let clean = 0;
-	for (let day = 0; day < GRIDS; day++) {
+	// Stops as soon as the answer is certain either way.
+	for (let day = 0; day < GRIDS && clean < CLEAN && clean + GRIDS - day >= CLEAN; day++) {
 		try {
 			const p = module.generateWeave({ themes: [theme], trie, secret: 'draft', day, rest: module.neverUsed });
 			if (!theme.all.some((w) => p.extras.includes(w))) clean++;
@@ -61,7 +62,7 @@ for (const draft of drafts) {
 	let { theme, problem, dropped = [] } = checkDraft(draft ?? {}, [...existing, ...added], rules);
 	if (theme) {
 		const clean = cleanGrids(theme);
-		if (clean < CLEAN) problem = `only ${clean} of ${GRIDS} test grids came out clean`;
+		if (clean < CLEAN) problem = `fewer than ${CLEAN} of ${GRIDS} test grids came out clean`;
 	}
 	if (problem) {
 		console.log(`- skipped ${name}: ${problem}`);

@@ -1,5 +1,5 @@
 /**
- * Picking from a list that grows: Fiver's words, Weave's themes, Clusters' categories.
+ * Picking from a list that grows: Fiver's words, Weave's themes, Wordwheel's letters and so on.
  *
  * Shuffling a list and walking through it repeats recent picks as soon as anything is added or
  * removed, because the whole order changes. So these games look at what past puzzles really used.

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import sidesSeeds from '../data/sides-seeds.json';
+import sidesWords from '../data/sides-words.json';
 import { rngFor } from './rng';
+import { restFrom } from './rotation';
 import {
 	assignSides,
 	generateSides,
@@ -9,6 +12,7 @@ import {
 	sideMap,
 	sidesHash,
 	sidesScore,
+	sidesUses,
 	sidesWordsFor,
 	toSidesPublic,
 	verifySides,
@@ -60,6 +64,19 @@ describe('isSeedWord', () => {
 		expect(isSeedWord('clamp')).toBe(true);
 		expect(isSeedWord('letter')).toBe(false);
 		expect(isSeedWord('cat')).toBe(false);
+	});
+});
+
+describe('repeats', () => {
+	it('keeps solution words and letters fresh', () => {
+		const used: [string, number][] = [];
+		for (let day = 0; day < 60; day++) {
+			const s = generateSides({ words: sidesWords as string[], seeds: sidesSeeds as string[], seed: `r${day}`, rest: restFrom(used, day) });
+			const keys = sidesUses(s);
+			expect(keys).toEqual([...s.pair, s.sides.flat().sort().join('')]);
+			expect(used.some(([k]) => keys.includes(k))).toBe(false);
+			used.push(...keys.map((k): [string, number] => [k, day]));
+		}
 	});
 });
 

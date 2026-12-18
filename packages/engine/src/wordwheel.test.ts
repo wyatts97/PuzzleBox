@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { restFrom } from './rotation';
 import dictionary from '../data/dictionary.json';
 import familiar from '../data/wheel-words.json';
 import pangrams from '../data/wheel-pangrams.json';
-import { generateWheel, shareWheel, toWheelPublic, verifyWheel, wheelBonus, wheelHash, wheelPoints, wheelRank, wheelWordsFor } from './wordwheel';
+import { generateWheel, shareWheel, toWheelPublic, verifyWheel, wheelBonus, wheelHash, wheelKey, wheelPoints, wheelRank, wheelWordsFor } from './wordwheel';
 
 const dict = [
 	'plate', 'petal', 'leap', 'peal', 'pale', 'tape', 'late', 'tale', 'teal', 'plan', 'plant',
@@ -46,6 +47,24 @@ describe('generateWheel', () => {
 
 	it('throws when nothing fits', () => {
 		expect(() => generateWheel({ ...opts, minWords: 1000 })).toThrow();
+	});
+});
+
+describe('repeats', () => {
+	it('uses every other set of letters before one comes back', () => {
+		const used: [string, number][] = [];
+		for (let day = 0; day < 120; day++) {
+			const s = generateWheel({ words: familiar as string[], pangrams: pangrams as string[], seed: `r${day}`, rest: restFrom(used, day) });
+			const key = wheelKey(s.words);
+			expect(key).toBe([s.center, ...s.outer].sort().join(''));
+			expect(used.some(([k]) => k === key)).toBe(false);
+			used.push([key, day]);
+		}
+	});
+	it('brings back the longest rested when all are used', () => {
+		const opts = { words: dict, pangrams: ['pantile', 'planets'], minWords: 1, seed: 'x' };
+		const days: Record<string, number> = { aeilnpt: 5, aelnpst: 90 };
+		expect(wheelKey(generateWheel({ ...opts, words: [...dict, 'planets', 'pantile'], rest: (k) => days[k] }).words)).toBe('aelnpst');
 	});
 });
 

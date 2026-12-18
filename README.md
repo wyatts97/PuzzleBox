@@ -210,6 +210,14 @@ Puzzles already in the database stay as they are. New ones use the updated bank.
 
 Fiver's answers work the same way, from [`packages/engine/bank/fiver-answers.txt`](packages/engine/bank/fiver-answers.txt).
 
+### Repeats
+
+The other generated word games look at past puzzles too:
+
+- **Wordwheel** uses every set of letters once, about two years' worth, before one comes back.
+- **Four Sides** keeps the same twelve letters away for two years and a solution word for six months.
+- **Pocket Crossword** holds an answer back for 30 days and never repeats a whole grid.
+
 ### Adding Weave themes
 
 Themes that only Weave uses go in [`packages/engine/bank/weave-themes.txt`](packages/engine/bank/weave-themes.txt), one per line. Clusters needs complete lists to be sure a puzzle has one answer, so its categories stay in `categories.txt`.

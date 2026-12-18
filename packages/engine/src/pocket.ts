@@ -4,6 +4,7 @@
  * list, so every day is new without anyone writing puzzles by hand.
  */
 import { rngFor } from './rng';
+import { neverUsed, type Rest } from './rotation';
 
 export const POCKET_SIZE = 5;
 
@@ -130,19 +131,31 @@ function wordsIn(e: PocketEntry): Set<string> {
 export const clashes = (a: PocketEntry, b: PocketEntry): boolean =>
 	a[0] === b[0] || a[0] === `${b[0]}s` || b[0] === `${a[0]}s` || a[2] === b[2] || wordsIn(a).has(b[0]) || wordsIn(b).has(a[0]);
 
+/** Days before an answer can come back, unless no grid can be filled without it. */
+const ANSWER_REST = 30;
+/** Days it stays less likely than the others after that. */
+const ANSWER_EASE = 60;
+
 /** Word-list score that counts as familiar fill. */
 export const PREFERRED_SCORE = 60;
 
 export interface FillPocketOptions {
 	entries: readonly PocketEntry[];
 	seed: string;
+	/** By answer and by whole grid, as in `pocketUses`. */
+	rest?: Rest;
 	/** Search steps allowed per attempt before trying another layout. */
 	budget?: number;
 }
 
+/** What a grid uses up: each answer, and the grid itself. */
+export const pocketUses = (grid: string): string[] => [...slotsFor(grid.replace(/[a-z]/g, '.')).map((s) => s.cells.map((i) => grid[i]).join('')), grid];
+
 /** Fills a grid with real, clued answers. Same seed, same puzzle. */
 export function fillPocket(opts: FillPocketOptions): PocketSolution {
-	const { budget = 4000 } = opts;
+	const { budget = 4000, rest = neverUsed } = opts;
+	/** Takes a just-used answer from the front of the queue to the back, easing off as it rests. */
+	const tired = (word: string) => 100 * Math.max(0, 1 - rest(word) / ANSWER_EASE);
 	const rand = rngFor(opts.seed, 'pocket');
 	const indexFor = (minScore: number) => {
 		const m = new Map<number, LengthIndex>();
@@ -182,12 +195,12 @@ export function fillPocket(opts: FillPocketOptions): PocketSolution {
 			const index = byLen.get(slot.cells.length)!;
 			// Better-scored answers first, with some randomness so grids vary.
 			const ranked = bestMatches
-				.map((i) => ({ e: index.words[i], key: index.words[i][1] + rand() * 40 }))
+				.map((i) => ({ e: index.words[i], key: index.words[i][1] + rand() * 40 - tired(index.words[i][0]) }))
 				.sort((a, b) => b.key - a.key)
 				.slice(0, 30);
 			const before = slot.cells.map((i) => grid[i]);
 			for (const { e } of ranked) {
-				if (chosen.some((c) => c && clashes(c, e))) continue;
+				if ((attempt < 30 && rest(e[0]) < ANSWER_REST) || chosen.some((c) => c && clashes(c, e))) continue;
 				slot.cells.forEach((cell, k) => (grid[cell] = e[0][k]));
 				chosen[best] = e;
 				// Slots completed by crossings are picked next (one candidate or none), so they're checked too.
@@ -198,7 +211,7 @@ export function fillPocket(opts: FillPocketOptions): PocketSolution {
 			return false;
 		};
 
-		if (solve()) {
+		if (solve() && rest(grid.join('')) === Infinity) {
 			const clues = slots.map((s, i) => ({ dir: s.dir, n: s.n, cells: s.cells, text: chosen[i]![2] }));
 			return { grid: grid.join(''), clues };
 		}
