@@ -9,6 +9,7 @@
 		| 'pencil'
 		| 'undo'
 		| 'check'
+		| 'cross'
 		| 'rotate'
 		| 'reset'
 		| 'calendar'
@@ -57,6 +58,8 @@
 		<path d="M4 10h10a6 6 0 010 12h-3" />
 	{:else if name === 'check'}
 		<path d="M4 12.5l5 5L20 6.5" />
+	{:else if name === 'cross'}
+		<path d="M6 6l12 12M18 6L6 18" />
 	{:else if name === 'rotate'}
 		<path d="M20 12a8 8 0 11-2.3-5.6" />
 		<path d="M20 3.5v5h-5" />

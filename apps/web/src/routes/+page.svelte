@@ -1,24 +1,33 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { localDate } from '@puzzlebox/engine';
+	import GameArt from '#lib/components/GameArt.svelte';
 	import GameIcon from '#lib/components/GameIcon.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import { GAMES, LEVELLED } from '#lib/games.ts';
+	import { GAMES } from '#lib/games.ts';
 	import { getPlayer } from '#lib/player.ts';
-	import { getHistory, getStats } from '#lib/stats.ts';
+	import { gameToday, type Today } from '#lib/today.ts';
 
-	const ready = GAMES.filter((g) => g.ready);
+	// Each game keeps its own colours wherever its card moves to.
+	const ready = GAMES.filter((g) => g.ready).map((g, i) => ({ ...g, tint: i % 6 }));
 	const soon = GAMES.filter((g) => !g.ready);
 
-	let status = $state<Record<string, string>>({});
-	let streak = $state(0);
-	let played = $state(0);
 	// All set in the browser: the page is prerendered at build time, when "today" means something else.
+	let today = $state<Record<string, Today>>({});
+	let loaded = $state(false);
 	let dateLabel = $state(' ');
 	let greeting = $state('Hello');
 	let name = $state('');
 
-	onMount(() => {
+	const streak = $derived(Math.max(0, ...Object.values(today).map((t) => t.streak)));
+	const played = $derived(Object.values(today).filter((t) => t.played).length);
+	const done = $derived(ready.filter((g) => today[g.id]?.done));
+	const open = $derived(ready.filter((g) => !today[g.id]?.done));
+	/** The first game not started yet, or else the first one left to finish. */
+	const next = $derived(open.find((g) => !today[g.id]?.played) ?? open[0]);
+	const rest = $derived(open.filter((g) => g !== next));
+
+	function refresh() {
 		const now = new Date();
 		dateLabel = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 		const h = now.getHours();
@@ -26,45 +35,17 @@
 		const player = getPlayer().name;
 		// Skip the auto-generated "Player AB12" names; they read oddly in a greeting.
 		name = /^Player [0-9A-F]{4}$/.test(player) ? '' : player;
+		const date = localDate();
+		today = Object.fromEntries(ready.map((g) => [g.id, gameToday(g.id, date)]));
+		loaded = true;
+	}
 
-		const today = localDate();
-		for (const g of ready) {
-			const levels = LEVELLED[g.id];
-			if (levels) {
-				const done = levels.filter((id) => getHistory(id)[today]?.solved);
-				const tried = levels.some((id) => getHistory(id)[today]);
-				if (tried) played++;
-				status[g.id] = !done.length
-					? tried
-						? 'Missed today'
-						: 'Play today'
-					: done.length === levels.length
-						? 'Solved all three'
-						: `Solved · ${done.map((id) => id.slice(g.id.length + 1)).join(', ')}`;
-				for (const id of levels) streak = Math.max(streak, getStats(id, today).streak);
-				continue;
-			}
-			const day = getHistory(g.id)[today];
-			if (day) played++;
-			status[g.id] = !day
-				? 'Play today'
-				: g.id === 'fiver'
-					? day.solved
-						? `Solved in ${day.bucket}`
-						: 'Missed today'
-					: g.id === 'foursides'
-						? `Solved in ${day.bucket} words`
-						: g.id === 'clusters'
-							? day.solved
-								? day.bucket === '0'
-									? 'Solved · perfect'
-									: `Solved · ${day.bucket} ${day.bucket === '1' ? 'mistake' : 'mistakes'}`
-								: 'Missed today'
-							: g.id === 'pocket' || g.id === 'weave'
-								? `Solved · ${day.bucket}`
-								: day.bucket;
-			streak = Math.max(streak, getStats(g.id, today).streak);
-		}
+	onMount(() => {
+		refresh();
+		// An installed app left open overnight comes back without loading the page again.
+		const onShow = () => document.hidden || refresh();
+		document.addEventListener('visibilitychange', onShow);
+		return () => document.removeEventListener('visibilitychange', onShow);
 	});
 </script>
 
@@ -93,21 +74,59 @@
 	</nav>
 </section>
 
-<section>
-	<h2>Today’s puzzles</h2>
-	<ul class="ready">
-		{#each ready as g, i (g.id)}
-			<li>
-				<a class="card lift" class:box={i % 2 === 0} class:feature={i % 2 === 1} style="--tint: var(--t{i % 6}); --deep: var(--d{i % 6})" href="/play/{g.id}">
-					<span class="badge"><GameIcon id={g.id} size={28} /></span>
-					<strong class="serif">{g.name}</strong>
-					<span class="blurb">{g.blurb}</span>
-					<span class="mono status">{status[g.id] ?? 'Play today'} <Icon name="arrow-right" size="1.1em" /></span>
-				</a>
-			</li>
-		{/each}
-	</ul>
-</section>
+<!-- Hidden until the browser knows what's been played, so cards don't jump from one group to the other. -->
+<div class="today" class:loaded>
+	<section>
+		<h2>Today’s puzzles</h2>
+		{#if next}
+			<a class="hero lift" class:long={/\S{9}/.test(next.name)} style="--tint: var(--t{next.tint}); --deep: var(--d{next.tint})" href="/play/{next.id}">
+				<span class="art"><GameArt id={next.id} /></span>
+				<span class="mono label">{today[next.id]?.label || 'Up next'}</span>
+				<strong class="serif">{next.name}</strong>
+				<span class="short">{next.short}</span>
+				<span class="mono play">Play <Icon name="arrow-right" size={16} /></span>
+			</a>
+		{:else}
+			<div class="finished box">
+				<span class="check"><Icon name="check" size={20} /></span>
+				<strong class="serif">All done for today</strong>
+				<span>New puzzles arrive at midnight. Want more now?</span>
+				<a class="btn primary" href="/archive">Play past puzzles</a>
+			</div>
+		{/if}
+		{#if rest.length}
+			<ul class="posters">
+				{#each rest as g (g.id)}
+					<li>
+						<a class="poster lift" style="--tint: var(--t{g.tint}); --deep: var(--d{g.tint})" href="/play/{g.id}">
+							<span class="art"><GameArt id={g.id} /></span>
+							<strong class="serif">{g.name}</strong>
+							{#if today[g.id]?.label}<span class="mono label">{today[g.id].label}</span>{/if}
+							<span class="go"><Icon name="arrow-right" size={17} /></span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</section>
+
+	{#if done.length}
+		<section>
+			<h2>Done today</h2>
+			<ul class="done">
+				{#each done as g (g.id)}
+					<li>
+						<a href="/play/{g.id}">
+							<span class="check" class:missed={today[g.id].missed}><Icon name={today[g.id].missed ? 'cross' : 'check'} size={14} /></span>
+							<strong class="serif">{g.name}</strong>
+							<span class="mono">{today[g.id].label}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+</div>
 
 {#if soon.length}
 	<section>
@@ -117,7 +136,7 @@
 				<li class="box">
 					<span class="top"><GameIcon id={g.id} /><span class="mono tag">Soon</span></span>
 					<strong>{g.name}</strong>
-					<span class="short">{g.short}</span>
+					<span class="hint">{g.short}</span>
 				</li>
 			{/each}
 		</ul>
@@ -182,6 +201,7 @@
 		min-height: 2.9rem;
 		color: var(--text);
 		font-family: var(--font-display);
+		font-size: min(1rem, 4.4vw);
 		font-weight: 700;
 		text-decoration: none;
 	}
@@ -196,72 +216,207 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.ready {
-		gap: 0.9rem;
+	.today {
+		margin-top: 1.75rem;
+		visibility: hidden;
 	}
-	.ready li {
-		display: grid;
+	.today.loaded {
+		visibility: visible;
 	}
-	/* An odd one out at the end spans the row. */
-	.ready li:last-child:nth-child(odd) {
-		grid-column: span 2;
-	}
-	.ready li:last-child:nth-child(odd) .card {
-		min-height: 0;
-	}
-	.card {
-		border-radius: var(--r-l);
+
+	/* The board runs off the corner of its card. */
+	.hero,
+	.poster {
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
-		padding: 1rem;
-		min-height: 13rem;
+		align-items: flex-start;
+		overflow: hidden;
+		border: 1.5px solid var(--outline);
 		color: var(--text);
 		text-decoration: none;
 	}
-	.card.feature {
-		background: var(--feature);
-		border: 1.5px solid var(--outline);
-		color: #fff;
+	.art {
+		position: absolute;
+		aspect-ratio: 1;
 	}
-	.badge {
-		border-radius: var(--r-m);
-		width: 2.75rem;
-		height: 2.75rem;
-		display: grid;
-		place-items: center;
-		background: var(--solid);
-		color: var(--solid-text);
-		--icon-accent: var(--accent);
+	.hero > :not(.art),
+	.poster > :not(.art) {
+		position: relative;
 	}
-	.feature .badge {
-		background: none;
-		border: 1.5px solid #fff;
-		color: #fff;
-	}
-	.card strong {
-		/* Shrinks on narrow phones, where "Wordwheel" would push its card past the column. */
-		font-size: min(1.75rem, 6.5vw);
-		line-height: 1;
-	}
-	.blurb {
-		font-size: 0.85rem;
-		line-height: 1.4;
-		color: var(--muted);
-	}
-	.feature .blurb {
-		color: rgb(255 255 255 / 0.88);
-	}
-	.status {
-		margin-top: auto;
-		padding-top: 0.5rem;
-		border-top: 1.5px solid var(--line);
-		font-size: 0.7rem;
+	.label {
+		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: var(--caps);
 	}
-	.feature .status {
-		border-color: rgb(255 255 255 / 0.6);
+	.hero {
+		--art-on: #fbf9f3;
+		--art-thread: #a3182d;
+		--art-word: #121212;
+		--art-edge: var(--text);
+		min-height: 15.75rem;
+		padding: 1.1rem;
+		border-radius: var(--r-l);
+		background: var(--feature);
+		color: #fff;
+	}
+	.hero .art {
+		right: -2.75rem;
+		top: 1.6rem;
+		width: min(13.1rem, 54vw);
+	}
+	.hero strong {
+		margin-top: 0.5rem;
+		max-width: 11rem;
+		font-size: min(2.6rem, 10.6vw);
+		line-height: 1;
+	}
+	.hero.long strong {
+		font-size: min(2.1rem, 8.4vw);
+	}
+	.hero .short {
+		margin: 0.6rem 0 1rem;
+		width: 8rem;
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+	.play {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: auto;
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border-radius: var(--r-pill);
+		background: #fbf9f3;
+		color: #121212;
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-transform: var(--caps);
+	}
+
+	.posters {
+		gap: 0.9rem;
+		margin-top: 0.9rem;
+	}
+	/* An odd one out at the end spans the row. */
+	.posters li:last-child:nth-child(odd) {
+		grid-column: span 2;
+	}
+	.poster {
+		min-height: 11.5rem;
+		padding: 0.8rem 0.75rem 0.75rem 0.85rem;
+		border-radius: var(--r-l);
+		background: var(--surface);
+	}
+	.poster .art {
+		right: -1.5rem;
+		bottom: -1.6rem;
+		width: min(8.6rem, 35vw);
+	}
+	.poster strong {
+		font-size: min(1.55rem, 6.3vw);
+		line-height: 1.02;
+	}
+	.poster .label {
+		margin-top: 0.3rem;
+		font-size: 0.7rem;
+		color: var(--muted);
+	}
+	.go {
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		margin-top: auto;
+		border-radius: var(--r-round);
+		background: var(--accent);
+		color: #fff;
+	}
+
+	/* Wider cards have room for bigger boards. */
+	@media (min-width: 520px) {
+		.hero .art {
+			right: -3rem;
+			width: 16.5rem;
+		}
+		.poster .art {
+			width: 10rem;
+		}
+	}
+
+	.check {
+		display: grid;
+		place-items: center;
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: var(--r-round);
+		background: var(--solid);
+		color: var(--solid-text);
+	}
+	.check.missed {
+		background: none;
+		border: 1.5px solid var(--line);
+		color: var(--muted);
+	}
+	.check :global(svg) {
+		stroke-width: 3.2;
+	}
+	.done {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.6rem;
+	}
+	.done li {
+		display: grid;
+	}
+	.done a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		min-height: 5.75rem;
+		padding: 0.65rem;
+		border: 1.5px solid var(--outline);
+		border-radius: var(--r-m);
+		background: color-mix(in srgb, var(--border) 60%, var(--bg));
+		color: var(--text);
+		text-decoration: none;
+	}
+	.done strong {
+		margin-top: auto;
+		padding-top: 0.4rem;
+		font-size: min(1.08rem, 4.5vw);
+		line-height: 1.1;
+	}
+	.done .mono {
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: var(--caps);
+		color: color-mix(in srgb, var(--muted) 70%, var(--text));
+	}
+	.finished {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.6rem;
+		padding: 1.1rem;
+		border-radius: var(--r-l);
+		box-shadow: var(--sh-4);
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+	.finished .check {
+		width: 2rem;
+		height: 2rem;
+	}
+	.finished strong {
+		font-size: 1.9rem;
+		line-height: 1.05;
+	}
+	.finished .btn {
+		display: inline-flex;
+		align-items: center;
+		margin-top: 0.4rem;
+		text-decoration: none;
 	}
 	.soon {
 		gap: 0.6rem;
@@ -289,33 +444,60 @@
 		font-family: var(--font-display);
 		font-size: 1rem;
 	}
-	.short {
+	.hint {
 		font-size: 0.75rem;
 		color: var(--muted);
 	}
-	/* Cozy Modern gives every game its own pastel instead of alternating with red. */
-	:global(:root[data-style='cozy']) .card {
+
+	/* Cozy Modern gives every game its own pastel, and tips the boards a little. */
+	:global(:root[data-style='cozy']) .hero,
+	:global(:root[data-style='cozy']) .poster {
 		background: var(--tint);
 		color: var(--text);
-		border-color: transparent;
 	}
-	:global(:root[data-style='cozy']) .badge {
-		background: var(--surface);
-		border: 0;
-		color: var(--deep);
+	:global(:root[data-style='cozy']) .hero {
+		border-radius: 26px;
 	}
-	:global(:root[data-style='cozy']) .card strong {
-		font-size: 1.4rem;
+	:global(:root[data-style='cozy']) .art {
+		transform: rotate(-6deg);
+	}
+	:global(:root[data-style='cozy']) strong.serif {
 		font-weight: 800;
 	}
-	:global(:root[data-style='cozy']) .blurb {
-		color: color-mix(in srgb, var(--text) 82%, var(--tint));
+	:global(:root[data-style='cozy']) .hero strong {
+		max-width: 9.75rem;
+		font-size: min(2.1rem, 8.6vw);
 	}
-	:global(:root[data-style='cozy']) .status {
-		border: 0;
-		padding-top: 0;
-		font-size: 0.85rem;
-		font-weight: 800;
+	:global(:root[data-style='cozy']) .hero.long strong {
+		font-size: min(1.75rem, 7.2vw);
+	}
+	:global(:root[data-style='cozy']) .poster strong {
+		font-size: min(1.25rem, 5.2vw);
+	}
+	:global(:root[data-style='cozy']) .poster .label {
+		font-size: 0.8rem;
 		color: color-mix(in srgb, var(--deep) 60%, var(--text));
+	}
+	:global(:root[data-style='cozy']) .play,
+	:global(:root[data-style='cozy']) .go {
+		background: var(--deep);
+		color: var(--on-deep);
+	}
+	:global(:root[data-style='cozy']) .play {
+		font-size: 0.95rem;
+		font-weight: 800;
+	}
+	:global(:root[data-style='cozy']) .done a {
+		border-color: var(--border);
+		background: none;
+	}
+	:global(:root[data-style='cozy']) .done strong {
+		font-size: min(0.95rem, 3.9vw);
+	}
+	:global(:root[data-style='cozy']) .done .mono {
+		font-size: 0.8rem;
+	}
+	:global(:root[data-style='cozy']) .finished strong {
+		font-size: 1.5rem;
 	}
 </style>

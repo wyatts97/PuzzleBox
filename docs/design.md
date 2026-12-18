@@ -10,6 +10,13 @@ Puzzlebox has two themes, picked in Settings: **Ink Classic** (the default) and 
 - A few things tokens can't express sit at the end of a component's styles under `:root[data-style='cozy']`: the home card colours, the Clusters groups and the Spots board.
 - Help text that names a colour uses `.only-ink` and `.only-cozy`.
 
+## Home cards
+
+- The first game not started today gets the big "Up next" card. The rest are posters, and finished games shrink to small tiles under "Done today".
+- Every card shows the game's own board, drawn by `GameArt.svelte` and cropped by the card's corner. The puzzles in the drawings are made up, never today's.
+- A game is done once it has a result. Spots and Sudoku need all three levels, and Wordwheel needs the Wordsmith rank (`apps/web/src/lib/today.ts`).
+- In Ink Classic, red marks what to play: the big card and the arrows. In Cozy Modern, each game keeps its own pastel and the boards tip by 6 degrees.
+
 ## Ink Classic
 
 - Black ink, cream paper and one red. Every colour is a `light-dark()` pair.
