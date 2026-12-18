@@ -493,14 +493,15 @@
 		position: relative;
 	}
 	.buoy {
+		border-radius: var(--r-round);
 		width: 2.6rem;
 		height: 2.6rem;
 		display: grid;
 		place-items: center;
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		color: var(--text);
 	}
 	.buoy:disabled {
@@ -527,9 +528,10 @@
 		display: grid;
 		gap: 0.2rem;
 		background: var(--bg);
-		box-shadow: 4px 4px 0 var(--shadow);
+		box-shadow: var(--sh-4);
 	}
 	.menu .row {
+		border-radius: var(--r-s);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -549,14 +551,16 @@
 		font-size: 0.75rem;
 	}
 	.switch {
+		border-radius: var(--r-pill);
 		flex: none;
 		width: 2.4rem;
 		height: 1.3rem;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		position: relative;
 		background: var(--surface);
 	}
 	.switch::after {
+		border-radius: var(--r-round);
 		content: '';
 		position: absolute;
 		top: 2px;
@@ -582,7 +586,7 @@
 	}
 	.label {
 		font-size: 0.7rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.chips {
@@ -591,17 +595,18 @@
 		gap: 0.4rem;
 	}
 	.chips button {
+		border-radius: var(--r-s);
 		padding: 0.45rem 0;
 		border: 1.5px solid var(--line);
 		background: var(--surface);
 		color: var(--text);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.chips button:hover {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.menu .clear {
 		border-top: 1px solid var(--border);
@@ -614,10 +619,13 @@
 		color: var(--muted);
 	}
 	.levels {
+		padding: var(--seg-pad);
+		background: var(--seg-bg);
+		border-radius: var(--r-pill);
 		width: min(100%, 26rem);
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 	}
 	.levels button {
 		display: inline-flex;
@@ -626,30 +634,34 @@
 		gap: 0.35rem;
 		padding: 0.5rem 0;
 		border: 0;
-		background: var(--surface);
+		border-radius: var(--r-pill);
+		background: var(--seg-btn);
 		color: var(--text);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 600;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.levels button + button {
-		border-left: 1.5px solid var(--line);
+		border-left: 1.5px solid var(--outline);
 	}
 	.levels button.on {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--seg-on);
+		color: var(--seg-on-text);
+		box-shadow: var(--sh-0);
 	}
 	.grid {
+		border-radius: var(--r-m);
+		overflow: var(--clip);
 		width: min(94vw, 26rem);
 		aspect-ratio: 1;
 		display: grid;
 		/* minmax(0, 1fr) keeps every square the same size whatever it holds. */
 		grid-template-columns: repeat(9, minmax(0, 1fr));
 		grid-template-rows: repeat(9, minmax(0, 1fr));
-		border: 2.5px solid var(--line);
+		border: 2.5px solid var(--rule);
 		background: var(--surface);
-		box-shadow: 4px 4px 0 var(--shadow);
+		box-shadow: var(--sh-4);
 	}
 	.cell {
 		position: relative;
@@ -672,23 +684,23 @@
 		border-bottom: 0;
 	}
 	.cell.edge-r {
-		border-right: 2.5px solid var(--line);
+		border-right: 2.5px solid var(--rule);
 	}
 	.cell.edge-b {
-		border-bottom: 2.5px solid var(--line);
+		border-bottom: 2.5px solid var(--rule);
 	}
 	.cell.given {
 		background: color-mix(in srgb, var(--text) 7%, var(--surface));
 	}
 	.cell.peer {
-		background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+		background: color-mix(in srgb, var(--cur) 9%, var(--surface));
 	}
 	.cell.same {
-		background: color-mix(in srgb, var(--accent) 26%, var(--surface));
+		background: color-mix(in srgb, var(--cur) 26%, var(--surface));
 	}
 	.cell.cur {
-		background: var(--accent);
-		color: #fff;
+		background: var(--cur);
+		color: var(--cur-text);
 	}
 	.digit {
 		font-family: var(--font-display);
@@ -707,7 +719,7 @@
 		text-underline-offset: 3px;
 	}
 	.cell.cur.clash .digit {
-		color: #fff;
+		color: var(--cur-text);
 	}
 	/* Wrong digits (checked or autocheck): a slash. */
 	.cell.wrong .digit {
@@ -722,8 +734,8 @@
 	}
 	.cell.cur.wrong .digit,
 	.cell.cur.wrong::after {
-		color: #fff;
-		--accent-text: #fff;
+		color: var(--cur-text);
+		--accent-text: var(--cur-text);
 	}
 	.cell.revealed::before {
 		content: '';
@@ -735,7 +747,7 @@
 		border-color: transparent var(--accent) transparent transparent;
 	}
 	.cell.cur.revealed::before {
-		border-right-color: #fff;
+		border-right-color: var(--cur-text);
 	}
 	.notes {
 		width: 100%;
@@ -751,7 +763,7 @@
 		color: var(--muted);
 	}
 	.cell.cur .notes {
-		color: #fff;
+		color: var(--cur-text);
 	}
 	.note-slot {
 		height: 1.9rem;
@@ -760,15 +772,16 @@
 		place-items: center;
 	}
 	.note {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		padding: 0.3rem 0.75rem;
 		background: var(--text);
 		color: var(--bg);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		animation: pop 0.18s ease-out;
 	}
 	.pad {
@@ -778,9 +791,11 @@
 		gap: 0.3rem;
 	}
 	.key {
+		border-radius: var(--r-s);
+		box-shadow: var(--sh-0);
 		height: 3.2rem;
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
 		color: var(--text);
 		font-family: var(--font-display);
@@ -788,8 +803,8 @@
 		font-weight: 700;
 	}
 	.key:active {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.key.spent {
 		opacity: 0.35;
@@ -800,6 +815,7 @@
 		font-weight: 600;
 		color: var(--muted);
 		border-style: dashed;
+		border-color: var(--rule);
 	}
 	.tools {
 		width: min(100%, 26rem);
@@ -808,18 +824,20 @@
 		gap: 0.5rem;
 	}
 	.tool {
+		border-radius: var(--r-m);
+		box-shadow: var(--sh-0);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.4rem;
 		padding: 0.55rem 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
 		color: var(--text);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
 		font-weight: 600;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.tool:disabled {
 		opacity: 0.4;

@@ -414,6 +414,9 @@
 		out.push(near(left, c % W > 0) ? (same(left) ? 'sl' : 'el') : 'el');
 		if (!near(c + 1, c % W < W - 1)) out.push('er');
 		if (!near(c + W, true)) out.push('eb');
+		// Sides where the region ends, which Cozy Modern rounds off.
+		if (!near(c + 1, c % W < W - 1) || !same(c + 1)) out.push('xr');
+		if (!near(c + W, true) || !same(c + W)) out.push('xb');
 		return out.join(' ');
 	}
 
@@ -469,7 +472,7 @@
 				<button
 					class="cell {lines(c)}"
 					class:ruled={ri !== undefined}
-					style="grid-area: {rc(c)[0] + 1} / {rc(c)[1] + 1}; {ri !== undefined ? `--fill: var(--r${colourOf[ri]})` : ''}"
+					style="grid-area: {rc(c)[0] + 1} / {rc(c)[1] + 1}; {ri !== undefined ? `--fill: var(--t${colourOf[ri]})` : ''}"
 					role="gridcell"
 					aria-label={ri !== undefined ? ruleText(puzzle.regions[ri].rule) : 'No rule'}
 					onclick={() => tapCell(c)}
@@ -506,7 +509,7 @@
 
 			{#each puzzle.regions as r, i (i)}
 				{@const [lr, lc] = rc(Math.min(...r.cells))}
-				<span class="tag mono {states[i]}" style="grid-area: {lr + 1} / {lc + 1}" aria-hidden="true">
+				<span class="tag mono {states[i]}" style="grid-area: {lr + 1} / {lc + 1}; --deep: var(--d{colourOf[i]})" aria-hidden="true">
 					{#if states[i] === 'ok'}<Icon name="check" size="0.75em" />{/if}{ruleLabel(r.rule)}
 				</span>
 			{/each}
@@ -561,7 +564,7 @@
 				<ul class="rules box">
 					{#each puzzle.regions as r, i (i)}
 						<li class={states[i]}>
-							<span class="swatch" style="--fill: var(--r{colourOf[i]})"></span>
+							<span class="swatch" style="--fill: var(--t{colourOf[i]})"></span>
 							<span class="mono">{ruleLabel(r.rule)}</span>
 							{ruleText(r.rule)}
 						</li>
@@ -610,13 +613,6 @@
 
 <style>
 	.game {
-		/* Region tints: soft pastels by day, deep but clearly coloured by night. */
-		--r0: light-dark(#f2cfc5, #5b3530);
-		--r1: light-dark(#cfe0c3, #34492c);
-		--r2: light-dark(#c9d5ee, #2f3d5e);
-		--r3: light-dark(#f0dfae, #574826);
-		--r4: light-dark(#dccbe6, #4a3558);
-		--r5: light-dark(#c3e3df, #284b47);
 		--w: min(100%, 24rem);
 		display: grid;
 		gap: 0.9rem;
@@ -641,7 +637,7 @@
 		font-size: 0.7rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.title h1 {
@@ -657,14 +653,15 @@
 		align-self: center;
 	}
 	.square {
+		border-radius: var(--r-round);
 		width: 2.75rem;
 		height: 2.75rem;
 		display: grid;
 		place-items: center;
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		color: var(--text);
 	}
 	.square:disabled {
@@ -673,10 +670,13 @@
 	}
 
 	.levels {
+		padding: var(--seg-pad);
+		background: var(--seg-bg);
+		border-radius: var(--r-pill);
 		width: var(--w);
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 	}
 	.levels button {
 		display: inline-flex;
@@ -686,20 +686,22 @@
 		min-height: 2.5rem;
 		padding: 0;
 		border: 0;
-		background: var(--surface);
+		border-radius: var(--r-pill);
+		background: var(--seg-btn);
 		color: var(--text);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.levels button + button {
-		border-left: 1.5px solid var(--line);
+		border-left: 1.5px solid var(--outline);
 	}
 	.levels button.on {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--seg-on);
+		color: var(--seg-on-text);
+		box-shadow: var(--sh-0);
 	}
 
 	/* ---- board ---- */
@@ -764,7 +766,7 @@
 	}
 	.placed :global(.domino),
 	.piece :global(.domino) {
-		filter: drop-shadow(3px 3px 0 color-mix(in srgb, var(--shadow) 35%, transparent));
+		filter: drop-shadow(var(--domino-shadow));
 	}
 	.lifted {
 		opacity: 0.25;
@@ -790,8 +792,8 @@
 		pointer-events: none;
 	}
 	.tag.ok {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.tag.broken {
 		background: var(--accent);
@@ -806,16 +808,17 @@
 		place-items: center;
 	}
 	.status {
+		border-radius: var(--r-pill);
 		display: inline-flex;
 		align-items: center;
 		height: 1.9rem;
 		padding: 0 0.8rem;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		font-family: var(--font-mono);
 		font-size: 0.74rem;
 		font-weight: 600;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.status.bad {
 		background: var(--accent);
@@ -824,11 +827,11 @@
 	}
 	.status.won,
 	.status.note {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.status.note {
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		animation: pop 0.18s ease-out;
 	}
 
@@ -847,7 +850,7 @@
 		font-size: 0.7rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.tray .left {
 		color: var(--muted);
@@ -865,6 +868,7 @@
 		place-items: center;
 	}
 	.gap {
+		border-radius: var(--r-s);
 		width: calc(var(--half) * 2);
 		height: var(--half);
 		border: 1.5px dashed color-mix(in srgb, var(--line) 25%, transparent);
@@ -898,7 +902,7 @@
 		--domino: var(--accent);
 		--domino-edge: var(--accent);
 		--domino-spot: #fff;
-		filter: drop-shadow(5px 5px 0 color-mix(in srgb, var(--shadow) 45%, transparent));
+		filter: drop-shadow(var(--ghost-shadow));
 	}
 	/* Straight and a little see-through once it's over a spot it fits, so the outline shows. */
 	.ghost.fits {
@@ -947,6 +951,7 @@
 		color: var(--accent-text);
 	}
 	.swatch {
+		border-radius: calc(var(--r-s) / 2);
 		width: 1rem;
 		height: 1rem;
 		border: 1.5px solid var(--line);
@@ -983,5 +988,83 @@
 		.ghost {
 			rotate: 0deg;
 		}
+	}
+	/*
+	 * Cozy Modern ("Soft tiles", see docs/design.md): each region is one rounded shape with a small
+	 * gap around it, rules are pills in the region's own dark colour, and dominoes are light tiles.
+	 */
+	:global(:root[data-style='cozy']) .cell {
+		--gap: 1.5px;
+		--round: 14px;
+		border: 0;
+		background: var(--fill, var(--empty));
+	}
+	:global(:root[data-style='cozy']) .cell.et {
+		margin-top: var(--gap);
+	}
+	:global(:root[data-style='cozy']) .cell.el {
+		margin-left: var(--gap);
+	}
+	:global(:root[data-style='cozy']) .cell.xr {
+		margin-right: var(--gap);
+	}
+	:global(:root[data-style='cozy']) .cell.xb {
+		margin-bottom: var(--gap);
+	}
+	:global(:root[data-style='cozy']) .cell.et.el {
+		border-top-left-radius: var(--round);
+	}
+	:global(:root[data-style='cozy']) .cell.et.xr {
+		border-top-right-radius: var(--round);
+	}
+	:global(:root[data-style='cozy']) .cell.xb.el {
+		border-bottom-left-radius: var(--round);
+	}
+	:global(:root[data-style='cozy']) .cell.xb.xr {
+		border-bottom-right-radius: var(--round);
+	}
+	:global(:root[data-style='cozy']) .tag {
+		height: 1.5rem;
+		padding: 0 0.5rem;
+		border-color: var(--deep);
+		border-radius: var(--r-pill);
+		color: var(--deep);
+		font-weight: 800;
+	}
+	:global(:root[data-style='cozy']) .tag.ok {
+		background: var(--deep);
+		color: var(--on-deep);
+	}
+	:global(:root[data-style='cozy']) .tag.broken {
+		border-color: var(--accent);
+		color: #fff;
+	}
+	:global(:root[data-style='cozy']) .target {
+		margin: calc(var(--cell) * 0.1);
+		outline: 0;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--surface) 75%, transparent);
+	}
+	:global(:root[data-style='cozy']) .tray {
+		border-radius: var(--r-l);
+	}
+	:global(:root[data-style='cozy']) .tray header {
+		border-bottom: 0;
+		padding: 0.8rem 1rem 0;
+		font-size: 0.85rem;
+	}
+	/* Held and dragged dominoes keep their own colour here: a ring, or a lift off the board. */
+	:global(:root[data-style='cozy']) .piece.held,
+	:global(:root[data-style='cozy']) .ghost {
+		--domino: inherit;
+		--domino-edge: inherit;
+		--domino-spot: inherit;
+	}
+	:global(:root[data-style='cozy']) .piece {
+		border-radius: 8px;
+	}
+	:global(:root[data-style='cozy']) .ghost {
+		rotate: 0deg;
+		scale: 1.08;
 	}
 </style>

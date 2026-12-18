@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** Line icon for a game, drawn in currentColor with square ends to match the Ink theme. */
+	/** Line icon for a game, drawn in currentColor with ends and corners that follow the theme. */
 	let { id, size = 24 }: { id: string; size?: number } = $props();
 </script>
 
@@ -48,8 +48,11 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.8;
-		stroke-linejoin: miter;
+		stroke-linejoin: var(--join);
 		flex: none;
+	}
+	rect {
+		rx: var(--icon-rx);
 	}
 	.fill {
 		fill: currentColor;

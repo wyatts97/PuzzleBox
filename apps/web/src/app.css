@@ -1,32 +1,202 @@
 /*
- * Ink theme: black ink, cream paper and one red, with square edges and hard offset shadows.
+ * Two styles share every screen: Ink Classic (the default) and Cozy Modern. A style is only a set
+ * of the tokens below: colours, corners, shadows, outlines and fonts. Components use the tokens and
+ * never a fixed look. <html data-style="cozy"> picks Cozy Modern (see #lib/theme.ts and app.html);
+ * the same attribute on any element, like the previews in Settings, shows that style inside it.
+ * So both blocks must set every token.
+ *
  * Every colour is a light-dark() pair. The page follows the system setting unless
- * <html data-theme="light|dark"> pins it (see #lib/theme.ts and the script in app.html).
+ * <html data-theme="light|dark"> pins it.
  */
-:root {
-	color-scheme: light dark;
+
+/* Ink Classic: black ink, cream paper and one red, with square edges and hard offset shadows. */
+:root,
+[data-style='ink'] {
 	--bg: light-dark(#f3efe4, #14130f);
 	--surface: light-dark(#fbf9f3, #1e1c18);
 	--text: light-dark(#121212, #f3efe4);
 	--muted: light-dark(#5e584c, #aba496);
-	--line: light-dark(#121212, #f3efe4);
 	--border: light-dark(#ddd6c6, #36332c);
 	--shadow: light-dark(#121212, #4a463d);
+	/* Three kinds of line: form controls, structure inside a board, and the edge of a raised thing. */
+	--line: light-dark(#121212, #f3efe4);
+	--rule: var(--line);
+	--outline: var(--line);
 	/* "accent" is the red used for fills (white text on it); "accent-text" is red used as text. */
 	--accent: light-dark(#b3122b, #d8324a);
 	--accent-text: light-dark(#b3122b, #ff7a8a);
 	--feature: light-dark(#b3122b, #a3182d);
+	/* Selected or finished things, and the main button. */
+	--solid: var(--text);
+	--solid-text: var(--bg);
+	/* The square being typed in. */
+	--cur: var(--accent);
+	--cur-text: #fff;
 	/* Game marks. Each differs in lightness as well as hue. */
 	--hit: var(--text);
 	--hit-text: var(--bg);
 	--near: var(--accent);
+	--near-text: #fff;
 	--miss: var(--border);
 	--miss-text: var(--muted);
+	/* Six tints (Spots regions) with a strong partner for each. */
+	--t0: light-dark(#f2cfc5, #5b3530);
+	--t1: light-dark(#cfe0c3, #34492c);
+	--t2: light-dark(#c9d5ee, #2f3d5e);
+	--t3: light-dark(#f0dfae, #574826);
+	--t4: light-dark(#dccbe6, #4a3558);
+	--t5: light-dark(#c3e3df, #284b47);
+	--d0: var(--text);
+	--d1: var(--text);
+	--d2: var(--text);
+	--d3: var(--text);
+	--d4: var(--text);
+	--d5: var(--text);
+	--on-deep: var(--bg);
+	--empty: var(--surface);
+	/* Crossword blocks stay ink-dark in both modes, so they never read as empty squares. */
+	--block: light-dark(#121212, #050504);
+	--grid-edge: var(--line);
+	--grid-line: var(--block);
 
+	/* Corners */
+	--r-s: 0;
+	--r-m: 0;
+	--r-l: 0;
+	--r-pill: 0;
+	--r-round: 0;
+	--r-sheet: 0;
+	--clip: visible;
+	--icon-rx: 0px;
+	--frame-rx: 0px;
+	--domino-rx: 1.2px;
+	--cap: square;
+	--join: miter;
+	--thread-join: bevel;
+
+	/* Shadows, from resting flat to floating, and how a button gives when pressed. */
+	--sh-0: none;
+	--sh-1: 1px 1px 0 var(--shadow);
+	--sh-2: 2px 2px 0 var(--shadow);
+	--sh-3: 3px 3px 0 var(--shadow);
+	--sh-4: 4px 4px 0 var(--shadow);
+	--sh-6: 6px 6px 0 var(--shadow);
+	--sh-seg: var(--sh-3);
+	--sh-good: 3px 3px 0 var(--line);
+	--sh-last: 2px 2px 0 var(--accent);
+	--sh-toast: 3px 3px 0 var(--accent);
+	--domino-shadow: 3px 3px 0 color-mix(in srgb, var(--shadow) 35%, transparent);
+	--ghost-shadow: 5px 5px 0 color-mix(in srgb, var(--shadow) 45%, transparent);
+	--press: translate(2px, 2px);
+	--press-far: translate(3px, 3px);
+
+	/* Segmented choices (levels, light or dark) */
+	--seg-pad: 0;
+	--seg-bg: transparent;
+	--seg-btn: var(--surface);
+	--seg-on: var(--solid);
+	--seg-on-text: var(--solid-text);
+
+	/* Type */
 	--font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	--font-display: 'Space Grotesk', var(--font);
 	--font-serif: 'DM Serif Display', Georgia, serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+	--caps: uppercase;
+	--sheet-title: italic 400 2.2rem / 1.05 var(--font-serif);
+}
+
+/* Cozy Modern: rounded tiles, soft shadows and warm pastels. */
+[data-style='cozy'] {
+	--bg: light-dark(#f4f1ea, #211f1b);
+	--surface: light-dark(#ffffff, #332f29);
+	--text: light-dark(#1d1b18, #f4f1ea);
+	--muted: light-dark(#6b665c, #b8b1a4);
+	--border: light-dark(#e4ddd0, #45403a);
+	--shadow: light-dark(rgb(29 27 24 / 0.14), rgb(0 0 0 / 0.4));
+	--line: light-dark(#8f8779, #8d867a);
+	--rule: light-dark(#8f8779, #8d867a);
+	--outline: transparent;
+	--accent: light-dark(#c8283f, #d8324a);
+	--accent-text: light-dark(#b9203a, #ff96a2);
+	--feature: var(--accent);
+	--solid: light-dark(#1f6f66, #86cfc3);
+	--solid-text: light-dark(#ffffff, #12211f);
+	--cur: var(--solid);
+	--cur-text: var(--solid-text);
+	--hit: var(--solid);
+	--hit-text: var(--solid-text);
+	--near: light-dark(#f0a58c, #cf8267);
+	--near-text: light-dark(#4a1a0c, #2a0f06);
+	--miss: var(--border);
+	--miss-text: light-dark(#5f5a50, #b8b1a4);
+	--t0: light-dark(#f3b9a7, #704232);
+	--t1: light-dark(#b8d4a6, #465f35);
+	--t2: light-dark(#a9c4ea, #3a5280);
+	--t3: light-dark(#f1d48a, #6a521d);
+	--t4: light-dark(#cfb8e6, #5b4578);
+	--t5: light-dark(#9fd7cf, #2a625c);
+	--d0: light-dark(#a23f24, #f3b9a7);
+	--d1: light-dark(#3f6a29, #b8d4a6);
+	--d2: light-dark(#2f5a9c, #a9c4ea);
+	--d3: light-dark(#8a6510, #f1d48a);
+	--d4: light-dark(#6a4596, #cfb8e6);
+	--d5: light-dark(#1f6f66, #9fd7cf);
+	--on-deep: light-dark(#ffffff, #1d1b18);
+	--empty: light-dark(#e4ddd0, #3d3832);
+	--block: light-dark(#4a453d, #131210);
+	--grid-edge: var(--grid-line);
+	--grid-line: light-dark(#d3cbbc, #57514a);
+	/* White dominoes by day, off-white by night. */
+	--domino: light-dark(#ffffff, #efe9dd);
+	--domino-edge: light-dark(#f1ece2, #efe9dd);
+	--domino-spot: #1d1b18;
+
+	--r-s: 8px;
+	--r-m: 12px;
+	--r-l: 20px;
+	--r-pill: 999px;
+	--r-round: 50%;
+	--r-sheet: 28px;
+	--clip: hidden;
+	--icon-rx: 2px;
+	--frame-rx: 6px;
+	--domino-rx: 2.4px;
+	--cap: round;
+	--join: round;
+	--thread-join: round;
+
+	--sh-0: 0 1px 3px var(--shadow);
+	--sh-1: 0 1px 2px var(--shadow);
+	--sh-2: 0 1px 3px var(--shadow);
+	--sh-3: 0 2px 6px var(--shadow);
+	--sh-4: 0 4px 14px var(--shadow);
+	--sh-6: 0 12px 40px var(--shadow);
+	--sh-seg: none;
+	--sh-good: var(--sh-3);
+	--sh-last: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent);
+	--sh-toast: var(--sh-4);
+	--domino-shadow: 0 3px 5px light-dark(rgb(29 27 24 / 0.22), rgb(0 0 0 / 0.45));
+	--ghost-shadow: 0 12px 16px light-dark(rgb(29 27 24 / 0.3), rgb(0 0 0 / 0.5));
+	--press: scale(0.96);
+	--press-far: scale(0.98);
+
+	--seg-pad: 4px;
+	--seg-bg: light-dark(#e4ddd0, #2d2a25);
+	--seg-btn: transparent;
+	--seg-on: light-dark(#ffffff, #565047);
+	--seg-on-text: var(--text);
+
+	--font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: var(--font);
+	--font-serif: var(--font);
+	--font-mono: var(--font);
+	--caps: none;
+	--sheet-title: 800 1.8rem / 1.15 var(--font);
+}
+
+:root {
+	color-scheme: light dark;
 }
 
 :root[data-theme='light'] {
@@ -87,48 +257,50 @@ a {
 	font-weight: 400;
 }
 
-/* A bordered card or control. Add .lift for the hard shadow that presses in on tap. */
+/* A card or control. Add .lift for a shadow that gives on tap. */
 .box {
-	border: 1.5px solid var(--line);
+	border: 1.5px solid var(--outline);
+	border-radius: var(--r-m);
 	background: var(--surface);
 }
 
 .lift {
-	box-shadow: 4px 4px 0 var(--shadow);
+	box-shadow: var(--sh-4);
 	transition:
 		transform 0.08s,
 		box-shadow 0.08s;
 }
 
 .lift:active {
-	transform: translate(3px, 3px);
-	box-shadow: 1px 1px 0 var(--shadow);
+	transform: var(--press-far);
+	box-shadow: var(--sh-1);
 }
 
 .btn {
-	border: 1.5px solid var(--line);
+	border: 1.5px solid var(--outline);
+	border-radius: var(--r-pill);
 	background: var(--surface);
-	box-shadow: 3px 3px 0 var(--shadow);
+	box-shadow: var(--sh-3);
 	min-height: 2.9rem;
 	padding: 0 1.2rem;
 	font-family: var(--font-mono);
 	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	text-transform: var(--caps);
 	transition:
 		transform 0.08s,
 		box-shadow 0.08s;
 }
 
 .btn:active {
-	transform: translate(2px, 2px);
-	box-shadow: 1px 1px 0 var(--shadow);
+	transform: var(--press);
+	box-shadow: var(--sh-1);
 }
 
 .btn.primary {
-	background: var(--text);
-	color: var(--bg);
+	background: var(--solid);
+	color: var(--solid-text);
 }
 
 .btn.accent {
@@ -143,13 +315,14 @@ a {
 	transform: translateX(-50%);
 	background: var(--text);
 	color: var(--bg);
-	box-shadow: 3px 3px 0 var(--accent);
+	border-radius: var(--r-pill);
+	box-shadow: var(--sh-toast);
 	padding: 0.55rem 1rem;
 	font-family: var(--font-mono);
 	font-size: 0.8rem;
 	font-weight: 600;
 	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	text-transform: var(--caps);
 	white-space: nowrap;
 	z-index: 50;
 	pointer-events: none;
@@ -169,17 +342,14 @@ a {
 	width: min(100%, 480px);
 	max-height: 85vh;
 	overflow: auto;
-	border-top: 2px solid var(--line);
+	border-top: 2px solid var(--outline);
+	border-radius: var(--r-sheet) var(--r-sheet) 0 0;
 	padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .sheet h2 {
-	font-family: var(--font-serif);
-	font-weight: 400;
-	font-style: italic;
-	font-size: 2.2rem;
+	font: var(--sheet-title);
 	letter-spacing: 0;
-	line-height: 1.05;
 }
 
 @media (min-width: 600px) {
@@ -187,8 +357,9 @@ a {
 		place-items: center;
 	}
 	.sheet {
-		border: 1.5px solid var(--line);
-		box-shadow: 6px 6px 0 var(--shadow);
+		border: 1.5px solid var(--outline);
+		border-radius: var(--r-sheet);
+		box-shadow: var(--sh-6);
 	}
 }
 
@@ -197,4 +368,18 @@ a {
 	.btn {
 		transition: none;
 	}
+}
+
+/* Wording that names a colour says the right one for each style. */
+.only-cozy,
+:root[data-style='cozy'] .only-ink {
+	display: none;
+}
+:root[data-style='cozy'] .only-cozy {
+	display: inline;
+}
+
+/* Keep clocks from jittering: Cozy Modern has no monospaced font. */
+:root[data-style='cozy'] {
+	font-variant-numeric: tabular-nums;
 }

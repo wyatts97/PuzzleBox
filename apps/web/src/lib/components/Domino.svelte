@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** A domino drawn as SVG: square tile, round spots, a line across the middle. */
+	/** A domino drawn as SVG: a tile shaped by the theme, round spots, a line across the middle. */
 	let { a, b, vertical = false }: { a: number; b: number; vertical?: boolean } = $props();
 
 	// Spot positions within one 10×10 half.
@@ -66,6 +66,7 @@
 		height: 100%;
 	}
 	.tile {
+		rx: var(--domino-rx);
 		fill: var(--domino, var(--text));
 		stroke: var(--domino-edge, var(--line));
 		stroke-width: 0.8;

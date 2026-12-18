@@ -31,7 +31,7 @@
 - **Install it like an app** on iPhone and Android (PWA). It works offline and syncs when you reconnect.
 - **Leaderboards for your household or friends.** Every score is checked on the server, so nobody can fake one.
 - **Streaks and stats** for every game, kept on each device.
-- **Light and dark themes** with a clean, square-edged look.
+- **Two themes:** Ink Classic, with clean square edges, and Cozy Modern, with rounded tiles and soft pastels. Both come in light and dark.
 - **Private by default:** no accounts, no ads, no tracking, and no third-party requests. Fonts are bundled with the app.
 - **Open data only:** word lists and clues come from openly licensed sources (see [Credits](#license-and-credits)).
 
@@ -202,11 +202,11 @@ To update WordNet, change the URL in `SOURCES` at the top of the script and dele
 - [x] Fiver, Wordwheel, Four Sides, Pocket Crossword
 - [x] Sudoku and Spots
 - [x] Clusters and Weave, generated automatically from a category bank
+- [x] Theme picker with Ink Classic and Cozy Modern (see [docs/design.md](docs/design.md))
 - [ ] Admin page to preview, edit and schedule puzzles, including crossword clues
 - [ ] Archive of past puzzles
 - [ ] Optional sign-in through OIDC (Authelia, Authentik) behind a reverse proxy
 - [ ] A larger list of accepted Fiver guesses, and a maintained profanity list
-- [ ] Theme picker, once all the games are done, starting with the "Soft tiles" look in [docs/design.md](docs/design.md)
 
 ## License and credits
 
@@ -217,4 +217,4 @@ Third-party data and assets keep their own licences:
 - **Word lists:** [SCOWL](http://wordlist.aspell.net/), via the MIT-licensed `wordlist-english` package.
 - **Crossword answers:** [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list), MIT License, Copyright (c) 2021 Crossword-Nexus.
 - **Crossword clues:** adapted from [Open English WordNet](https://en-word.net/) by John P. McCrae et al., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions are shortened and lightly edited. The game screen shows the same credit. Clusters also uses its word relationships to check that puzzles are fair.
-- **Fonts:** IBM Plex Sans and Mono, Space Grotesk and DM Serif Display, under the SIL Open Font License 1.1, bundled through `@fontsource`.
+- **Fonts:** IBM Plex Sans and Mono, Space Grotesk, DM Serif Display and Nunito, under the SIL Open Font License 1.1, bundled through `@fontsource`.

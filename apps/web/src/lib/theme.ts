@@ -1,38 +1,64 @@
 /**
- * Light/dark preference. "system" follows the device; the others pin it.
- * app.html applies the saved choice before first paint so there's no flash.
+ * Two separate choices. The style is the look ("ink" or "cozy"); light or dark applies to either.
+ * Both are attributes on <html> that app.css reads. app.html sets them before first paint so
+ * there's no flash, and keeps its own copy of the status-bar colours: change them in both places.
  */
+export type StylePref = 'ink' | 'cozy';
+/** "system" follows the device; the others pin it. */
 export type ThemePref = 'system' | 'light' | 'dark';
 
 const KEY = 'pb:theme';
-const PAPER = '#f3efe4';
-const INK = '#14130f';
+const STYLE_KEY = 'pb:style';
+
+/** Each style's page background, for the browser's status bar. */
+const GROUND: Record<StylePref, { light: string; dark: string }> = {
+	ink: { light: '#f3efe4', dark: '#14130f' },
+	cozy: { light: '#f4f1ea', dark: '#211f1b' }
+};
+
+function read(key: string): string | null {
+	try {
+		return localStorage.getItem(key);
+	} catch {
+		return null;
+	}
+}
+
+function write(key: string, value: string | null): void {
+	try {
+		if (value === null) localStorage.removeItem(key);
+		else localStorage.setItem(key, value);
+	} catch {
+		// storage disabled: the choice lasts for this page only
+	}
+}
+
+export const getStyle = (): StylePref => (read(STYLE_KEY) === 'cozy' ? 'cozy' : 'ink');
+
+export function setStyle(style: StylePref): void {
+	write(STYLE_KEY, style === 'ink' ? null : style);
+	const root = document.documentElement;
+	if (style === 'ink') delete root.dataset.style;
+	else root.dataset.style = style;
+	syncThemeColor(getThemePref(), style);
+}
 
 export function getThemePref(): ThemePref {
-	try {
-		const v = localStorage.getItem(KEY);
-		return v === 'light' || v === 'dark' ? v : 'system';
-	} catch {
-		return 'system';
-	}
+	const v = read(KEY);
+	return v === 'light' || v === 'dark' ? v : 'system';
 }
 
 export function systemIsDark(): boolean {
 	return matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
-/** The theme actually showing right now. */
+/** Whether light or dark is showing right now. */
 export function effectiveTheme(pref = getThemePref()): 'light' | 'dark' {
 	return pref === 'system' ? (systemIsDark() ? 'dark' : 'light') : pref;
 }
 
 export function setThemePref(pref: ThemePref): void {
-	try {
-		if (pref === 'system') localStorage.removeItem(KEY);
-		else localStorage.setItem(KEY, pref);
-	} catch {
-		// storage disabled: the choice lasts for this page only
-	}
+	write(KEY, pref === 'system' ? null : pref);
 	const root = document.documentElement;
 	if (pref === 'system') delete root.dataset.theme;
 	else root.dataset.theme = pref;
@@ -40,9 +66,8 @@ export function setThemePref(pref: ThemePref): void {
 }
 
 /** Point the browser/status-bar colour at the theme in use. */
-export function syncThemeColor(pref = getThemePref()): void {
+export function syncThemeColor(pref = getThemePref(), style = getStyle()): void {
 	for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-		const forDark = meta.media.includes('dark');
-		meta.content = pref === 'system' ? (forDark ? INK : PAPER) : pref === 'dark' ? INK : PAPER;
+		meta.content = GROUND[style][pref === 'system' ? (meta.media.includes('dark') ? 'dark' : 'light') : pref];
 	}
 }

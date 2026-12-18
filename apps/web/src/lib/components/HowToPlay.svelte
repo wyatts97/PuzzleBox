@@ -49,21 +49,21 @@
 			</ul>
 
 			<h3>What the colours mean</h3>
-			<div class="example" role="img" aria-label="Example guess SHORE: S is ink, O is red, H, R and E are grey">
+			<div class="example" role="img" aria-label="Example guess SHORE: S is in the right spot, O is in the word but in a different spot, and H, R and E are not in the word">
 				{#each EXAMPLE as t, i (i)}<span class="tile {t.mark}">{t.ch}</span>{/each}
 			</div>
 			<dl class="legend">
 				<div>
 					<dt><span class="tile hit small">s</span></dt>
-					<dd><strong>Ink:</strong> the letter is in the word and in the right spot.</dd>
+					<dd><strong><span class="only-ink">Ink</span><span class="only-cozy">Teal</span>:</strong> the letter is in the word and in the right spot.</dd>
 				</div>
 				<div>
 					<dt><span class="tile near small">o</span></dt>
-					<dd><strong>Red:</strong> the letter is in the word, but in a different spot.</dd>
+					<dd><strong><span class="only-ink">Red</span><span class="only-cozy">Peach</span>:</strong> the letter is in the word, but in a different spot.</dd>
 				</div>
 				<div>
 					<dt><span class="tile miss small">e</span></dt>
-					<dd><strong>Grey:</strong> the letter isn’t in the word (or not as many times as you used it).</dd>
+					<dd><strong><span class="only-ink">Grey</span><span class="only-cozy">Sand</span>:</strong> the letter isn’t in the word (or not as many times as you used it).</dd>
 				</div>
 			</dl>
 			<p class="note">
@@ -141,7 +141,10 @@
 
 			<h3>What the groups are like</h3>
 			<ul class="rules">
-				<li>Groups go from straightforward (paper) through sand and <strong class="red">red</strong> to wordplay (ink).</li>
+				<li>
+					<span class="only-ink">Groups go from straightforward (paper) through sand and <strong class="red">red</strong> to wordplay (ink).</span>
+					<span class="only-cozy">Groups go from straightforward (green) through peach and lilac to wordplay (teal).</span>
+				</li>
 				<li>“___ ball” means a word that goes in the gap, like foot or snow. “Hidden animals” means one is spelled out inside each word.</li>
 			</ul>
 			<p class="note">A perfect game scores 5 points. Each mistake costs one.</p>
@@ -201,7 +204,7 @@
 				<li><strong>≠</strong>: no two squares in the region match.</li>
 				<li>Dotted squares have no rule.</li>
 			</ul>
-			<p class="note">A rule turns dark when its region is full and it holds, and <span class="red">red</span> when it’s full and broken.</p>
+			<p class="note">A rule gets a tick when its region is full and it holds, and turns <span class="red">red</span> when it’s full and broken.</p>
 		{/if}
 
 		<p class="note">A new puzzle arrives every day at midnight, your time.</p>
@@ -220,6 +223,7 @@
 		margin: 0;
 	}
 	.close {
+		border-radius: var(--r-round);
 		width: 2.6rem;
 		height: 2.6rem;
 		display: grid;
@@ -258,10 +262,11 @@
 		color: var(--accent-text);
 	}
 	.kbd {
+		border-radius: var(--r-s);
 		font-family: var(--font-mono);
 		font-size: 0.8em;
 		font-weight: 600;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		border: 1.5px solid var(--line);
 		padding: 0.05rem 0.35rem;
 	}
@@ -271,6 +276,7 @@
 		margin-bottom: 1rem;
 	}
 	.tile {
+		border-radius: var(--r-m);
 		width: 2.75rem;
 		aspect-ratio: 1;
 		display: grid;
@@ -283,6 +289,7 @@
 		background: var(--surface);
 	}
 	.tile.small {
+		border-radius: var(--r-s);
 		width: 2.25rem;
 		font-size: 1.1rem;
 	}
@@ -294,7 +301,7 @@
 	.tile.near {
 		background: var(--near);
 		border-color: var(--near);
-		color: #fff;
+		color: var(--near-text);
 	}
 	.tile.miss {
 		background: var(--miss);
@@ -324,15 +331,16 @@
 		gap: 0.4rem;
 	}
 	.ranks li {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		border: 1.5px solid var(--line);
 		padding: 0.2rem 0.5rem;
 	}
 	.ranks li:first-child {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.done {
 		width: 100%;

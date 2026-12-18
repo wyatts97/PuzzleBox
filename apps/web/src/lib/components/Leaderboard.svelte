@@ -73,8 +73,10 @@
 		border-bottom: 1px solid var(--border);
 	}
 	li.me {
+		border-radius: var(--r-s);
+		box-shadow: var(--sh-0);
 		background: var(--surface);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		font-weight: 600;
 	}
 	.pos,

@@ -91,7 +91,7 @@
 	<ul class="ready">
 		{#each ready as g, i (g.id)}
 			<li>
-				<a class="card lift" class:box={i % 2 === 0} class:feature={i % 2 === 1} href="/play/{g.id}">
+				<a class="card lift" class:box={i % 2 === 0} class:feature={i % 2 === 1} style="--tint: var(--t{i % 6}); --deep: var(--d{i % 6})" href="/play/{g.id}">
 					<span class="badge"><GameIcon id={g.id} size={28} /></span>
 					<strong class="serif">{g.name}</strong>
 					<span class="blurb">{g.blurb}</span>
@@ -125,7 +125,7 @@
 		margin: 0 0 0.4rem;
 		font-size: 0.75rem;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	h1 {
@@ -147,13 +147,14 @@
 		margin-top: 0.9rem;
 	}
 	.chip {
+		border-radius: var(--r-pill);
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
 		padding: 0.35rem 0.65rem;
 		font-size: 0.75rem;
 		font-weight: 600;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.chip svg {
 		fill: none;
@@ -185,6 +186,7 @@
 		min-height: 0;
 	}
 	.card {
+		border-radius: var(--r-l);
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
@@ -195,16 +197,17 @@
 	}
 	.card.feature {
 		background: var(--feature);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		color: #fff;
 	}
 	.badge {
+		border-radius: var(--r-m);
 		width: 2.75rem;
 		height: 2.75rem;
 		display: grid;
 		place-items: center;
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 		--icon-accent: var(--accent);
 	}
 	.feature .badge {
@@ -230,7 +233,7 @@
 		border-top: 1.5px solid var(--line);
 		font-size: 0.7rem;
 		font-weight: 600;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.feature .status {
 		border-color: rgb(255 255 255 / 0.6);
@@ -254,7 +257,7 @@
 	}
 	.tag {
 		font-size: 0.625rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.soon strong {
@@ -264,5 +267,30 @@
 	.short {
 		font-size: 0.75rem;
 		color: var(--muted);
+	}
+	/* Cozy Modern gives every game its own pastel instead of alternating with red. */
+	:global(:root[data-style='cozy']) .card {
+		background: var(--tint);
+		color: var(--text);
+		border-color: transparent;
+	}
+	:global(:root[data-style='cozy']) .badge {
+		background: var(--surface);
+		border: 0;
+		color: var(--deep);
+	}
+	:global(:root[data-style='cozy']) .card strong {
+		font-size: 1.4rem;
+		font-weight: 800;
+	}
+	:global(:root[data-style='cozy']) .blurb {
+		color: color-mix(in srgb, var(--text) 82%, var(--tint));
+	}
+	:global(:root[data-style='cozy']) .status {
+		border: 0;
+		padding-top: 0;
+		font-size: 0.85rem;
+		font-weight: 800;
+		color: color-mix(in srgb, var(--deep) 60%, var(--text));
 	}
 </style>

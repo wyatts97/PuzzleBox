@@ -7,6 +7,10 @@
 	import '@fontsource/ibm-plex-mono/latin-600.css';
 	import '@fontsource/space-grotesk/latin-500.css';
 	import '@fontsource/space-grotesk/latin-700.css';
+	import '@fontsource/nunito/latin-400.css';
+	import '@fontsource/nunito/latin-600.css';
+	import '@fontsource/nunito/latin-700.css';
+	import '@fontsource/nunito/latin-800.css';
 	import '@fontsource/dm-serif-display/latin-400.css';
 	import '@fontsource/dm-serif-display/latin-400-italic.css';
 	import '../app.css';
@@ -182,6 +186,12 @@
 		color: var(--text);
 		padding: 0;
 	}
+	.icon-btn.box {
+		border-radius: var(--r-round);
+	}
+	.brand rect {
+		rx: var(--icon-rx);
+	}
 	.icon-btn.plain {
 		margin-left: -0.6rem;
 	}
@@ -189,7 +199,7 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2;
-		stroke-linecap: square;
+		stroke-linecap: var(--cap);
 	}
 	.icon-btn .dot {
 		fill: currentColor;
@@ -213,7 +223,7 @@
 		gap: 0.75rem;
 		padding: 0.6rem 0.6rem 0.6rem 0.9rem;
 		background: var(--bg);
-		box-shadow: 4px 4px 0 var(--shadow);
+		box-shadow: var(--sh-4);
 		font-size: 0.9rem;
 	}
 </style>

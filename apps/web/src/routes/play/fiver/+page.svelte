@@ -194,6 +194,7 @@
 		gap: 0.45rem;
 	}
 	.tile {
+		border-radius: var(--r-m);
 		width: min(15vw, 3.6rem);
 		aspect-ratio: 1;
 		display: grid;
@@ -206,7 +207,7 @@
 		background: var(--surface);
 	}
 	.tile.filled {
-		border-color: var(--line);
+		border-color: var(--rule);
 		animation: pop 0.1s ease-out;
 	}
 	.tile.hit,
@@ -223,7 +224,7 @@
 	.tile.near {
 		background: var(--near);
 		border-color: var(--near);
-		color: #fff;
+		color: var(--near-text);
 	}
 	.tile.miss {
 		background: var(--miss);

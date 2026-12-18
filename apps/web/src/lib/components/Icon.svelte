@@ -15,7 +15,7 @@
 
 <script lang="ts">
 	/**
-	 * UI icons, drawn in currentColor with square ends to match the Ink theme.
+	 * UI icons, drawn in currentColor with ends that follow the theme.
 	 * The app never uses emoji or symbol characters as icons: add a shape here instead.
 	 */
 	let { name, size = 20, label }: { name: IconName; size?: number | string; label?: string } = $props();
@@ -72,8 +72,8 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2;
-		stroke-linecap: square;
-		stroke-linejoin: miter;
+		stroke-linecap: var(--cap);
+		stroke-linejoin: var(--join);
 	}
 	.fill {
 		fill: currentColor;

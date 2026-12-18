@@ -244,6 +244,7 @@
 		line-height: 1.9rem;
 	}
 	.note {
+		border-radius: var(--r-pill);
 		display: inline-block;
 		padding: 0 0.8rem;
 		background: var(--text);
@@ -252,7 +253,7 @@
 		font-size: 0.8rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.board {
 		display: grid;
@@ -267,12 +268,14 @@
 		gap: 0.45rem;
 	}
 	.word {
+		border-radius: var(--r-m);
+		box-shadow: var(--sh-0);
 		container-type: inline-size;
 		height: 4.6rem;
 		padding: 0 0.15rem;
 		display: grid;
 		place-items: center;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
 		transition:
 			background 0.1s,
@@ -288,17 +291,19 @@
 		text-transform: uppercase;
 	}
 	.word.picked {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.group {
+		border-radius: var(--r-m);
+		box-shadow: var(--sh-0);
 		height: 4.6rem;
 		padding: 0 0.6rem;
 		display: grid;
 		align-content: center;
 		gap: 0.15rem;
 		text-align: center;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
 		animation: land 0.3s ease-out;
 	}
@@ -321,11 +326,12 @@
 		color: #fff;
 	}
 	.group.t4 {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.group.missed {
 		border-style: dashed;
+		border-color: var(--rule);
 	}
 	.lives {
 		display: flex;
@@ -336,10 +342,11 @@
 		color: var(--muted);
 	}
 	.lives i {
+		border-radius: var(--r-round);
 		width: 0.75rem;
 		height: 0.75rem;
-		background: var(--text);
-		border: 1.5px solid var(--line);
+		background: var(--solid);
+		border: 1.5px solid var(--solid);
 	}
 	.lives i.gone {
 		background: transparent;
@@ -394,5 +401,16 @@
 		.group {
 			animation: none;
 		}
+	}
+	/* Cozy Modern: green, peach, lilac, teal. */
+	:global(:root[data-style='cozy']) .group.t1 {
+		background: var(--t1);
+	}
+	:global(:root[data-style='cozy']) .group.t2 {
+		background: var(--t0);
+	}
+	:global(:root[data-style='cozy']) .group.t3 {
+		background: var(--t4);
+		color: var(--text);
 	}
 </style>

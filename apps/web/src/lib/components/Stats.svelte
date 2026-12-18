@@ -47,7 +47,7 @@
 	.numbers span {
 		font-family: var(--font-mono);
 		font-size: 0.625rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.dist {
@@ -66,6 +66,7 @@
 		color: var(--muted);
 	}
 	.bar {
+		border-radius: var(--r-s);
 		background: var(--miss);
 		color: var(--text);
 		text-align: right;

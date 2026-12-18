@@ -393,7 +393,7 @@
 	.clue .mono {
 		font-size: 0.7rem;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.clue strong {
@@ -439,10 +439,10 @@
 	polyline {
 		fill: none;
 		stroke-width: 0.2;
-		stroke-linejoin: bevel;
+		stroke-linejoin: var(--thread-join);
 	}
 	polyline.theme {
-		stroke: var(--text);
+		stroke: var(--solid);
 	}
 	polyline.thread {
 		stroke: var(--accent);
@@ -461,6 +461,7 @@
 		touch-action: none;
 	}
 	.cell span {
+		border-radius: var(--r-m);
 		width: 78%;
 		aspect-ratio: 1;
 		display: grid;
@@ -472,8 +473,8 @@
 		text-transform: uppercase;
 	}
 	.cell.theme span {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.cell.thread span {
 		background: var(--accent);
@@ -484,11 +485,11 @@
 	}
 	.cell.tracing span {
 		background: var(--surface);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		color: var(--text);
 	}
 	.cell.last span {
-		box-shadow: 2px 2px 0 var(--accent);
+		box-shadow: var(--sh-last);
 	}
 	.actions {
 		display: flex;
@@ -506,12 +507,14 @@
 		gap: 0.25rem;
 	}
 	.progress i {
+		border-radius: var(--r-round);
 		width: 0.75rem;
 		height: 0.75rem;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--rule);
 	}
 	.progress i.on {
-		background: var(--text);
+		background: var(--solid);
+		border-color: var(--solid);
 	}
 	.hint-text {
 		font-size: 0.8rem;
@@ -528,13 +531,14 @@
 		gap: 0.35rem;
 	}
 	.found li {
+		border-radius: var(--r-pill);
 		padding: 0.15rem 0.5rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: uppercase;
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.found li.thread {
 		background: var(--accent);

@@ -1,10 +1,18 @@
 # Design notes
 
-Puzzlebox ships one theme today, **Ink**, with light and dark variants. This file records how Ink works and keeps looks we liked for later, so a future theme picker has something to start from.
+Puzzlebox has two themes, picked in Settings: **Ink Classic** (the default) and **Cozy Modern**. Each has a light and a dark variant, and light or dark is a separate choice.
 
-## Ink (current)
+## How themes work
 
-- Every colour is a `light-dark()` pair in `apps/web/src/app.css`: `--bg`, `--surface`, `--text`, `--muted`, `--line`, `--border`, `--shadow`, `--accent`, `--accent-text`.
+- A theme is a set of tokens in `apps/web/src/app.css`: colours, corners, shadows, outlines and fonts. Components use the tokens and never a fixed look.
+- `<html data-style="cozy">` turns on Cozy Modern. No attribute means Ink Classic. `apps/web/src/lib/theme.ts` saves the choice, and a small script in `app.html` applies it before first paint.
+- Both blocks must set every token, because the previews in Settings show each theme inside the other.
+- A few things tokens can't express sit at the end of a component's styles under `:root[data-style='cozy']`: the home card colours, the Clusters groups and the Spots board.
+- Help text that names a colour uses `.only-ink` and `.only-cozy`.
+
+## Ink Classic
+
+- Black ink, cream paper and one red. Every colour is a `light-dark()` pair.
 - Square corners, 1.5px ink outlines and hard offset shadows (`3px 3px 0 var(--shadow)`).
 - Space Grotesk for headings, IBM Plex Sans for text, IBM Plex Mono for labels and clocks. All fonts are bundled.
 - Icons are inline SVG with square stroke caps. No emoji anywhere.
@@ -16,17 +24,14 @@ Puzzlebox ships one theme today, **Ink**, with light and dark variants. This fil
 - Dominoes are solid ink with cream spots and a hard shadow. While you drag one, it turns red and tilts slightly.
 - The tray is a bordered card with a hard shadow and a "Dominoes · N left" header. An empty dashed slot keeps the place of each domino already on the board.
 
-## Saved for later: Soft tiles
+## Cozy Modern
 
-A softer, app-like look we liked for Spots. Keep it in mind as a second theme once all the games are done and there is a theme picker. The interactive mockup is on the "Spots redesign mockups" design canvas (board B).
+Rounded tiles, soft shadows and warm pastels. It grew out of the "Soft tiles" mockup for Spots.
 
-What makes it different from Ink:
+- **Colour:** warm paper ground `#f4f1ea`, white surfaces, ink `#1d1b18`, red `#c8283f`. Teal (`#1f6f66`) marks selected things, main buttons and right answers. The dark variant uses a deep warm grey ground and a light teal.
+- **Six pastels,** each with a strong partner, colour the home cards, Clusters groups and Spots regions:
 
-- **Shape:** rounded everything. Each region is drawn as one merged shape with 14px outer corners. Squares of the same region join with no gap, and a 3px gap separates different regions. Buttons are 44px circles on white with a soft shadow (`0 1px 3px rgba(0,0,0,.12)`).
-- **Colour:** warm paper ground `#f4f1ea`, ink `#1d1b18`, muted `#6b665c`, red `#c8283f` for broken rules.
-- **Region fills,** each with a darker partner used for its rule badge:
-
-  | Fill | Badge |
+  | Pastel | Partner |
   | --- | --- |
   | `#f3b9a7` | `#a23f24` |
   | `#b8d4a6` | `#3f6a29` |
@@ -35,10 +40,12 @@ What makes it different from Ink:
   | `#cfb8e6` | `#6a4596` |
   | `#9fd7cf` | `#1f6f66` |
 
-- **Rule badges:** pills 26px tall on the region's corner. Open rules are white with the region's dark colour as text and border. A rule that's met fills with that dark colour and shows a white check. A broken rule fills red.
-- **Dominoes:** white tiles with rounded corners (rx 2.4 in a 20×10 box), ink spots, and a soft drop shadow (`0 3px 5px rgba(29,27,24,.22)`). While dragging, the domino grows to 108% and the shadow deepens (`0 12px 16px rgba(29,27,24,.3)`). The target squares show as white rounded insets.
-- **Tray:** a white bottom sheet with 28px top corners, a grab handle, four dominoes per row, and a one-line hint ("Drag onto the board · tap to turn").
-- **Header:** centred title, number and clock under it in mono, round back and reset buttons on either side.
-- **Dark variant (not designed yet):** keep the same shapes. Use a deep warm grey ground, region fills at about 35% lightness with the badge colours lifted to stay readable, and dominoes in an off-white so they still stand out.
+- **Shape:** no outlines on raised things, 8 to 28px corners, round icon buttons and pill-shaped buttons.
+- **Type:** Nunito throughout, with no all-caps labels.
+- **Fiver marks:** teal, peach and sand. They differ in lightness as well as hue.
 
-To make it a theme, the shapes would need tokens of their own (corner radius, shadow style, outline width) as well as colours, because Ink's square corners and hard shadows are written into several components.
+### Spots in Cozy Modern
+
+- Each region is one shape with 14px outer corners. Its squares join with no gap, and a 3px gap separates regions.
+- Rules are pills in the region's partner colour. A met rule fills with it and gains a check. A broken rule fills red.
+- Dominoes are white (off-white in dark) with a soft shadow. A dragged domino grows to 108% and its shadow deepens.

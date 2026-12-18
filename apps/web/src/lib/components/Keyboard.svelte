@@ -31,20 +31,21 @@
 		justify-content: center;
 	}
 	.key {
+		border-radius: var(--r-s);
 		flex: 1;
 		max-width: 2.7rem;
 		height: 3.4rem;
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 2px 2px 0 var(--shadow);
+		box-shadow: var(--sh-2);
 		font-family: var(--font-mono);
 		font-weight: 600;
 		text-transform: uppercase;
 		font-size: 0.9rem;
 	}
 	.key:active {
-		transform: translate(2px, 2px);
+		transform: var(--press);
 		box-shadow: none;
 	}
 	.wide {
@@ -59,7 +60,7 @@
 	.near {
 		background: var(--near);
 		border-color: var(--near);
-		color: #fff;
+		color: var(--near-text);
 	}
 	.miss {
 		background: var(--miss);

@@ -273,16 +273,18 @@
 		color: var(--muted);
 	}
 	.chain {
+		border-radius: var(--r-m);
+		box-shadow: var(--sh-0);
 		width: 100%;
 		display: grid;
 		gap: 0.35rem;
 		background: var(--surface);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		padding: 0.65rem 0.9rem;
 	}
 	.count {
 		font-size: 0.7rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.list {
@@ -328,21 +330,22 @@
 		place-items: center;
 	}
 	.note {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		padding: 0.35rem 0.8rem;
 		background: var(--text);
 		color: var(--bg);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		animation: pop 0.18s ease-out;
 	}
 	.note.good {
 		background: var(--accent);
 		color: #fff;
-		box-shadow: 3px 3px 0 var(--line);
+		box-shadow: var(--sh-good);
 	}
 	.board {
 		position: relative;
@@ -359,7 +362,8 @@
 		stroke-linecap: round;
 	}
 	.frame {
-		stroke: var(--line);
+		rx: var(--frame-rx);
+		stroke: var(--rule);
 		stroke-width: 0.7;
 	}
 	.past {
@@ -372,26 +376,27 @@
 		stroke-width: 1.4;
 	}
 	.tile {
+		border-radius: var(--r-m);
 		position: absolute;
 		width: min(15vw, 3.4rem);
 		aspect-ratio: 1;
 		transform: translate(-50%, -50%);
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		font-family: var(--font-display);
 		font-size: 1.6rem;
 		font-weight: 700;
 		text-transform: uppercase;
 	}
 	.tile:active {
-		transform: translate(calc(-50% + 2px), calc(-50% + 2px));
-		box-shadow: 1px 1px 0 var(--shadow);
+		transform: translate(-50%, -50%) var(--press);
+		box-shadow: var(--sh-1);
 	}
 	.tile.used {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.tile.in-word {
 		outline: 3px solid var(--accent);

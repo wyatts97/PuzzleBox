@@ -266,11 +266,12 @@
 		background: var(--line);
 	}
 	.stop {
+		border-radius: var(--r-round);
 		position: absolute;
 		top: 50%;
 		width: 0.6rem;
 		height: 0.6rem;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--rule);
 		background: var(--bg);
 		transform: translate(-50%, -50%);
 	}
@@ -279,19 +280,22 @@
 		border-color: var(--accent);
 	}
 	.pts {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-weight: 600;
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 		padding: 0.15rem 0.5rem;
 		min-width: 2.2rem;
 		text-align: center;
 	}
 	.found {
+		border-radius: var(--r-m);
+		box-shadow: var(--sh-0);
 		width: 100%;
 		text-align: left;
 		background: var(--surface);
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		padding: 0.7rem 0.9rem;
 		color: var(--muted);
 	}
@@ -324,6 +328,7 @@
 		opacity: 0.55;
 	}
 	.note {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-size: 0.9rem;
 		font-weight: 600;
@@ -331,14 +336,14 @@
 		padding: 0.45rem 0.9rem;
 		background: var(--text);
 		color: var(--bg);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		animation: pop 0.18s ease-out;
 	}
 	.note.good {
 		background: var(--accent);
 		color: #fff;
 		font-size: 1.05rem;
-		box-shadow: 3px 3px 0 var(--line);
+		box-shadow: var(--sh-good);
 	}
 	@keyframes pop {
 		from {
@@ -372,6 +377,7 @@
 		stroke-dasharray: 1.6 1.6;
 	}
 	.letter {
+		border-radius: var(--r-round);
 		position: absolute;
 		top: 50%;
 		left: 50%;
@@ -379,9 +385,9 @@
 		aspect-ratio: 1;
 		margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		font-family: var(--font-display);
 		font-size: 1.8rem;
 		font-weight: 700;
@@ -390,7 +396,7 @@
 		transition: transform 0.25s ease;
 	}
 	.letter:active {
-		box-shadow: 1px 1px 0 var(--shadow);
+		box-shadow: var(--sh-1);
 		margin: calc(var(--size) / -2 + 2px) 0 0 calc(var(--size) / -2 + 2px);
 	}
 	.letter.center {
@@ -419,7 +425,7 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2;
-		stroke-linecap: square;
+		stroke-linecap: var(--cap);
 	}
 	.ranks {
 		list-style: none;

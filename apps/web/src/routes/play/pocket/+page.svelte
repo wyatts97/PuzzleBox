@@ -506,14 +506,15 @@
 		position: relative;
 	}
 	.buoy {
+		border-radius: var(--r-round);
 		width: 2.6rem;
 		height: 2.6rem;
 		display: grid;
 		place-items: center;
 		padding: 0;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		background: var(--surface);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		color: var(--text);
 	}
 	.buoy:disabled {
@@ -540,9 +541,10 @@
 		display: grid;
 		gap: 0.2rem;
 		background: var(--bg);
-		box-shadow: 4px 4px 0 var(--shadow);
+		box-shadow: var(--sh-4);
 	}
 	.menu .row {
+		border-radius: var(--r-s);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -562,14 +564,16 @@
 		font-size: 0.75rem;
 	}
 	.switch {
+		border-radius: var(--r-pill);
 		flex: none;
 		width: 2.4rem;
 		height: 1.3rem;
-		border: 1.5px solid var(--line);
+		border: 1.5px solid var(--outline);
 		position: relative;
 		background: var(--surface);
 	}
 	.switch::after {
+		border-radius: var(--r-round);
 		content: '';
 		position: absolute;
 		top: 2px;
@@ -595,7 +599,7 @@
 	}
 	.label {
 		font-size: 0.7rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		color: var(--muted);
 	}
 	.chips {
@@ -604,17 +608,18 @@
 		gap: 0.4rem;
 	}
 	.chips button {
+		border-radius: var(--r-s);
 		padding: 0.45rem 0;
 		border: 1.5px solid var(--line);
 		background: var(--surface);
 		color: var(--text);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 	}
 	.chips button:hover {
-		background: var(--text);
-		color: var(--bg);
+		background: var(--solid);
+		color: var(--solid-text);
 	}
 	.menu .clear {
 		border-top: 1px solid var(--border);
@@ -627,18 +632,18 @@
 		color: var(--muted);
 	}
 	.grid {
-		/* Blocks stay ink-dark in both themes, so they never read as empty squares. */
-		--block: light-dark(#121212, #050504);
+		border-radius: var(--r-m);
+		overflow: var(--clip);
 		width: min(88vw, 20rem);
 		aspect-ratio: 1;
 		display: grid;
 		/* minmax(0, 1fr): plain 1fr lets a square grow to fit its letter and squeeze its neighbours. */
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		grid-template-rows: repeat(5, minmax(0, 1fr));
-		border: 2px solid var(--line);
-		background: var(--block);
+		border: 2px solid var(--grid-edge);
+		background: var(--grid-line);
 		gap: 1.5px;
-		box-shadow: 4px 4px 0 var(--shadow);
+		box-shadow: var(--sh-4);
 	}
 	.cell {
 		position: relative;
@@ -656,11 +661,11 @@
 		background: var(--block);
 	}
 	.cell.word {
-		background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+		background: color-mix(in srgb, var(--cur) 16%, var(--surface));
 	}
 	.cell.cur {
-		background: var(--accent);
-		color: #fff;
+		background: var(--cur);
+		color: var(--cur-text);
 	}
 	.cell.done {
 		background: var(--surface);
@@ -695,8 +700,8 @@
 	}
 	.cell.cur.wrong .letter,
 	.cell.cur.wrong::after {
-		color: #fff;
-		--accent-text: #fff;
+		color: var(--cur-text);
+		--accent-text: var(--cur-text);
 	}
 	/* Revealed letters: a corner flag. */
 	.cell.revealed::before {
@@ -709,7 +714,7 @@
 		border-color: transparent var(--accent) transparent transparent;
 	}
 	.cell.cur.revealed::before {
-		border-right-color: #fff;
+		border-right-color: var(--cur-text);
 	}
 	.note-slot {
 		height: 1.9rem;
@@ -718,24 +723,26 @@
 		place-items: center;
 	}
 	.note {
+		border-radius: var(--r-pill);
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		padding: 0.3rem 0.75rem;
 		background: var(--text);
 		color: var(--bg);
-		box-shadow: 3px 3px 0 var(--shadow);
+		box-shadow: var(--sh-3);
 		animation: pop 0.18s ease-out;
 	}
 	.cluebar {
+		border-radius: var(--r-m);
 		width: 100%;
 		display: grid;
 		grid-template-columns: auto 1fr auto;
 		align-items: stretch;
-		border: 1.5px solid var(--line);
-		background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+		border: 1.5px solid var(--outline);
+		background: color-mix(in srgb, var(--cur) 16%, var(--surface));
 		min-height: 3.6rem;
 	}
 	.cluebar .arrow {
@@ -774,7 +781,7 @@
 	.lists h2 {
 		margin: 0 0 0.4rem;
 		font-size: 0.75rem;
-		text-transform: uppercase;
+		text-transform: var(--caps);
 		padding-bottom: 0.3rem;
 		border-bottom: 1.5px solid var(--line);
 	}
@@ -786,6 +793,7 @@
 		gap: 0.1rem;
 	}
 	.lists li button {
+		border-radius: var(--r-s);
 		width: 100%;
 		display: grid;
 		grid-template-columns: 1.4rem 1fr;
@@ -799,7 +807,7 @@
 		line-height: 1.3;
 	}
 	.lists li button.on {
-		background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+		background: color-mix(in srgb, var(--cur) 16%, var(--surface));
 	}
 	.lists .n {
 		font-weight: 600;
