@@ -11,20 +11,31 @@ import {
 	validTrace,
 	verifyWeave,
 	WEAVE_COLS,
+	weaveKey,
 	weaveScore,
 	weaveWords,
 	wordsInGrid,
 	type WeaveTheme
 } from './weave';
 import { sealWord, unsealWord } from './fiver';
+import { restFrom } from './rotation';
 import { wheelHash } from './wordwheel';
 
 const themes = themesJson as WeaveTheme[];
 const words = weaveWords(dictionary as string[]);
 const trie = buildTrie(words);
-const puzzles = Array.from({ length: 40 }, (_, i) => generateWeave({ themes, trie, secret: 'test', day: 300 + i }));
+const used: [string, number][] = [];
+const make = (day: number, uses = used) => generateWeave({ themes, trie, secret: 'test', day, rest: restFrom(uses, day) });
+const puzzles = Array.from({ length: 40 }, (_, i) => {
+	const p = make(300 + i);
+	used.push([weaveKey(p), 300 + i]);
+	return p;
+});
 
 describe('generateWeave', () => {
+	it('tells themes apart by their thread', () => {
+		expect(new Set(themes.map((t) => t.span)).size).toBe(themes.length);
+	});
 	it('uses every letter exactly once', () => {
 		for (const p of puzzles) {
 			expect(p.letters).toMatch(/^[a-z]{48}$/);
@@ -67,8 +78,8 @@ describe('generateWeave', () => {
 		expect(nearMisses).toBe(0);
 	});
 	it('is the same for everyone, with a new theme each day', () => {
-		expect(generateWeave({ themes, trie, secret: 'test', day: 300 })).toEqual(puzzles[0]);
-		expect(new Set(puzzles.map((p) => p.title)).size).toBeGreaterThanOrEqual(38);
+		expect(make(300, [])).toEqual(puzzles[0]);
+		expect(new Set(puzzles.map((p) => p.title)).size).toBe(40);
 	});
 });
 

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import pocketWords from '../data/pocket-words.json';
 import {
 	answerFor,
+	clashes,
 	fillPocket,
 	formatTime,
 	pocketBucket,
 	pocketScore,
+	refreshPocketClues,
 	sharePocket,
 	slotsFor,
 	toPocketPublic,
@@ -48,6 +51,28 @@ describe('fillPocket', () => {
 
 	it('gives up cleanly when nothing fits', () => {
 		expect(() => fillPocket({ entries: entries.slice(0, 3), seed: 'x', budget: 50 })).toThrow(/word list/);
+	});
+});
+
+describe('real clues', () => {
+	const real = pocketWords as unknown as PocketEntry[];
+	const grids = Array.from({ length: 60 }, (_, i) => fillPocket({ entries: real, seed: `day${i}` }));
+
+	it('never puts clashing answers in one grid', () => {
+		expect(clashes(['cow', 60, 'Milk producer'], ['cows', 60, 'Dairy herd'])).toBe(true);
+		expect(clashes(['tub', 60, 'Bath spot'], ['bath', 60, 'Time to get clean'])).toBe(true);
+		expect(clashes(['car', 60, 'Garage occupant'], ['card', 60, 'Ace or jack'])).toBe(false);
+		const entryOf = new Map(real.map((e) => [e[0], e]));
+		for (const g of grids) {
+			const used = g.clues.map((c) => entryOf.get(answerFor(g.grid, c))!);
+			used.forEach((a, i) => used.slice(i + 1).forEach((b) => expect(clashes(a, b), `${a[0]} and ${b[0]}`).toBe(false)));
+		}
+	});
+	it('updates the clues of a stored puzzle and nothing else', () => {
+		const { clues, grid } = grids[0];
+		const old = clues.map((c, i) => ({ ...c, text: `Old clue ${i}` }));
+		expect(refreshPocketClues(old, grid, real)).toEqual(clues);
+		expect(refreshPocketClues(old, grid, [])).toEqual(old);
 	});
 });
 

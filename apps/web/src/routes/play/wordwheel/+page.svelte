@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import {
 		isPangram,
-		localDate,
 		shareWheel,
 		shuffle,
 		WHEEL_MIN,
@@ -15,6 +14,7 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -22,6 +22,7 @@
 
 	type Puzzle = WheelPublic & { date: string; number: number };
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let outer = $state<string[]>([]);
 	let found = $state<string[]>([]);
@@ -44,16 +45,16 @@
 	const sorted = $derived([...found].sort());
 
 	onMount(async () => {
-		const date = localDate();
+		const { date } = playDay();
 		try {
 			const p = await fetchPuzzle<Puzzle>('wordwheel', date);
 			hashes = new Set(p.hashes);
 			outer = p.outer;
 			found = load<string[]>(`wordwheel:${p.date}`, []);
 			puzzle = p;
-			prefetchTomorrow('wordwheel', date);
+			if (!archived) prefetchTomorrow('wordwheel', date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	});
 
@@ -97,13 +98,13 @@
 		save(`wordwheel:${puzzle.date}`, found);
 		const pts = wheelPoints(w);
 		say(isPangram(w) ? `Pangram! +${pts}` : bonus.has(hash) ? `Bonus word +${pts}` : `+${pts}`, true);
-		recordResult('wordwheel', puzzle.date, { solved: true, bucket: rank!.name });
+		recordResult('wordwheel', puzzle.date, { solved: true, bucket: rank!.name }, archived);
 		if (rank && rank.name !== before) setTimeout(() => !input && say(`Reached ${rank!.name}`, true, 1800), 1200);
 
 		// Batch server updates while someone is on a roll.
 		const date = puzzle.date;
 		clearTimeout(syncTimer);
-		syncTimer = setTimeout(() => submitResult('wordwheel', date, { found }), 1500);
+		if (!archived) syncTimer = setTimeout(() => submitResult('wordwheel', date, { found }), 1500);
 	}
 
 	function press(key: string) {

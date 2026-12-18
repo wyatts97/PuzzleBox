@@ -7,6 +7,7 @@
  * letters never constrain the shapes.
  */
 import { rngFor, shuffle } from './rng';
+import { longestRested, type Rest } from './rotation';
 import { wheelHash } from './wordwheel';
 import { pocketScore, formatTime } from './pocket';
 
@@ -216,8 +217,9 @@ export interface WeaveOptions {
 	/** Ordinary words, which earn hints. */
 	trie: TrieNode;
 	secret: string;
-	/** Day number. Themes are dealt in a shuffled order, so one only comes back once they've all been used. */
 	day: number;
+	/** By thread, as in `weaveKey`. A theme only comes back once every other one has been used. */
+	rest: Rest;
 }
 
 export interface WeavePuzzle extends WeaveSolution {
@@ -225,11 +227,13 @@ export interface WeavePuzzle extends WeaveSolution {
 	extras: string[];
 }
 
-export function generateWeave({ themes, trie, secret, day }: WeaveOptions): WeavePuzzle {
-	const deck = shuffle(themes, rngFor(secret, 'weave-deck'));
-	for (let skip = 0; skip < 4; skip++) {
+/** What marks a theme as used: its thread, which no other theme shares and every stored puzzle has. */
+export const weaveKey = (solution: Pick<WeaveSolution, 'words'>): string => solution.words[0];
+
+export function generateWeave({ themes, trie, secret, day, rest }: WeaveOptions): WeavePuzzle {
+	const next = longestRested(themes, (t) => t.span, rest, `${secret}:weave`).slice(0, 4);
+	for (const [skip, theme] of next.entries()) {
 		const rand = rngFor(secret, 'weave', String(day), String(skip));
-		const theme = deck[(day + skip * Math.floor(deck.length / 4)) % deck.length];
 		let fallback: WeavePuzzle | null = null;
 		for (let tries = 0; tries < 60; tries++) {
 			const chosen = chooseWords(theme.words, CELLS - theme.span.length, rand);

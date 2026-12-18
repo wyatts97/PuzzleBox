@@ -3,8 +3,7 @@
  * letter as a hit (right letter, right spot), near (in the word, elsewhere)
  * or miss.
  */
-import { dayNumber } from './date';
-import { rngFor, shuffle } from './rng';
+import { longestRested, type Rest } from './rotation';
 
 export type Mark = 'hit' | 'near' | 'miss';
 
@@ -32,16 +31,10 @@ export function scoreGuess(guess: string, answer: string): Mark[] {
 	return marks;
 }
 
-/**
- * Deterministic daily answer. The answer list is shuffled once per full cycle
- * (seeded by the instance secret), so no word repeats until all have been used.
- */
-export function pickFiverAnswer(answers: readonly string[], date: string, secret: string): string {
+/** A day's answer. No word comes back until every other one has been used. */
+export function pickFiverAnswer(answers: readonly string[], secret: string, rest: Rest): string {
 	if (answers.length === 0) throw new Error('empty answer list');
-	const n = Math.max(0, dayNumber(date) - 1);
-	const cycle = Math.floor(n / answers.length);
-	const order = shuffle(answers, rngFor(secret, 'fiver', String(cycle)));
-	return order[n % answers.length];
+	return longestRested(answers, (w) => w, rest, `${secret}:fiver`)[0];
 }
 
 /**

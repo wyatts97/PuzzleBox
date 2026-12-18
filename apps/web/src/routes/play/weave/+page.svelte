@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import {
 		formatTime,
-		localDate,
 		shareWeave,
 		unsealWord,
 		weaveBucket,
@@ -19,6 +18,7 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -39,6 +39,7 @@
 		done: boolean;
 	}
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let answer = $state<Answer>({ title: '', words: [], paths: [] });
 	let s = $state<Saved>({ found: [], extras: [], hints: 0, hinted: '', seconds: 0, done: false });
@@ -63,7 +64,7 @@
 	const towards = $derived(s.extras.length % WEAVE_PER_HINT);
 
 	onMount(() => {
-		const date = localDate();
+		const { date } = playDay();
 		(async () => {
 			try {
 				const p = await fetchPuzzle<Puzzle>('weave', date);
@@ -73,9 +74,9 @@
 				if ((saved.found ?? []).every((w) => answer.words.includes(w))) s = { ...s, ...saved };
 				puzzle = p;
 				if (s.done) showResult = true;
-				prefetchTomorrow('weave', date);
+				if (!archived) prefetchTomorrow('weave', date);
 			} catch {
-				loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+				loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 			}
 		})();
 
@@ -232,8 +233,8 @@
 		if (!puzzle) return;
 		s.done = true;
 		persist();
-		recordResult('weave', puzzle.date, { solved: true, bucket: weaveBucket(s.seconds) });
-		submitResult('weave', puzzle.date, { found: s.found, hints: s.hints, seconds: s.seconds });
+		recordResult('weave', puzzle.date, { solved: true, bucket: weaveBucket(s.seconds) }, archived);
+		if (!archived) submitResult('weave', puzzle.date, { found: s.found, hints: s.hints, seconds: s.seconds });
 		say(`Solved in ${formatTime(s.seconds)}`);
 		setTimeout(() => (showResult = true), 1700);
 	}
@@ -271,7 +272,7 @@
 		<p class="error">{loadError}</p>
 	{:else if puzzle}
 		<div class="clue box">
-			<span class="mono">Today’s theme</span>
+			<span class="mono">{archived ? 'Theme' : 'Today’s theme'}</span>
 			<strong>{puzzle.clue}</strong>
 		</div>
 

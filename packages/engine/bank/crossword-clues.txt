@@ -1,0 +1,5041 @@
+# Every answer the Pocket Crossword can use, with its clue.
+#
+#   answer: Clue
+#
+# - Answers are 3 to 5 letters. If a word isn't here, it never appears in a grid.
+# - Keep clues short (72 characters at most), friendly and fair. "___" marks a blank to fill in.
+# - A clue can't contain its answer, or a word that starts the same way.
+# - Straight quotes are fine; they're turned into curly ones.
+#
+# After editing, run `npm run words`, which checks all of this.
+
+## 3 letters
+
+abc: Start of a children's song
+abs: Muscles worked by sit-ups
+ace: Card that can beat a king
+act: Part of a play
+ada: Computing pioneer Lovelace
+add: Find the sum
+ado: Fuss
+aft: Toward the back of a ship
+age: Number on a birthday cake
+ago: In the past
+aid: Help
+ail: Feel poorly
+aim: Line up a shot
+air: What fills a balloon
+ale: Pub pint
+all: Every bit
+alp: Swiss peak
+alt: Key beside the space bar
+amp: Guitarist's loudspeaker
+ant: Picnic pest
+any: One or more, no matter which
+ape: Gorilla or gibbon
+apr: Month of showers, for short
+apt: Fitting
+arc: Rainbow's shape
+are: "How ___ you?"
+ark: Noah's boat
+arm: Sleeve filler
+art: Gallery display
+ash: Campfire leftovers
+ask: Pose a question
+asp: Snake in Cleopatra's story
+ass: Donkey
+ate: Had dinner
+atm: Cash machine
+aug: Summer month, for short
+awe: Wonder
+awl: Tool for punching holes in leather
+axe: Lumberjack's tool
+baa: Sound from a sheep
+bad: Not good
+bag: Grocery carrier
+bam: "Pow!"
+ban: Forbid
+bar: Place for a nightcap
+bat: Cave dweller that hangs upside down
+bay: Sheltered bit of coast
+bed: Place to sleep
+bee: Honey maker
+beg: Plead
+ben: Big clock's name
+bet: Wager
+bib: Baby's mealtime wear
+bid: Auction offer
+big: Large
+bin: Recycling container
+bit: Tiny amount
+biz: Show ___
+blt: Sandwich with bacon
+bmi: Height and weight stat, for short
+boa: Feathery scarf
+bob: Short haircut
+bod: Physique, casually
+bog: Marshy ground
+boo: Shout from a ghost
+bop: Dance to pop music
+bot: Automated chat partner
+bow: Archer's need
+box: Cardboard container
+boy: Young lad
+bra: Support garment
+bud: Flower that hasn't opened
+bug: Software glitch
+bun: Burger holder
+bus: School transport
+but: "However"
+buy: Purchase
+bye: "See you!"
+cab: Taxi
+cad: Scoundrel
+cam: Web video device, for short
+can: Soup container
+cap: Baseball player's hat
+car: Garage occupant
+cat: Pet that purrs
+caw: Crow's cry
+ceo: Company's top boss
+cob: Corn's center
+cod: Fish in fish and chips
+cog: Gear tooth
+con: Swindle
+coo: Dove's sound
+cop: Police officer, informally
+cot: Camp bed
+cow: Milk producer
+coy: Pretending to be shy
+cpu: Computer's brain
+cry: Shed tears
+cub: Young bear
+cud: What a cow chews
+cue: Pool player's stick
+cup: Tea holder
+cur: Mangy mutt
+cut: Use scissors
+dab: Pat gently
+dad: Father
+dam: Beaver's construction
+day: Monday or Friday
+deb: Young lady at a ball, for short
+dec: Holiday month, for short
+den: Lion's home
+dew: Morning moisture on grass
+did: "I ___ it my way"
+die: Single game cube
+dig: Use a shovel
+dim: Not very bright
+din: Racket
+dip: Salsa or hummus
+doc: One of Snow White's seven friends
+doe: Female deer
+dog: Best friend, for many
+doh: Homer Simpson's cry
+don: Put on, as a hat
+dos: Party hairstyles
+dot: Top of an i
+dry: Like a desert
+dub: Add new voices to a film
+dud: Firework that fizzles
+due: Like a library book that must go back
+dug: Used a spade
+duo: Pair
+dvd: Movie disc
+dye: Change hair color
+ear: Place for a hoop or stud
+eat: Have a meal
+ebb: Go out, like the tide
+eek: "A mouse!"
+eel: Slippery swimmer
+egg: Omelet need
+ego: Sense of self-importance
+elf: Santa's helper
+elk: Large antlered animal
+ell: Letter after kay
+elm: Shade tree
+emu: Big bird that can't fly
+end: Finish
+eon: Ages and ages
+era: Period of history
+erg: Small unit of energy
+err: Make a mistake
+est: New York winter clock setting
+eta: Pilot's estimate, for short
+eve: Night before a holiday
+ewe: Mother of a lamb
+eye: Part of a needle
+fab: Wonderful, to a Beatles fan
+fad: Passing craze
+fan: Sports supporter
+faq: Web page of common queries
+far: Not near
+fat: Butter or lard
+fax: Old-school office transmission
+fbi: Agency in "The X-Files"
+feb: Shortest month, for short
+fed: Gave food to
+fee: Charge for a service
+fen: Wetland
+few: Not many
+fez: Hat with a tassel
+fib: Little lie
+fig: Fruit in a Newton cookie
+fin: Shark's giveaway
+fir: Christmas tree choice
+fit: In good shape
+fix: Repair
+flu: Winter illness
+fly: Travel by plane
+fob: Keychain attachment
+foe: Enemy
+fog: Driver's hazard
+fop: Man obsessed with his clothes
+for: Opposite of against
+fox: Sly animal
+fri: Casual day at the office, for short
+fry: Cook in oil
+fun: What a party should be
+fur: Coat on a cat
+gab: Chatter
+gad: Wander about for pleasure
+gag: Joke
+gal: Guy's counterpart
+gap: Space between teeth
+gas: Car's fuel
+gay: Part of LGBTQ
+gdp: Measure of a nation's economy
+gee: "Wow!"
+gel: Hair styling goo
+gem: Ruby or emerald
+gen: Millennials or Boomers, for short
+get: Obtain
+gig: Band's booking
+gin: Spirit in a martini
+gnu: African antelope
+gob: Sticky lump
+god: Zeus or Thor
+goo: Sticky stuff
+gop: Republicans' party, for short
+got: Received
+gpa: Student's average, for short
+gps: Driver's direction giver
+gum: Bubble maker
+gun: Starter's pistol, for one
+gut: Belly
+guy: Fellow
+gym: Place to work out
+had: Owned
+ham: Easter meat
+han: Solo of "Star Wars"
+hat: Magician's rabbit holder
+haw: Partner of hem
+hay: Barn bale
+hem: Bottom of a skirt
+hen: Egg layer
+her: That woman's
+hew: Chop with an axe
+hex: Witch's curse
+hey: "Yo!"
+him: That man
+hip: Cool
+his: Like that man's things
+hit: Chart-topping song
+hoe: Gardener's weeding tool
+hog: Farm animal
+hop: Move like a bunny
+hot: Like fresh coffee
+how: In what way
+hub: Center of a wheel
+hue: Shade of color
+hug: Warm embrace
+hum: Sing with closed lips
+hun: Attila, for one
+hut: Simple shelter
+ice: Skater's surface
+icu: Hospital area for the sickest patients, briefly
+icy: Slippery in winter
+iii: Three, to a Roman
+ilk: Kind or sort
+ill: Under the weather
+imp: Mischievous little creature
+ink: Printer's need
+inn: Traveler's lodging
+ion: Charged particle
+iou: Debtor's note
+ipo: Company's stock market debut
+ire: Anger
+irk: Annoy
+irs: Tax collectors, for short
+its: Belonging to that thing
+ivy: Climbing plant
+jab: Quick punch
+jag: Sharp point
+jam: Toast topping
+jar: Pickle container
+jaw: Chin's place
+jay: Blue bird
+jet: Fast plane
+jig: Lively Irish dance
+job: Way to earn a living
+jog: Run at an easy pace
+jot: Write quickly
+joy: Happiness
+jug: Milk container
+jut: Stick out
+kat: Kit ___ (chocolate bar)
+keg: Beer barrel
+key: Lock opener
+kgb: Cold War spies
+kid: Young goat
+kin: Family
+kit: Drummer's set
+lab: Chemist's workplace
+lad: Young man
+lag: Online gamer's complaint
+lam: On the ___ (running from the law)
+lap: Once around the track
+law: Attorney's field
+lax: Not strict
+lay: Put down
+lcd: Flat-screen TV type
+lea: Grassy field
+led: Was in front
+lee: Side sheltered from the wind
+leg: Drumstick, for one
+let: Allow
+lid: Pot cover
+lie: Tell tales
+lip: Balm target
+lit: Glowing, like a lamp
+lob: High, arching tennis shot
+log: Piece of firewood
+loo: London bathroom
+lop: Chop off
+lot: Place to park
+low: Like a limbo bar
+lox: Bagel topping
+lug: Haul with effort
+lux: ___ lighting (camera-friendly)
+lye: Soap maker's chemical
+mac: Cheese's partner
+mad: Angry
+man: Chess piece
+map: Treasure hunter's guide
+mar: Spoil the look of
+mat: Yoga class need
+maw: Gaping mouth
+max: Upper limit, for short
+may: Month after April
+mba: Degree for a future CEO
+med: Type of school for future doctors
+meg: One of the "Little Women"
+men: Barbershop customers
+met: Got introduced
+mew: Kitten's cry
+mic: Singer's stage need
+mid: In the center of
+mil: Thousandth of an inch
+min: Lower limit, for short
+mix: Stir together
+mob: Unruly crowd
+mod: Like 1960s London fashion
+mom: May honoree
+mon: Start of the workweek, for short
+moo: Sound from a pasture
+mop: Floor cleaner
+mow: Cut the lawn
+mph: Speed sign letters
+mrs: Title for a married woman
+msg: Text, for short
+mud: Pig's playground
+mug: Coffee holder
+mum: Keep quiet, with "stay"
+mvp: Top player's award
+nab: Catch red-handed
+nag: Pester
+nan: Grandma, in Britain
+nap: Short sleep
+nay: No vote
+neo: Hero of "The Matrix"
+net: Fisherman's need
+new: Just out of the box
+nib: Pen point
+nil: Nothing
+nit: Tiny thing to pick
+nix: Say no to
+nod: Silent yes
+nog: Egg drink at Christmas
+non: French refusal
+nor: Neither's partner
+not: "___ a chance!"
+now: This instant
+nth: To the ___ degree
+nub: Small knob
+nun: Sister in a convent
+nut: Bolt's partner
+oaf: Clumsy sort
+oak: Acorn's source
+oar: Rower's need
+oat: Granola grain
+obi: Kimono sash
+oct: Halloween's month, for short
+odd: Like one or three
+ode: Poem of praise
+off: Not on
+oft: Frequently, to a poet
+oil: Salad dressing ingredient
+old: Like an antique
+one: Lowest whole number on a die
+opt: Choose
+orb: Sphere
+ore: Miner's find
+our: Belonging to us
+out: Not at home
+owe: Be in debt
+owl: Night hooter
+own: Have
+pac: ___-Man (dot gobbler)
+pad: Place to jot notes
+pal: Buddy
+pan: Frying need
+par: Golfer's goal
+pas: Dads, to some
+pat: Gentle tap
+paw: Cat's foot
+pay: Hand over the money
+pbs: "Sesame Street" network, for decades
+pea: Princess's mattress problem
+peg: Cribbage marker
+pen: Writer's need
+pep: Energy
+per: For each
+pet: Dog or goldfish
+pew: Church seat
+phd: Highest university degree, for short
+phi: Greek letter
+pie: Thanksgiving dessert
+pig: Animal with a curly tail
+pin: Bowling target
+pip: Apple seed
+pit: Center of a peach
+ply: Layer of tissue
+pod: Whale group
+poi: Hawaiian taro dish
+pol: One running for office, for short
+pop: Balloon's end
+pot: Stew vessel
+pow: Comic book punch sound
+pox: Chicken ___
+pro: Expert
+pry: Open with a crowbar
+psi: Tire pressure letters
+pub: Place for a pint
+pug: Flat-faced dog
+pun: Play on words
+pup: Young seal
+put: Place
+rad: Awesome, to a surfer
+rag: Cleaning cloth
+raj: British rule in India
+ram: Male sheep
+ran: Took part in a marathon
+rap: Genre for Jay-Z
+rat: Rodent with a long tail
+raw: Like sushi fish
+ray: Flat fish, or a sunbeam
+rbi: Slugger's stat, for short
+red: Color of a stop sign
+ref: Whistle blower
+rem: Sleep stage with dreams
+rep: One lift at the gym
+rev: Gun the engine
+rex: T. ___ (big dinosaur)
+rho: Greek letter that looks like a P
+rib: Barbecue piece
+rid: Free (of)
+rig: Big truck
+rim: Basketball hits it on a near miss
+rip: Tear
+rna: DNA's cousin
+rob: Hold up
+rod: Fishing need
+roe: Fish eggs
+rot: Go bad
+row: Line of seats
+rpm: Record player speed letters
+rub: Massage
+rue: Regret
+rug: Floor covering
+rum: Pirate's drink
+run: Sprint
+rut: Boring routine
+rye: Bread for a Reuben
+sac: Spider's egg holder
+sad: Blue
+sag: Droop
+sam: Uncle in a star-spangled hat
+sap: Maple tree liquid
+sat: Used a chair
+saw: Carpenter's tool
+sax: Jazz instrument, for short
+say: Speak
+sea: Place for a ship
+sec: Brief moment, for short
+see: Notice
+sep: Back-to-school month, for short
+set: Tennis match part
+sew: Use a needle and thread
+sex: Male or female
+she: That girl
+shy: Afraid to speak up
+sib: Bro or sis
+sic: Order a dog to attack
+sin: Envy or greed
+sip: Small drink
+sir: Knight's title
+sis: Bro's counterpart
+sit: Dog trainer's command
+six: Half a dozen
+ski: Head down a snowy slope
+sky: Where clouds float
+sly: Like a fox
+sob: Cry hard
+sod: Instant lawn
+sol: Note after fa
+son: Male child
+sop: Soak (up)
+sos: Call for help at sea
+sow: Plant seeds
+soy: Tofu source
+spa: Place for a massage
+spy: James Bond, for one
+sty: Pig's home
+sub: Long sandwich
+sue: Take to court
+sum: Addition answer
+sun: Center of our solar system
+sup: Have an evening meal, old-style
+suv: Big family vehicle
+tab: Bar bill
+tad: Small amount
+tag: Playground chasing game
+tam: Scottish cap
+tan: Beach souvenir
+tao: Philosophy of yin and yang
+tap: Kitchen sink feature
+tar: Road-paving goo
+tat: Body ink, for short
+tau: Greek T
+tax: Addition to a price
+tea: Drink with scones
+ted: Lasso who coaches soccer on TV
+tee: Golf ball's perch
+ten: Perfect score
+the: Most common English word
+thu: Turkey day's day, for short
+tic: ___-tac-toe
+tie: Game with no winner
+tin: Sardine container
+tip: Extra for a waiter
+tlc: Gentle care, for short
+tnt: Explosive letters
+toe: Sock tip
+tom: Male turkey
+ton: Two thousand pounds
+too: Also
+top: Spinning toy
+tor: Rocky hill
+tot: Small child
+tow: Pull, as a broken-down car
+toy: Teddy bear or yo-yo
+try: Make an effort
+tub: Bath spot
+tue: Day after Mon
+tug: Harbor boat
+tum: Baby's belly
+tut: King found in an Egyptian tomb
+tux: Groom's outfit, for short
+two: Number in a couple
+ufo: Sighting near Roswell
+uke: Small Hawaiian guitar, for short
+ump: Caller of balls and strikes
+uno: Card game, or Spanish "one"
+url: Web address
+urn: Large coffee server
+usa: Fourth of July chant
+use: Put to work
+vac: Carpet cleaner, for short
+van: Mover's vehicle
+vat: Wine maker's tub
+vcr: Old tape player
+vet: Pet doctor
+vex: Annoy
+via: By way of
+vie: Compete
+vim: Energy
+vip: Important person, for short
+vow: Wedding promise
+wad: Lump of chewing gum
+wag: Happy tail motion
+wan: Pale
+war: Simple card game
+was: Used to be
+wax: Candle material
+way: Path
+web: Spider's creation
+wed: Get married
+wee: Tiny, in Scotland
+wet: Like the end of a pool slide
+who: Dr. ___ of TV
+why: Toddler's constant question
+wig: Fake hair
+win: Come in first
+wit: Clever humor
+wiz: Whole lot of talent, in slang
+woe: Great sadness
+wok: Stir-fry pan
+won: Took first place
+woo: Try to win over
+wow: "Amazing!"
+wry: Dryly funny
+yak: Shaggy Himalayan animal
+yam: Orange Thanksgiving side
+yap: Bark like a small dog
+yay: "Woo-hoo!"
+yea: Vote in favor
+yen: Japanese money
+yep: "Sure thing"
+yes: Answer to a proposal, hopefully
+yet: Up to now
+yin: Yang's partner
+yip: Puppy's sound
+yon: Hither's partner
+you: "I love ___"
+yum: "Delicious!"
+zag: Zig's opposite
+zap: Cook in the microwave
+zed: Last letter, in London
+zee: Alphabet ender
+zen: Calm state of mind
+zig: Make a sharp turn
+zip: Close a jacket
+zit: Teen's skin problem
+zoo: Home for captive lions
+
+## 4 letters
+
+aarp: Group for Americans over 50
+abcs: Kindergarten basics
+abed: Still under the covers
+abet: Help with a crime
+able: Having the skills
+ably: With skill
+abut: Share a border with
+ache: Dull pain
+achy: Sore all over
+acid: Lemon juice or vinegar
+acme: Highest point
+acne: Teen's complexion concern
+acre: Measure of farmland
+adam: Eve's partner
+aeon: Immense stretch of time
+afar: At a great distance
+afro: Big, round hairstyle
+agar: Petri dish gel
+aged: Like fine cheese
+agog: Wide-eyed with excitement
+agua: Water, in Spanish
+ahem: Throat-clearing sound
+aide: Senator's assistant
+airs: Snobby person's put-ons
+airy: Light and breezy
+ajar: Open a crack
+akin: Related
+alas: Sad sigh of a word
+ally: Friend in wartime
+alms: Money for the poor
+aloe: Sunburn soother
+also: In addition
+alto: Choir voice below soprano
+alum: Former student, for short
+amid: In the middle of
+amok: Run ___ (go wild)
+anew: From the beginning again
+anon: Soon, to Shakespeare
+ante: Poker player's opening chip
+anti: Against
+apex: Tip of a pyramid
+apse: Curved end of a church
+aqua: Blue-green
+arch: McDonald's logo shape
+area: Length times width
+aria: Opera solo
+arid: Bone-dry
+arms: Octopus's eight
+army: Soldiers' group
+arts: Martial ___
+asap: "Right away!" in an email
+ashy: Pale gray
+atom: Tiny building block of matter
+atop: Resting on
+aunt: Cousin's mom
+aura: Glow around a person
+auto: Car
+aver: State as true
+avid: Very keen
+avow: Declare openly
+away: On vacation
+awed: Filled with wonder
+awol: Missing from the barracks
+awry: Off course
+axis: Line that Earth spins around
+axle: Rod between two wheels
+baba: Ali ___ and the Forty Thieves
+babe: Pig in a sheep-herding movie
+baby: Crib occupant
+back: Opposite of front
+bade: Told, old-style
+bail: Money to get out of jail
+bait: Worm on a hook
+bake: Make cookies
+bald: Having no hair
+bale: Bundle of hay
+balk: Refuse to go ahead
+ball: Cinderella's big event
+balm: Soothing lip product
+band: The Beatles, for one
+bane: Cause of misery
+bang: Firecracker's sound
+bank: Place for savings
+barb: Sharp point on a wire
+bard: Shakespeare, with "the"
+bare: Like Old Mother Hubbard's cupboard
+bark: Tree covering
+barn: Home for horses
+bart: Cartoon boy with a skateboard
+base: First, second or third
+bash: Big party
+bask: Lie in the sun
+bass: Low-pitched guitar
+bath: Tub time
+bats: Cave colony
+bawl: Cry loudly
+bead: Bit of a necklace
+beak: Bird's bill
+beam: Gymnast's balancing spot
+bean: Chili ingredient
+bear: Hibernating animal
+beat: Drummer's creation
+beau: Boyfriend
+beef: Hamburger meat
+been: "Where have you ___?"
+beep: Microwave's signal
+beer: Keg contents
+beet: Dark red root vegetable
+bell: Ringer in a tower
+belt: Pants holder
+bend: Do a yoga move
+bent: Not straight
+berg: Titanic sinker, for short
+best: Better than all the rest
+beta: Early version of software
+bevy: Large group
+bias: Unfair leaning
+bide: ___ your time
+bike: Two-wheeler
+bile: Liver fluid
+bilk: Cheat out of money
+bill: It comes after a restaurant meal
+bind: Tie together
+bird: Robin or wren
+bite: Mosquito's mark
+blab: Spill a secret
+blah: Dull
+bleu: Cordon ___
+blip: Spot on a radar screen
+blob: Shapeless mass
+bloc: Group of allied nations
+blog: Online journal
+blot: Ink stain
+blow: Put out birthday candles
+blue: Color of a clear sky
+blur: Out-of-focus image
+boar: Wild pig
+boat: Yacht or canoe
+bode: ___ well (be a good sign)
+body: Everything below the neck
+boil: Heat water for pasta
+bold: Daring
+bolo: String tie
+bolt: Lightning flash
+bomb: Box-office disaster
+bond: 007
+bone: Dog's treat
+bong: Deep bell sound
+bony: Very skinny
+book: Library loan
+boom: Sound of thunder
+boon: Lucky benefit
+boor: Rude person
+boot: Cowboy's footwear
+bore: Dull person
+born: Brought into the world
+boss: One who can fire you
+both: The two together
+bout: Boxing match
+bowl: Cereal holder
+boxy: Square in shape
+bozo: Clown's name
+brad: Actor Pitt
+brag: Show off with words
+bran: Muffin ingredient with fiber
+brat: Spoiled child
+bray: Make a donkey's sound
+brew: Make coffee
+brie: Soft French cheese
+brig: Ship's jail
+brim: Edge of a hat
+brio: Lively spirit
+brit: Londoner, for short
+brow: Forehead
+buck: Dollar
+buff: Very muscular
+bulb: Tulip starter
+bulk: Costco buying quantity
+bull: Matador's opponent
+bump: Speed ___ (parking lot feature)
+bunk: Top or bottom bed
+buns: Hot dog holders
+bunt: Short hit in baseball
+buoy: Floating marker
+burn: Leave toast in too long
+burp: Baby's after-meal sound
+burr: Prickly seed case
+bury: Hide a bone in the yard
+bush: Shrub
+bust: Head-and-shoulders statue
+busy: Having lots to do
+butt: Rear end
+buzz: Bee's sound
+byte: Eight bits
+cafe: Place for a latte
+cage: Hamster's home
+cake: Birthday dessert
+calf: Cow's baby
+call: Use a phone
+calm: Peaceful
+camo: Hunter's clothing pattern
+camp: Sleep in a tent
+cane: Walking stick
+cant: "No ___ do"
+cape: Superman's back covering
+capo: Guitarist's clamp
+card: Mother's Day purchase
+care: Give a hoot
+carp: Pond fish
+cart: Supermarket need
+case: Detective's assignment
+cash: Dollars and cents
+cask: Barrel for wine
+cast: Actors in a play
+cave: Stalactite site
+cede: Give up, as land
+cell: Prisoner's room
+cent: Penny
+chad: African country on a lake of the same name
+chap: Fellow, in England
+char: Blacken on the grill
+chat: Talk casually
+chef: Restaurant cook
+chew: Work on gum
+chic: Stylish
+chin: Beard's place
+chip: Salsa scooper
+chit: Note of money owed
+chop: Cut like a karate expert
+chow: Food, informally
+chug: Drink in one go
+chum: Good buddy
+ciao: "Bye" in Italy
+cite: Mention as a source
+city: Paris or Tokyo
+clad: Dressed
+clam: Chowder ingredient
+clan: Scottish family group
+clap: Show appreciation
+claw: Crab's pincher
+clay: Potter's material
+clip: Paper fastener
+clod: Lump of dirt
+clog: Wooden shoe
+clop: Hoofbeat sound
+clot: Thickened blood
+cloy: Be too sweet
+club: Golfer's need
+clue: Detective's find
+coal: Bad child's stocking stuffer
+coat: Winter wear
+coax: Gently persuade
+coca: ___-Cola
+coda: End of a piece of music
+code: Programmer's creation
+coif: Fancy hairdo
+coil: Wind into loops
+coin: Quarter or dime
+coke: Pepsi rival
+cola: Fizzy brown drink
+cold: Like January in Canada
+cole: ___ slaw
+colt: Young horse
+coma: Long state of unconsciousness
+comb: Hair tidying tool
+come: "___ here, boy!"
+cone: Ice cream holder
+conk: Hit on the head
+cook: Make dinner
+cool: Slightly cold
+coop: Chicken's home
+cope: Manage under stress
+copy: Use a Xerox machine
+cord: Lamp's plug-in part
+core: Middle of an apple
+cork: Wine bottle stopper
+corn: Vegetable on the cob
+cost: Price
+cote: Dove's shelter
+coup: Sudden overthrow
+cove: Small bay
+cowl: Monk's hood
+cows: Dairy herd
+cozy: Warm and snug
+crab: Sideways walker on the beach
+crag: Steep, rugged rock
+cram: Study at the last minute
+craw: Bird's throat pouch
+crew: Ship's workers
+crib: Baby's bed
+crop: Farmer's harvest
+crow: Scarecrow's target
+crud: Disgusting gunk
+crux: Heart of the matter
+cube: Ice tray shape
+cuff: Shirt sleeve's end
+cull: Pick out and remove
+cult: ___ classic (movie with devoted fans)
+curb: Edge of the street
+curd: Whey's partner
+cure: Make well
+curl: Ringlet of hair
+curt: Rudely brief
+cusp: Point where two zodiac signs meet
+cuss: Swear
+cute: Like a puppy
+cyan: Greenish-blue printer ink
+czar: Old Russian ruler
+dada: Baby's first word, maybe
+daft: Silly, to a Brit
+dale: Valley
+dame: Judi Dench's title
+damp: Slightly wet
+dane: Person from Copenhagen
+dank: Cold and wet, like a cellar
+dare: Alternative to truth
+dark: Like a room with the lights off
+darn: Mend a sock
+dart: Pub game missile
+dash: Short race
+data: Facts and figures
+date: Dinner and a movie, perhaps
+daub: Smear with paint
+dawn: Sunrise
+days: Week's seven
+daze: Stunned state
+dead: Like a phone with no battery
+deaf: Unable to hear
+deal: Hand out cards
+dean: College official
+dear: Letter opener
+debt: Money owed
+deck: 52 cards
+deco: Art ___ (1920s style)
+deed: Good act for a scout
+deem: Consider
+deep: Like the ocean
+deer: Bambi, for one
+deft: Nimble
+defy: Refuse to obey
+deli: Place to buy sliced salami
+dell: Farmer's place, in song
+demo: Sample song recording
+dent: Car door ding
+deny: Say it isn't so
+desk: Student's spot
+dewy: Like grass at dawn
+dial: Old phone part
+dibs: Claim on the front seat
+dice: Monopoly need
+diet: Eating plan
+digs: Place to live, in slang
+dill: Pickle flavoring
+dime: Ten-cent coin
+dine: Eat dinner
+ding: Doorbell half
+dire: Extremely serious
+dirt: Garden soil
+disc: Frisbee shape
+dish: Plate
+disk: Hard ___ (computer storage)
+diss: Insult, in slang
+diva: Star with big demands
+dive: Go headfirst into the pool
+dock: Place to tie up a boat
+dodo: Extinct flightless bird
+doer: Person of action
+dole: Hand (out)
+doll: Barbie, for one
+dome: Igloo's shape
+done: Finished
+doom: Terrible fate
+door: Knocker's place
+dope: Silly goose
+dork: Uncool person
+dorm: College housing
+dory: Forgetful fish in "Finding Nemo"
+dose: Amount of medicine
+dote: Shower with affection, with "on"
+dour: Gloomy
+dove: Bird of peace
+down: Opposite of up
+doze: Nod off
+drab: Dull in color
+drag: Pull along the ground
+dram: Small drink of whisky
+draw: Make a sketch
+drip: Leaky faucet's sound
+drop: Let fall
+drub: Defeat badly
+drug: Aspirin, for one
+drum: Ringo's instrument
+dual: Having two parts
+duck: Pond quacker
+duct: ___ tape
+dude: "Bro!"
+duds: Clothes
+duel: Fight with pistols at dawn
+duet: Song for two
+duke: Nobleman
+dull: Like an old knife
+duly: As expected
+dump: Place for trash
+dune: Sandy hill
+dunk: Slam in basketball
+dupe: Trick
+dusk: Time just after sunset
+dust: Dirt on a shelf
+duty: Sense of obligation
+dyad: Pair
+dyed: Like Easter eggs
+each: Apiece
+earl: ___ Grey tea
+earn: Make money
+ease: Comfort
+east: Where the sun rises
+easy: Like a piece of cake
+eats: Grub
+echo: Canyon sound effect
+ecru: Pale beige
+eddy: Small whirlpool
+eden: Garden with a forbidden fruit
+edge: Cliff's danger
+edgy: On the nervous side
+edit: Fix a writer's work
+eggs: Dozen in a carton
+elan: Flair
+else: "What ___ is new?"
+emir: Arab ruler
+emit: Give off
+envy: One of the seven deadly sins
+epee: Olympic sword
+epic: Grand, like "The Odyssey"
+ergo: Therefore
+eros: Greek god of love
+espy: Catch sight of
+etch: Cut a design into glass
+etna: Volcano in Sicily
+even: Like two, four and six
+ever: "Have you ___ been to Paris?"
+evil: Like a movie villain
+exam: Big test
+exit: Way out
+expo: Big trade show
+eyed: Looked at
+eyes: Potato's spots
+face: Clock's front
+fact: True statement
+fade: Lose color
+fail: Not pass
+fair: Place for cotton candy
+fake: Not real
+fall: Autumn
+fame: Movie star's reward
+fang: Dracula's tooth
+fare: Taxi charge
+farm: Old MacDonald's place
+fast: Like a cheetah
+fate: Destiny
+faun: Half-man, half-goat
+faux: ___ fur
+fawn: Baby deer
+faze: Throw off balance
+fear: What a phobia is
+feat: Impressive act
+feed: Give a meal to
+feel: Touch
+fell: Took a tumble
+felt: Pool table covering
+fend: Look after yourself, with "for"
+fern: Plant with fronds
+fess: Admit it, with "up"
+fest: Suffix meaning a big party
+fete: Fancy party
+feud: Hatfields and McCoys fight
+fiat: Small Italian car
+fife: Marching band flute
+file: Folder in a cabinet
+fill: Top off the tank
+film: Movie
+find: Come across
+fine: Parking ticket penalty
+fink: Tattletale
+fire: Dragon's breath
+firm: Like a good mattress
+fish: Aquarium resident
+fist: Closed hand
+five: High ___
+fizz: Soda bubbles
+flab: Dieter's target
+flag: Pole topper
+flak: Harsh criticism
+flan: Spanish custard dessert
+flap: Beat wings
+flat: Tire trouble
+flaw: Imperfection
+flax: Linen source
+flay: Strip the skin from
+flea: Dog's itch causer
+fled: Ran away
+flee: Run from danger
+flew: Took to the air
+flex: Show off a muscle
+flip: Turn a pancake
+flit: Dart about like a butterfly
+floe: Polar bear's platform
+flog: Whip
+flop: Box-office bomb
+flow: Move like a river
+flub: Mess up a line
+flue: Chimney passage
+flux: State of constant change
+foal: Baby horse
+foam: Cappuccino topping
+foil: Leftovers wrap
+fold: Give up at poker
+folk: Bob Dylan's music genre
+fond: Affectionate
+font: Times New Roman, for one
+food: Pantry stock
+fool: April 1st victim
+foot: Twelve inches
+ford: Mustang maker
+fore: Golfer's warning
+fork: Place where the road splits
+form: Paperwork to fill out
+fort: Pillow construction
+foul: Referee's call
+four: Number of suits in a deck
+foxy: Clever and sly
+frat: Toga party house
+fray: Come apart at the edges
+free: Costing nothing
+fret: Worry
+frog: Pond croaker
+from: Gift tag word
+fuel: Gasoline
+full: Stuffed after dinner
+fume: Be silently furious
+fund: Pot of money
+funk: James Brown's music
+furl: Roll up, as a flag
+fury: Wild anger
+fuse: Firecracker part
+fuss: Commotion
+fuzz: Peach's coating
+gaga: Lady who sang "Poker Face"
+gain: Pain's reward, in a saying
+gait: Way of walking
+gala: Fancy event
+gale: Very strong wind
+gall: Nerve
+game: Chess or checkers
+gang: Scooby-Doo's friends
+gape: Stare with mouth open
+garb: Clothing
+gash: Deep cut
+gasp: Shocked intake of breath
+gate: Airport boarding spot
+gave: Donated
+gawk: Stare rudely
+gaze: Look at the stars
+gear: Part of a bike's shifting system
+geek: Computer whiz, maybe
+gene: Bit of DNA
+gent: Polite man, briefly
+germ: Reason to wash your hands
+ghee: Clarified butter in Indian cooking
+gibe: Mocking remark
+gift: Birthday surprise
+gild: Cover with gold
+gill: Fish's breathing organ
+gilt: Covered in gold
+gird: Encircle
+girl: Scout who sells cookies
+gist: Main idea
+give: Be generous
+glad: Happy
+glee: Great joy
+glen: Scottish valley
+glib: Smooth but insincere
+glob: Blob of goo
+glom: Latch (onto)
+glow: What fireflies do
+glue: Sticky stuff for crafts
+glum: Down in the dumps
+glut: Too much of something
+gnat: Tiny buzzing pest
+gnaw: Chew like a beaver
+goad: Egg on
+goal: Soccer score
+goat: Animal that will eat almost anything
+goes: Heads out
+gold: First-place medal
+golf: Sport with caddies
+gone: No longer here
+gong: Big brass noisemaker
+good: Opposite of bad
+goof: Silly mistake
+goon: Hired thug
+goop: Sticky mess
+gore: Horror film feature
+gory: Bloody
+goth: Teen style with black lipstick
+gown: Prom wear
+grab: Seize suddenly
+grad: June cap wearer, for short
+gram: Paper clip's weight, about
+gran: Nana
+gray: Elephant's color
+grew: Got taller
+grey: Earl of tea
+grid: Crossword's layout
+grim: ___ Reaper
+grin: Big smile
+grip: Firm hold
+grit: Sandpaper feature
+grow: Get bigger
+grub: Beetle larva
+gulf: Body of water near Texas
+gull: Beach bird that steals fries
+gulp: Big swallow
+gunk: Yucky buildup
+guru: Wise teacher
+gush: Pour out
+gust: Sudden burst of wind
+guts: Courage
+gyro: Greek sandwich in a pita
+hack: Break into a computer
+hail: Icy balls from the sky
+hair: Barber's concern
+hale: ___ and hearty
+half: Fifty percent
+hall: Place for a school locker
+halo: Angel's ring
+halt: "Stop right there!"
+hand: Five cards, in poker
+hang: Put up, as a picture
+hank: Length of yarn
+hard: Like diamonds
+hare: Tortoise's racing rival
+hark: "Listen!" in a carol
+harm: Hurt
+harp: Instrument with many strings
+hart: Male deer
+hash: Diner breakfast with corned beef
+hasp: Padlock's partner
+hate: Love's opposite
+haul: Transport by truck
+have: Possess
+hawk: Bird with sharp eyes
+haze: Smoggy sky condition
+hazy: Not clear
+head: Helmet's place
+heal: Get better
+heap: Messy pile
+hear: Use your ears
+heat: Oven's output
+heck: "What the ___?"
+heed: Pay attention to
+heel: Dog trainer's command
+heft: Weight
+heir: One who will inherit
+held: Kept in one's arms
+hell: Devil's place
+helm: Captain's place
+help: "Lend a hand!"
+hemp: Rope material
+herb: Basil or thyme
+herd: Group of cattle
+here: "Present!"
+hero: One who saves the day
+hers: Towel label
+hide: Count-to-ten game half
+high: Like a kite
+hike: Walk in the mountains
+hill: Where Jack and Jill went
+hilt: Sword's handle
+hind: Like a dog's back legs
+hint: Help for the stumped
+hire: Give a job to
+hiss: Snake's sound
+hive: Home for honeybees
+hoax: Elaborate trick
+hock: Pawn
+hoed: Worked the garden
+hold: Phone waiter's status
+hole: Doughnut's center
+holy: Sacred
+home: Where the heart is
+hone: Sharpen
+honk: Goose's sound
+hood: Sweatshirt part
+hoof: Horse's foot
+hook: Pirate captain with a missing hand
+hoop: Hula need
+hoot: Owl's call
+hope: Wishful feeling
+horn: Unicorn's feature
+hose: Firefighter's need
+host: Party giver
+hour: Sixty minutes
+howl: Wolf's cry
+huff: Blow the house down, with "puff"
+huge: Gigantic
+hula: Dance with a grass skirt
+hulk: Green Marvel hero
+hull: Body of a ship
+hump: Camel's back feature
+hung: Put up on the wall
+hunk: Big piece of cheese
+hunt: Search for Easter eggs
+hurl: Throw hard
+hurt: In pain
+hush: "Be quiet!"
+husk: Corn's covering
+hymn: Church song
+hype: Over-the-top publicity
+iamb: Unit of Shakespeare's verse
+ibis: Wading bird sacred in ancient Egypt
+icky: Gross
+icon: Desktop picture to click
+idea: Light bulb over the head
+ides: March 15th, with "the"
+idle: Doing nothing
+idly: In a lazy way
+idol: Object of worship
+iffy: Not certain
+inca: Builder of Machu Picchu
+inch: Ruler division
+info: Facts, for short
+inky: Black as night
+into: Really liking
+iota: Tiny bit
+ipad: Apple tablet
+ipod: Early Apple music player
+iris: Colored part of the eye
+iron: Wrinkle remover
+isle: Small piece of land in the sea
+itch: Reason to scratch
+item: Thing on a list
+jack: Beanstalk climber
+jade: Green gemstone
+jail: Monopoly corner
+jamb: Side of a door frame
+java: Coffee, in slang
+jazz: Music of Louis Armstrong
+jean: Denim, as a jacket
+jeep: Off-road vehicle
+jeer: Boo and heckle
+jell: Set, like pudding
+jerk: Rude person
+jest: Joke around
+jibe: Teasing remark
+jilt: Leave at the altar
+jinx: Cause of bad luck
+jock: School athlete
+john: Elton with the piano
+join: Become a member
+joke: Comedian's line
+jolt: Coffee's effect
+judo: Martial art from Japan
+july: Month of fireworks
+jump: Hop on a trampoline
+june: Popular month for weddings
+junk: ___ food
+jury: Twelve in a courtroom
+just: Fair
+kale: Leafy green in smoothies
+keel: Bottom of a boat
+keen: Eager
+keep: Hold on to
+kelp: Seaweed
+kept: Didn't give back
+khan: Genghis, for one
+kick: Soccer move
+kilo: Metric weight, for short
+kilt: Scottish skirt
+kind: Nice
+king: Chess piece to protect
+kink: Garden hose problem
+kirk: Captain of the Enterprise
+kiss: Frog prince's need
+kite: Flier on a string
+kiwi: Fuzzy green fruit
+knee: Leg's bending spot
+knew: Was aware of
+knit: Make a scarf
+knob: Door opener
+knot: Shoelace tie
+know: Have in your head
+kola: Nut once used in soft drinks
+lace: Wedding veil material
+lack: Be without
+lacy: Like a doily
+lady: "The ___ and the Tramp"
+laid: Placed an egg
+lain: Rested in bed
+lair: Beast's den
+lake: Place to fish or water-ski
+lamb: Mary's little follower
+lame: Like a bad excuse
+lamp: Genie's home
+land: Come down, like a plane
+lane: Bowling alley division
+lank: Long and limp, as hair
+lard: Fat used in pie crust
+lark: Early-rising songbird
+lash: Mascara's place
+lass: Scottish girl
+last: In the caboose position
+late: Not on time
+lats: Back muscles
+lava: Volcano's output
+lawn: Mower's target
+lays: Puts down
+laze: Lounge around
+lazy: Like a couch potato
+lead: Pencil filler
+leaf: Rake's target
+leak: Plumber's problem
+lean: Like the Tower of Pisa
+leap: Frog's move
+leek: Onion's relative
+left: Not right
+lego: Brick that hurts to step on
+legs: Centipede's many
+lend: Give for a while
+lens: Camera part
+lent: Season before Easter
+less: More's opposite
+lest: For fear that
+levy: Impose, as a tax
+liar: Pinocchio, at times
+lick: Enjoy a lollipop
+lied: Wasn't truthful
+lien: Bank's claim on a property
+lies: Stretches out
+life: "It's a Wonderful ___"
+lift: Elevator, in London
+like: Facebook thumbs-up
+lilt: Pleasant rise and fall in a voice
+lily: Flower on a pad
+limb: Arm or leg
+lime: Margarita garnish
+limo: Prom night ride
+limp: Walk with a sore foot
+line: Wait for a roller coaster
+link: Chain part
+lint: Dryer trap stuff
+lion: Zodiac's Leo
+lips: Kissing pair
+lira: Turkish money
+lisp: Daffy Duck's speech trait
+list: Santa's double-checked item
+lite: Low-calorie, in ads
+live: Happening right now
+load: Washing machine's contents
+loaf: Unit of bread
+loan: Bank offering
+lobe: Earring's place
+loch: Nessie's home
+lock: Key's partner
+loft: Barn's upper level
+logo: Nike's swoosh, for one
+loll: Lounge about
+lone: The ___ Ranger
+long: Like a limousine
+look: "Over here!"
+loom: Weaver's machine
+loon: Bird on Canada's dollar coin
+loop: Roller coaster feature
+loot: Pirate's haul
+lope: Easy, bounding stride
+lord: ___ of the Rings
+lore: Traditional stories
+lose: Opposite of win
+loss: Team's disappointment
+lost: In need of a map
+lots: Plenty
+loud: Like a rock concert
+lout: Rude, clumsy fellow
+love: Zero, in tennis
+luau: Hawaiian feast
+luck: Four-leaf clover's gift
+luge: Feet-first Olympic sled
+lull: Quiet period
+lulu: Remarkable one
+lump: Oatmeal flaw
+lung: Breathing organ
+lure: Fishing tackle item
+lurk: Hide in the shadows
+lush: Green and thriving
+lust: One of the seven deadly sins
+lute: Medieval stringed instrument
+luxe: Very fancy
+lynx: Wild cat with tufted ears
+lyre: Small harp of ancient Greece
+mace: Spiky medieval club
+made: Like a bed with fresh sheets
+maid: Hotel room cleaner
+mail: Letters and packages
+main: ___ Street
+make: Create
+mako: Fast shark
+male: Bull or rooster
+mall: Place with many shops
+malt: Milkshake variety
+mama: ___ bear
+mane: Lion's hair
+many: A lot
+mare: Female horse
+mark: Teacher's grade
+mars: Red planet
+mart: Store
+mash: Prepare potatoes
+mask: Halloween face cover
+mass: Catholic service
+mast: Sail's support
+mate: Aussie's friend
+math: Class with fractions
+maul: Attack like a bear
+maxi: Ankle-length skirt
+mayo: BLT spread
+maze: Corn field attraction
+mead: Honey wine
+meal: Lunch or dinner
+mean: Not nice
+meat: What vegetarians avoid
+meek: Inheritors of the earth, in the Bible
+meet: Get to know
+meld: Blend together
+melt: What snowmen do in spring
+meme: Funny image shared online
+memo: Office note
+mend: Repair a hole in a sock
+menu: Waiter's handout
+meow: Kitty's comment
+mere: Nothing more than
+mesa: Flat-topped hill
+mesh: Screen door material
+mess: Teen's room, often
+mewl: Whimper
+mica: Shiny mineral that flakes
+mice: Cinderella's little helpers
+mien: A person's manner
+miff: Annoy slightly
+mike: Emcee's handful
+mild: Not spicy
+mile: Distance of 5,280 feet
+milk: Cookie's partner
+mill: Place to grind grain
+mime: Silent performer
+mind: "Do you ___?"
+mine: "Not yours!"
+mini: Very short skirt
+mink: Animal prized for its fur
+mint: Breath freshener
+mire: Swampy ground
+miso: Japanese soup base
+miss: Fail to hit
+mist: Light spray
+mite: Tiny bug in dust
+mitt: Catcher's need
+moan: Ghostly sound
+moat: Castle's water barrier
+mock: Make fun of
+mode: Airplane ___ (phone setting)
+mods: Rockers' 1960s rivals
+mojo: Magic charm
+mold: Fuzzy growth on old bread
+mole: Tunnel digger in the yard
+molt: Shed feathers
+monk: Robed man in a monastery
+mood: ___ ring (color-changing jewelry)
+moon: Neil Armstrong's landing spot
+moor: Tie up a boat
+moot: Like a point that no longer matters
+mope: Sulk
+more: "Please, sir, I want some ___"
+morn: Early hours, to a poet
+mosh: Dance wildly in a pit
+moss: It doesn't grow on a rolling stone
+most: More than half
+moth: Porch light visitor
+move: Chess player's turn
+much: "Thank you very ___"
+muck: Wet, dirty stuff
+mule: Stubborn animal
+mull: Think (over)
+muse: Artist's inspiration
+mush: Sled dog driver's cry
+musk: Strong perfume scent
+must: Has to
+mute: Remote control button
+mutt: Dog of mixed breed
+myth: Tale of Zeus or Hercules
+naan: Indian flatbread
+nada: Zilch, in Spanish
+nail: Hammer's target
+name: Birth certificate line
+napa: California wine valley
+nape: Back of the neck
+nary: ___ a one
+navy: Dark blue
+near: Close by
+neat: Tidy
+neck: Giraffe's long feature
+need: Must have
+neon: Bright sign gas
+nerd: Star Trek convention fan, maybe
+ness: Loch with a monster
+nest: Robin's construction
+news: Reporter's subject
+newt: Witch's brew amphibian
+next: "Who's ___ in line?"
+nice: Friendly
+nick: Small cut from shaving
+nigh: Near, like "the end"
+nine: Lives for a cat
+node: Point in a network
+noel: Christmas carol, with "The First"
+none: Not any
+nook: Cozy corner
+noon: Lunchtime
+nope: "Not a chance"
+norm: What's usual
+nose: Clown's red feature
+nosy: Like a snoop
+note: Do, re or mi
+noun: Person, place or thing
+nova: Suddenly bright star
+null: ___ and void
+numb: Unable to feel
+nuts: Squirrel's stash
+oath: Solemn promise
+obey: Follow orders
+obit: Notice of a death, for short
+oboe: Woodwind with a double reed
+odds: Gambler's concern
+odor: Smell
+ogle: Stare at with desire
+ogre: Shrek, for one
+oily: Greasy
+oink: Sound from a pen
+okay: "All right"
+okra: Gumbo vegetable
+omen: Sign of things to come
+omit: Leave out
+once: "___ upon a time"
+only: No more than
+onto: Aware of, as a scheme
+onus: Burden of responsibility
+onyx: Black gemstone
+ooze: Flow like mud
+opal: October birthstone
+open: Sign on a store's door
+opus: Composer's numbered work
+oral: Spoken
+orca: Black-and-white whale
+oreo: Cookie to twist apart
+orzo: Rice-shaped pasta
+ouch: "That hurts!"
+oust: Kick out of office
+ouzo: Greek spirit that tastes of licorice
+oval: Egg's shape
+oven: Place to bake
+over: Done with
+oxen: Pair pulling a wagon
+pace: Walk back and forth
+pack: Fill a suitcase
+pact: Agreement
+page: Book part
+paid: Settled the bill
+pail: Sandcastle builder's need
+pain: "No ___, no gain"
+pair: Two socks
+pale: Like someone who never sees the sun
+pall: Gloomy cloud
+palm: Tropical tree
+pane: Window glass
+pang: Hunger feeling
+pant: Breathe like a dog
+papa: One of Goldilocks's three bears
+pare: Peel an apple
+park: Place for a picnic
+part: Actor's role
+pass: Throw to a teammate
+past: History
+pate: Top of the head
+path: Forest trail
+pave: Cover with asphalt
+pawn: Smallest chess piece
+peak: Mountain top
+peal: Ring loudly
+pear: Fruit shaped like a light bulb
+peas: Pod contents
+peat: Bog fuel
+peck: Chicken's bite
+pecs: Chest muscles
+peek: Cheat at hide-and-seek
+peel: Banana's cover
+peep: Baby chick's sound
+peer: Person of the same age
+pelt: Animal skin
+pens: Places for pigs
+pent: ___-up energy
+perk: Job benefit
+perm: Curly hair treatment
+pert: Lively and sassy
+peso: Mexican money
+pest: Annoying bug
+pick: Guitarist's small tool
+pied: ___ Piper
+pier: Fishing spot over the water
+pies: Bakery rounds
+pike: Long spear
+pile: Heap of laundry
+pill: Doctor's prescription
+pine: Tree with needles
+ping: ___-Pong
+pink: Flamingo's color
+pint: Half a quart
+pipe: Plumber's concern
+pita: Pocket bread
+pith: White part of an orange rind
+pity: Feeling sorry
+plan: Architect's drawing
+play: Broadway show
+plea: "Not guilty," for one
+plod: Walk slowly and heavily
+plop: Sound of a stone in water
+plot: Story's events
+plow: Snow-clearing truck
+ploy: Sneaky tactic
+plug: Bathtub stopper
+plum: Purple fruit
+plus: Addition sign
+poem: Work that may rhyme
+poet: Robert Frost, for one
+poke: Nudge with a finger
+poky: Slow as a snail
+pole: Firehouse slide
+poll: Election survey
+polo: Sport on horseback
+pomp: Circumstance's partner
+pond: Place to feed ducks
+pony: Small horse
+pool: Place for a cannonball
+poor: Lacking money
+pope: Leader at the Vatican
+pore: Tiny opening in the skin
+pork: Bacon source
+port: Place for ships
+pose: Hold still for a photo
+posh: Like a five-star hotel
+post: Fence support
+pour: Rain heavily
+pout: Stick out your lower lip
+pray: Kneel and talk to God
+prep: Get ready, for short
+prey: Hunted animal
+prim: ___ and proper
+prod: Nudge along
+prof: College teacher, for short
+prom: Dance for high school seniors
+prop: Skull in "Hamlet," for one
+prow: Front of a ship
+puck: Hockey need
+puff: Magic dragon of song
+pull: Sign on a door
+pulp: Orange juice bits
+puma: Big cat of the Americas
+pump: Gas station feature
+punk: Music of the Ramones
+punt: Kick on fourth down
+puny: Small and weak
+pupa: Stage before butterfly
+pure: 100 percent
+purl: Knit's partner
+purr: Happy cat's sound
+push: Give a shove
+putt: Mini golf stroke
+pyre: Pile for burning
+quad: Four-wheeler
+quid: British pound, in slang
+quip: Witty remark
+quit: Stop smoking, perhaps
+quiz: Pop test
+race: Nascar event
+rack: Coat hanger's place
+racy: A bit risqué
+raft: Huck Finn's ride
+rage: Uncontrolled anger
+raid: Surprise police visit
+rail: Train track part
+rain: Umbrella need
+rake: Autumn yard tool
+ramp: Skateboarder's slope
+rand: South African money
+rang: Sounded like a bell
+rank: General or colonel
+rant: Angry speech
+rapt: Totally absorbed
+rare: Like a four-leaf clover
+rash: Poison ivy's result
+rasp: Hoarse sound
+rate: Give stars to
+rave: All-night dance party
+raze: Tear down
+read: Enjoy a novel
+real: Genuine
+ream: 500 sheets of paper
+reap: Harvest
+rear: Back end
+redo: Start over on
+reed: Clarinet part
+reef: Coral formation
+reek: Smell awful
+reel: Fishing rod attachment
+rein: Horse rider's strap
+rely: Depend (on)
+rend: Tear apart
+rent: Monthly apartment payment
+rest: Take it easy
+rice: Sushi need
+rich: Like a millionaire
+ride: Ferris wheel, for one
+rife: Widespread
+riff: Catchy guitar phrase
+rift: Deep split
+rind: Watermelon's outside
+ring: Engagement gift
+rink: Place for hockey
+riot: Wild crowd disturbance
+ripe: Ready to eat, like a banana
+rise: Get out of bed
+risk: Board game of world domination
+rite: Religious ceremony
+road: Chicken's crossing
+roam: Wander
+roar: Lion's sound
+robe: Judge's wear
+rock: Beats scissors, loses to paper
+role: Part in a play
+roll: Move the dice
+romp: Play like puppies
+roof: Santa's landing place
+rook: Castle-shaped chess piece
+room: Hotel reservation
+root: Plant part underground
+rope: Cowboy's lasso
+rose: Valentine's flower
+rosy: Like healthy cheeks
+rote: Learning by repetition
+rout: One-sided win
+roux: Flour and butter sauce starter
+rove: Wander far
+ruby: Red gem
+rude: Ill-mannered
+ruin: Spoil
+rule: "No running," at the pool
+rump: Horse's rear
+rune: Viking letter
+rung: Ladder step
+runt: Smallest of the litter
+ruse: Clever trick
+rush: Hurry
+rust: Old car's enemy
+sack: Potato holder
+safe: Umpire's call with arms out
+saga: Long, heroic story
+sage: Thanksgiving stuffing herb
+said: Simon's word
+sail: Boat's wind catcher
+sake: Japanese rice wine
+sale: Event with big markdowns
+salt: Pepper's partner
+same: Identical
+sand: Beach stuff
+sane: Of sound mind
+sang: Did karaoke
+sank: Went down like the Titanic
+sari: Indian woman's garment
+sash: Beauty queen's wear
+sass: Back talk
+save: Goalie's feat
+scab: Healing cut's cover
+scam: Con artist's scheme
+scan: Use a supermarket laser
+scar: Villain of "The Lion King"
+scat: Ella Fitzgerald's singing style
+scow: Flat-bottomed barge
+seal: Envelope closer
+seam: Line of stitches
+sear: Cook quickly on high heat
+seat: Theater ticket assignment
+sect: Religious group
+seed: Sunflower snack
+seek: Look for
+seem: Appear to be
+seen: Spotted
+seep: Leak slowly
+seer: Crystal ball user
+self: Reflection in the mirror
+sell: What salespeople do
+semi: Eighteen-wheeler
+send: Email button
+sent: Mailed
+serf: Medieval farm worker
+sewn: Stitched
+shad: Fish prized for its roe
+shag: Austin Powers's carpet style
+shah: Old ruler of Iran
+sham: Decorative pillow cover
+shed: Garden tool storage
+shin: Soccer guard's place
+ship: Cruise vessel
+shoe: Cobbler's concern
+shoo: "Go away, fly!"
+shop: Visit the mall
+shot: Vaccine delivery
+show: Prove it, don't just tell
+shun: Avoid on purpose
+shut: Closed
+sick: Home with the flu
+side: Fries or coleslaw
+sift: Put flour through a screen
+sigh: Sound of relief
+sign: Stop or yield
+silk: Worm's fine fabric
+sill: Window ledge
+silo: Tall farm building
+silt: River bottom sediment
+sing: Carry a tune
+sink: Place for dirty dishes
+sire: "Your Majesty"
+site: Place on the web
+size: Small, medium or large
+skew: Distort, as data
+skid: Slide on ice
+skim: Read quickly
+skin: Dermatologist's concern
+skip: Hopscotch step
+skit: Short comedy sketch
+slab: Thick slice of concrete
+slam: Shut with force
+slap: High-five sound
+slat: Venetian blind strip
+slaw: Barbecue side dish
+slay: Kill, as a dragon
+sled: Snow day need
+slew: Large number
+slid: Went down the playground chute
+slim: Slender
+slip: Banana peel danger
+slit: Narrow cut
+slob: Messy person
+sloe: ___ gin fizz
+slop: Pig's dinner
+slot: Coin's way into a machine
+slow: Like a turtle
+slug: Snail without a shell
+slum: Run-down part of town
+slur: Speak unclearly
+smog: Big-city air problem
+smug: Too pleased with oneself
+snag: Unexpected problem
+snap: Crackle and Pop's partner
+snip: Cut with scissors
+snit: Grumpy mood
+snob: Stuck-up person
+snow: Skier's need
+snub: Ignore on purpose
+snug: Comfy and tight
+soak: Relax in the tub
+soap: Dirt remover
+soar: Fly like an eagle
+sock: Dryer's frequent victim
+soda: Fizzy drink
+sofa: Living room seat
+soft: Like a pillow
+soil: Gardener's medium
+sold: Auctioneer's cry
+sole: Bottom of a shoe
+solo: Without a partner
+some: A few
+song: Radio fare
+soon: In a little while
+soot: Chimney sweep's problem
+sore: Like muscles after a workout
+sort: Separate the laundry
+soul: Aretha Franklin's music
+soup: Chicken noodle, for one
+sour: Like a lemon
+sown: Planted
+spam: Junk email
+span: Bridge's length
+spar: Practice boxing
+spat: Small quarrel
+spay: Fix a female cat
+spec: Detail on a blueprint, for short
+sped: Went over the limit
+spin: Turn like a top
+spit: Barbecue rod
+spot: Leopard's marking
+spry: Nimble, like an active grandpa
+spud: Potato
+spun: Went round and round
+spur: Cowboy boot attachment
+stab: Attempt, as a guess
+stag: Male deer
+star: Sheriff's badge shape
+stay: "Don't go!"
+stem: Wine glass part
+step: Stair
+stew: Slow-cooker dish
+stir: Use a spoon in coffee
+stop: Red light's meaning
+stow: Put in the overhead bin
+stub: Hurt, as a toe
+stud: Small round earring
+stun: Shock
+stye: Sore on the eyelid
+such: "No ___ luck"
+suck: Use a straw
+suds: Car wash bubbles
+suet: Bird feeder fat
+suit: Hearts or spades
+sulk: Be in a silent bad mood
+sumo: Japanese wrestling
+sung: Like carols
+sunk: Like a battleship hit too often
+sure: "Of course"
+surf: Ride a wave
+swab: Clean the deck
+swag: Free promotional stuff
+swam: Did laps
+swan: Ugly duckling, grown up
+swap: Trade
+swat: Hit a fly
+sway: Move like a palm tree
+swig: Big drink from a bottle
+swim: Do the butterfly
+tack: Bulletin board need
+taco: Mexican food in a folded shell
+tact: Skill with delicate matters
+tail: Donkey's pinned-on part
+take: Grab
+talc: Baby powder ingredient
+tale: Story
+talk: Have a conversation
+tall: Like a basketball player
+tame: Not wild
+tamp: Press down, as coffee grounds
+tang: Sharp taste
+tank: Aquarium
+tape: Gift-wrapping need
+taps: Bugle call at lights out
+taro: Root vegetable in poi
+tarp: Waterproof cover
+tart: Small fruit pie
+task: To-do list item
+taut: Stretched tight
+taxi: Yellow car in New York
+teal: Greenish blue
+team: Yankees or Lakers
+tear: Drop from a crying eye
+teem: Be full (with)
+teen: Person from 13 to 19
+tell: Share a secret
+tend: Look after
+tens: Place left of the ones
+tent: Camper's shelter
+term: School semester
+test: Pop quiz
+text: Message from a phone
+than: Bigger ___ a breadbox
+that: This or ___
+thaw: Warm up after a freeze
+them: Those people
+then: After that
+they: Those folks
+thin: Like paper
+this: "___ little piggy went to market"
+thud: Sound of a heavy fall
+thug: Violent criminal
+thus: As a result
+tick: Clock's sound
+tide: Moon's effect on the ocean
+tidy: Neat
+tied: Even in score
+tier: Wedding cake layer
+tiff: Little argument
+tile: Scrabble piece
+till: Cash drawer
+tilt: Pinball no-no
+time: What a clock tells
+tine: Fork part
+ting: Sound of a small bell
+tint: Shade of color
+tiny: Very small
+tire: Wheel's rubber
+toad: Warty hopper
+toes: Ten in your socks
+tofu: Vegetarian protein block
+toga: Roman's wrap
+toil: Work hard
+told: Let someone know
+toll: Bridge charge
+tomb: Mummy's resting place
+tome: Big, heavy book
+tone: Sound of voice
+tong: Half of a salad server
+tons: A whole lot
+took: Grabbed
+tool: Wrench or hammer
+toot: Train whistle sound
+tops: Screw-on lids
+tore: Ripped
+torn: Like old jeans
+tort: Civil wrong, to a lawyer
+toss: Mix a salad
+tote: Canvas shopping bag
+tour: Band's series of concerts
+tout: Promote loudly
+town: Smaller than a city
+tram: Streetcar
+trap: Mouse catcher
+tray: Cafeteria need
+tree: Place for a swing
+trek: Long, hard hike
+trig: Math class with sines and cosines
+trim: Quick haircut
+trio: Three Musketeers, for example
+trip: Vacation
+trod: Walked on
+trot: Pace for a horse
+troy: City fooled by a wooden horse
+true: Not false
+tsar: Nicholas II, for one
+tuba: Biggest brass instrument
+tube: Toothpaste container
+tuck: Put to bed, with "in"
+tuft: Clump of grass
+tuna: Sandwich fish
+tune: Melody to hum
+turf: Fake grass
+turn: Go left or right
+tusk: Elephant's ivory
+tutu: Ballerina's skirt
+twas: "___ the night before Christmas"
+twig: Bird's building material
+twin: Identical sibling
+twit: Silly person
+type: Use a keyboard
+typo: Keyboard slip-up
+ugly: Like a Christmas sweater contest winner
+undo: Ctrl+Z
+unit: Inch or pound
+unix: Classic computer operating system
+unto: "Do ___ others..."
+upon: On top of
+urge: Strong desire
+used: Secondhand
+user: Person with a password
+vain: Always looking in the mirror
+vale: Valley, to a poet
+vamp: Improvise on the piano
+vane: Rooster on a barn roof
+vape: Smoke an e-cigarette
+vary: Change
+vase: Flower holder
+vast: Like outer space
+veal: Meat in a parmigiana dish
+veer: Change direction suddenly
+veil: Bride's face cover
+vein: Blood carrier
+vend: Sell from a machine
+vent: Air duct opening
+verb: Action word
+very: Extremely
+vest: Third piece of a three-piece suit
+veto: President's power to reject
+vial: Small medicine bottle
+vibe: Mood of a place
+vice: Bad habit
+view: Reason to pay for a penthouse
+vile: Disgusting
+vine: Tarzan's transportation
+vino: Red or white, in Rome
+visa: Traveler's passport stamp
+vise: Workbench gripper
+viva: "___ Las Vegas"
+vole: Mouse-like rodent
+volt: Battery unit
+vote: Election Day duty
+wade: Walk in shallow water
+waft: Drift through the air, like a smell
+wage: Hourly pay
+waif: Homeless child
+wail: Siren's sound
+wait: "Hold on a second!"
+wake: Get out of bed
+walk: Dog's daily need
+wall: Humpty Dumpty's seat
+wand: Harry Potter's need
+want: Desire
+ward: Hospital section
+warm: Not quite hot
+warn: Alert to danger
+warp: Star Trek speed
+wart: Witch's nose feature
+wary: On guard
+wash: Do the laundry
+wasp: Stinging insect
+watt: Light bulb measure
+wave: Hello without words
+wavy: Like some potato chips
+waxy: Like crayons
+weak: Not strong
+wean: Move a baby off the bottle
+wear: Have on
+weed: Dandelion, to a gardener
+week: Seven days
+weep: Cry
+weld: Join metal with heat
+well: Wishing place
+went: Headed out
+wept: Cried
+were: "Wish you ___ here"
+west: Where the sun sets
+what: "Say again?"
+when: "Tell me the time"
+whet: Sharpen, as an appetite
+whey: Miss Muffet's meal, with curds
+whim: Sudden fancy
+whip: Make cream fluffy
+whir: Sound of a fan
+whom: "For ___ the Bell Tolls"
+wick: Candle's center
+wide: Like a yawn
+wife: Bride, after the wedding
+wild: Untamed
+will: Document for heirs
+wilt: Droop like an old flower
+wily: ___ as a fox
+wimp: Cowardly sort
+wind: Kite flier's need
+wine: Merlot, for one
+wing: Chicken bar food
+wink: One-eyed signal
+wipe: Clean the counter
+wire: Electrician's need
+wiry: Thin but strong
+wise: Like an owl
+wish: Birthday candle blower's thought
+wisp: Thin strand of smoke
+with: Accompanied by
+wits: Battle of ___
+woke: Stopped sleeping
+wolf: Red Riding Hood's foe
+womb: Place before birth
+wont: Habit
+wood: Carpenter's material
+wool: Sheep's coat
+word: Dictionary entry
+wore: Had on
+work: Nine-to-five activity
+worm: Early bird's catch
+worn: Like old sneakers
+wrap: Tortilla sandwich
+wren: Small brown songbird
+xmas: Dec. 25, for short
+yank: Pull hard
+yard: Place for a barbecue
+yarn: Cat's plaything
+yawn: Sign of boredom
+yeah: "Uh-huh"
+year: 365 days
+yell: Shout
+yelp: Cry of pain
+yeti: Abominable Snowman
+yoga: Class with downward dog
+yoke: Oxen's shared harness
+yolk: Yellow part of an egg
+yore: Days of long ago
+york: New ___
+your: "What's ___ name?"
+yowl: Alley cat's cry
+yule: Christmastime
+zany: Wacky
+zeal: Great enthusiasm
+zero: Number before one
+zest: Lemon peel shavings
+zeta: Catherine ___-Jones
+zinc: Metal in sunscreen
+zing: Sharp, witty energy
+ziti: Baked pasta tubes
+zone: Parking area
+zoom: Video meeting app
+zulu: Z, to a pilot
+
+## 5 letters
+
+aback: Taken ___ (surprised)
+abase: Humiliate
+abate: Die down, like a storm
+abbey: Downton ___
+abhor: Hate with a passion
+abide: The Dude's verb in "The Big Lebowski"
+abode: Humble home
+abort: Call off a launch
+about: Roughly
+above: Higher than
+abuzz: Full of excited chatter
+abyss: Bottomless pit
+acorn: Oak tree's nut
+acres: Farm's size
+acrid: Sharp and bitter, like smoke
+actor: Oscar hopeful
+acute: Less than 90 degrees
+adapt: Adjust to new conditions
+adept: Highly skilled
+adieu: French farewell
+adios: Goodbye, in Spanish
+admit: Confess
+adobe: Southwestern clay brick
+adopt: Bring home a shelter dog
+adore: Love deeply
+adorn: Decorate
+adult: One over 18
+advil: Headache relief brand
+aegis: Protective shield
+aerie: Eagle's nest
+affix: Stick on, as a stamp
+afire: In flames
+afoot: Sherlock's "The game is ___"
+afoul: Run ___ of the law
+after: Happily ever ___
+again: "One more time!"
+agape: With mouth wide open
+agate: Banded stone
+agave: Tequila plant
+agent: Bond, for one
+agile: Quick and nimble
+aging: Getting older
+aglow: Shining softly
+agony: Extreme pain
+agora: Marketplace in ancient Greece
+agree: See eye to eye
+ahead: In the lead
+aided: Lent a hand
+aioli: Garlicky mayonnaise
+aisle: Bride's walkway
+alarm: Morning wake-up device
+album: Photo holder
+alder: Tree in the birch family
+alert: Wide awake
+algae: Green pond growth
+alias: Fake name
+alibi: "I was home all night," for one
+alien: E.T., for one
+align: Put in a straight row
+alike: The same
+alive: Living
+allay: Put to rest, as fears
+alley: Space between buildings
+allot: Give out in shares
+allow: Let
+alloy: Bronze or brass
+aloft: Up in the air
+aloha: Hawaiian hello
+alone: Without company
+along: Sing ___
+aloof: Cool and distant
+aloud: How to read to a child
+alpha: Greek letter before beta
+altar: Wedding vows spot
+alter: Take in a waist, say
+amass: Pile up
+amaze: Astonish
+amber: Fossil-filled golden stone
+ambit: Scope
+amble: Stroll
+amend: Change the Constitution
+amigo: Spanish friend
+amish: Buggy-riding Pennsylvanians
+amiss: Not quite right
+amity: Friendship
+among: In the midst of
+ample: More than enough
+amply: Generously
+amuse: Make laugh
+angel: Christmas tree topper
+anger: Red-faced feeling
+angle: Protractor's measurement
+angry: Hopping mad
+angst: Teen's worried feeling
+angus: Black beef cattle
+anime: Japanese cartoons
+anion: Negatively charged particle
+anise: Licorice-flavored spice
+ankle: Place for a sock's top
+annex: Building addition
+annoy: Bug
+annul: Cancel, as a marriage
+anode: Battery part
+antic: Silly prank
+antsy: Unable to sit still
+anvil: Blacksmith's block
+apart: In pieces
+aphid: Tiny garden pest
+apnea: Sleep problem
+apple: Teacher's gift
+apply: Try for a job
+april: Month that begins with fools
+apron: Cook's cover-up
+aptly: In a fitting way
+arbor: ___ Day (tree-planting time)
+ardor: Burning passion
+arena: Rock concert venue
+argon: Gas in some light bulbs
+argue: Bicker
+arise: Get up
+armed: Carrying a weapon
+armor: Knight's suit
+aroma: Coffee shop's lure
+arose: Came up
+array: Impressive display
+arrow: Cupid's missile
+arson: Crime of setting fires
+ascot: Fancy neck scarf
+ashen: Pale with fright
+aside: Actor's whisper to the audience
+askew: Crooked
+aspen: Colorado ski resort
+assay: Test the purity of gold
+asset: Thing of value
+aster: Daisy-like fall flower
+atilt: Leaning
+atlas: Book of maps
+atoll: Ring-shaped coral island
+atone: Make up for a wrong
+attic: Place for old boxes
+audio: Sound part of a video
+audit: Taxpayer's fear
+auger: Hole-boring tool
+augur: Predict the future
+aunts: Mom's sisters
+aural: Relating to hearing
+avail: To no ___
+avert: Turn away, as one's eyes
+avian: Like birds
+avoid: Steer clear of
+await: Expect
+awake: Not sleeping
+award: Grammy or Emmy
+aware: In the know
+awash: Flooded
+awful: Terrible
+awoke: Opened one's eyes
+axiom: Accepted truth
+aztec: Ancient Mexican empire builder
+azure: Sky blue
+babel: Biblical tower with many languages
+babka: Twisted chocolate bread
+bacon: BLT need
+badge: Sheriff's ID
+badly: In a poor way
+bagel: Cream cheese's base
+baggy: Loose-fitting
+baked: Like ziti or beans
+baker: Bread maker
+balmy: Pleasantly warm
+balsa: Model airplane wood
+banal: Totally unoriginal
+banjo: Bluegrass instrument
+barge: Flat river boat
+baron: Nobleman below a viscount
+basal: At the bottom layer
+basic: Simple
+basil: Pesto herb
+basin: Wash bowl
+basis: Foundation
+baste: Squirt juices over the turkey
+batch: Cookies baked together
+bated: With ___ breath
+bathe: Get clean
+baton: Relay race need
+bayou: Louisiana swamp
+beach: Sandcastle site
+beads: Mardi Gras necklace parts
+beady: Like small, shiny eyes
+beard: Santa's white feature
+beast: Beauty's partner
+beats: Drummer's output
+bebop: Dizzy Gillespie's jazz style
+beech: Tree with smooth gray bark
+beefy: Big and muscular
+befit: Be suitable for
+began: Got started
+beget: Father, in the Bible
+begin: Start
+begun: Underway
+beige: Sandy color
+being: Human ___
+belch: Loud burp
+belie: Show to be false
+belle: "Beauty and the Beast" heroine
+belly: Santa's shakes like a bowl full of jelly
+below: Under
+bench: Park seat
+bends: Diver's danger, with "the"
+beret: Artist's cap
+berry: Blue or straw follower
+berth: Bed on a train
+beset: Surrounded by troubles
+bevel: Slanted edge
+bezel: Rim around a watch face
+bible: Hotel nightstand book
+biddy: Old hen
+bidet: Bathroom fixture from France
+biker: Harley rider
+bilge: Bottom of a ship
+billy: ___ goat
+binge: Watch a whole season in one sitting
+bingo: Game with a free space
+biped: Two-legged creature
+birch: Tree with white bark
+birds: Feathered flock
+birth: Start of life
+bison: Animal on the old nickel
+black: Color of licorice
+blade: Razor part
+blame: Point the finger at
+bland: Lacking flavor
+blank: Wordless Scrabble tile
+blare: Loud horn sound
+blase: Too cool to be impressed
+blast: Great time
+blaze: Big fire
+bleak: Dreary and hopeless
+bleat: Goat's cry
+bleed: Need a bandage
+bleep: Cover up a swear word
+blend: Make a smoothie
+bless: "God ___ you!"
+blimp: Goodyear's airship
+blind: Like three nursery rhyme mice
+bling: Flashy jewelry
+blink: Close and open the eyes
+bliss: Pure happiness
+blitz: Quarterback's worry
+block: Lego piece
+bloke: British guy
+blond: Having golden hair
+blood: Vampire's drink
+bloom: Open up, like a flower
+blown: Like a fuse that needs replacing
+blows: Uses a tissue
+blues: B.B. King's music
+bluff: Poker player's trick
+blunt: Not sharp
+blurb: Praise on a book jacket
+blurt: Say without thinking
+blush: Turn red
+board: Get on a plane
+boast: Brag
+bobby: London policeman
+bocce: Italian lawn game
+bogey: One over par
+bonds: James and Barry
+bones: Skeleton parts
+bongo: Small drum played with hands
+bonus: Extra pay
+books: Library contents
+boost: Lift up
+booth: Diner seating
+booty: Pirate's treasure
+booze: Bar supply
+bored: Having nothing to do
+borne: Carried
+boron: Element number 5
+bosom: ___ buddy
+bossy: Always telling others what to do
+botch: Mess up badly
+botox: Wrinkle-smoothing shot
+bough: Tree branch, in "Rock-a-bye Baby"
+bound: Tied up
+bowed: Bent at the waist
+boxed: Like wine in a carton
+boxer: Muhammad Ali, for one
+brace: Support for a weak knee
+braid: Three-strand hairstyle
+brain: Scarecrow's wish in Oz
+brake: Car pedal
+brand: Nike or Adidas
+brash: Loud and overconfident
+brass: Trumpets and tubas
+brave: Courageous
+bravo: Cheer at the opera
+brawl: Bar fight
+brawn: Muscle power
+bread: Sandwich need
+break: Recess
+bream: Freshwater fish
+breed: Poodle or pug
+briar: Brer Rabbit's thorny patch
+bribe: Illegal payoff
+brick: Third little pig's building material
+bride: One in a white gown
+brief: Short
+brine: Pickle liquid
+bring: Carry along
+brink: Edge of a cliff
+briny: Salty like the sea
+brisk: Quick and energetic
+broad: Wide
+broil: Cook under direct heat
+broke: Out of money
+brood: Mother hen's chicks
+brook: Babbling water
+broom: Witch's ride
+broth: Soup base
+brown: Chocolate's color
+brunt: Worst part of the impact
+brush: Painter's tool
+brute: Savage person
+buddy: Pal
+budge: Move a little
+buggy: Horse-drawn carriage
+bugle: "Taps" instrument
+build: Construct
+built: Put together
+bulge: Pants pocket bump
+bulky: Big and awkward to carry
+bully: Schoolyard meanie
+bumpy: Like a dirt road
+bunch: Group of grapes
+bunny: Easter visitor
+burly: Big and strong, like a lumberjack
+burnt: Like blackened toast
+burro: Small donkey
+burst: Pop like a bubble
+bused: Cleared tables
+bushy: Like a squirrel's tail
+butte: Steep hill in the desert
+buyer: eBay customer
+bylaw: Club rule
+bytes: Computer storage units
+byway: Side road
+cabal: Group of secret plotters
+cabin: Log home
+cable: Way to get ESPN
+cacao: Chocolate bean source
+cache: Hidden supply
+cadet: West Point student
+cagey: Cautious and secretive
+cairo: Egypt's capital
+calve: Give birth to a young cow
+camel: Desert transport
+cameo: Brief celebrity appearance
+canal: Venice's "street"
+candy: Trick-or-treater's haul
+canny: Shrewd
+canoe: Paddler's boat
+canon: Accepted body of work
+canto: Section of a long poem
+caper: Salty bud on a lox bagel
+carat: Diamond's weight
+cards: Solitaire need
+cargo: Ship's load
+carob: Chocolate substitute
+carol: "Silent Night," for one
+carom: Bounce off the pool table's side
+carry: Transport
+carte: A la ___
+carve: Make a jack-o'-lantern
+caste: Hindu social class
+catch: Grab a ball in the air
+cater: Provide food for a party
+catty: Spiteful in remarks
+caulk: Seal a bathtub
+cause: Effect's partner
+cease: Stop
+cedar: Wood for closets and chests
+cello: Yo-Yo Ma's instrument
+chafe: Rub raw
+chaff: Wheat's leftover husks
+chain: Bike's loop
+chair: Rocking seat
+chalk: Hopscotch need
+champ: Title holder
+chant: Crowd's rhythmic cheer
+chaos: Total disorder
+chaps: Cowboy's leg covers
+chard: Swiss vegetable
+charm: Bracelet dangler
+chart: Pie with data
+chase: Run after
+chasm: Deep gap in the earth
+cheap: Inexpensive
+cheat: Peek at someone's answers
+check: Chess warning
+cheek: Place for a kiss
+cheep: Chick's call
+cheer: Pom-pom waver's shout
+chess: Game with knights
+chest: Treasure holder
+chevy: Car driven to the levee in "American Pie"
+chick: Hatchling
+chide: Scold gently
+chief: Fire department head
+child: Kid
+chili: Spicy bowl of beans and beef
+chill: Relax
+chime: Grandfather clock's sound
+chimp: Jane Goodall's subject
+china: Great Wall's country
+chino: Casual cotton pants fabric
+chips: Fish's partner
+chirp: Cricket's sound
+chive: Baked potato herb
+chock: ___-full
+choir: Church singing group
+choke: Need the Heimlich maneuver
+chomp: Bite noisily
+chord: Several notes played together
+chore: Taking out the trash, for one
+chose: Picked
+chuck: Throw casually
+chump: Easily fooled person
+chunk: Thick piece
+churn: Butter maker
+chute: Ladder's partner in a board game
+cider: Fall drink made from apples
+cigar: New father's handout
+cinch: Easy task
+circa: Around, with a year
+civic: Compact Honda
+civil: Polite
+claim: Insurance form
+clamp: Woodworker's holding tool
+clams: Chowder need
+clang: Sound of metal on metal
+clash: Go badly together, like colors
+clasp: Necklace fastener
+class: Group of students
+clean: Just washed
+clear: Easy to see through
+cleat: Soccer shoe feature
+cleft: Chin feature
+clerk: Store worker
+click: Mouse sound
+cliff: Wile E. Coyote's falling-off point
+climb: Go up a mountain
+cling: Hold on tight
+clink: Sound of a toast
+cloak: Dracula's garment
+clock: Time teller
+clone: Exact genetic copy
+close: Opposite of open
+cloth: Napkin material
+cloud: Rain producer
+clout: Power and influence
+clove: Garlic piece
+clown: One in big shoes and a red nose
+cluck: Hen's sound
+clump: Cat litter lump
+clung: Held on tight
+clunk: Dull metal sound
+coach: Locker room speech giver
+coast: Roll downhill without pedaling
+cobra: Hooded snake
+cocky: Too sure of oneself
+cocoa: Hot drink with marshmallows
+coder: One who writes programs
+codex: Ancient handwritten book
+colic: Cause of a baby's crying fits
+colon: Punctuation in 10:30
+color: Purple or green
+combo: Burger, fries and a drink
+comer: Person on the rise
+comet: Reindeer with a spacey name
+comfy: Like an old sweater
+comic: Stand-up performer
+comma: Punctuation that signals a pause
+conch: Seashell that's blown like a horn
+condo: Unit you own in a building
+coney: ___ Island
+conga: Party line dance
+conic: Shaped like an ice cream holder
+coral: Reef material
+corgi: Queen Elizabeth's favorite dog
+corny: Like a dad joke
+corps: Marine ___
+costa: ___ Rica
+couch: TV watcher's spot
+cough: Cold symptom
+could: Was able to
+count: Dracula's title
+coupe: Two-door car
+court: Judge's domain
+cover: Book's front
+covet: Want what someone else has
+cower: Shrink back in fear
+crack: Sidewalk flaw
+craft: Pottery or knitting
+cramp: Swimmer's sudden pain
+crane: Tall construction machine
+crank: Handle on a jack-in-the-box
+crash: Cymbals' sound
+crass: Rude and tasteless
+crate: Wooden shipping box
+crave: Want badly
+crawl: Move like a baby
+craze: Hula-hoops in the 1950s, say
+crazy: Nuts
+creak: Haunted house floor sound
+cream: Coffee lightener
+credo: Statement of beliefs
+creed: "Rocky" spinoff film
+creek: Small stream
+creep: Move slowly and quietly
+crepe: Thin French pancake
+cress: Peppery tea sandwich green
+crest: Top of a wave
+crick: Pain in the neck
+cried: Used tissues
+crier: Town announcer of old
+crime: Detective's concern
+crimp: Wrinkle in hair
+crisp: Like a fresh apple
+croak: Frog's sound
+crock: ___-Pot
+crony: Politician's close friend
+crook: Thief
+croon: Sing like Sinatra
+cross: Go over the bridge
+croup: Child's barking cough
+crowd: Three, in a saying
+crown: Queen's headwear
+crude: ___ oil
+cruel: Like Cinderella's stepmother
+cruet: Salad bar vinegar bottle
+crumb: Bit of toast
+crush: Secret romantic interest
+crust: Pizza's edge
+crypt: Underground burial place
+cubed: Like diced cheese
+cubic: ___ feet (measure of volume)
+cubit: Noah's unit of length
+cumin: Taco seasoning spice
+cupid: Valentine's Day archer
+curds: Poutine topping
+cured: Healed
+curie: Radium discoverer Marie
+curio: Odd collectible
+curls: Dumbbell exercises
+curly: Like one of the Three Stooges
+curry: Spicy Indian dish
+curse: Witch's spell
+curve: Bend in the road
+cushy: Easy and comfortable, as a job
+cycle: Wash, rinse or spin
+cynic: One who expects the worst
+daddy: Longlegs' lead-in
+daily: Every 24 hours
+dairy: Grocery section with milk
+daisy: "He loves me, he loves me not" flower
+dally: Waste time
+dance: Tango or waltz
+dandy: Yankee Doodle, for one
+dared: Was bold enough
+dated: Went out with
+datum: Single piece of information
+daunt: Intimidate
+dazed: Stunned and confused
+dealt: Passed out cards
+death: Taxes' partner in certainty
+debit: Type of bank card
+debug: Fix a program
+debut: First appearance
+decaf: Late-night coffee order
+decal: Car window sticker
+decay: Dentist's concern
+decor: Interior designer's concern
+decoy: Fake duck
+decry: Speak out against
+deeds: Good scout's acts
+defer: Put off until later
+deice: Clear a plane's wings in winter
+deify: Treat as a god
+deign: Lower oneself
+deity: God or goddess
+delay: Airport annoyance
+delhi: City near the Taj Mahal
+delta: River's mouth
+delve: Dig deep
+demon: Exorcist's target
+demur: Politely object
+denim: Blue jeans fabric
+dense: Like thick fog
+depot: Train station
+depth: Diver's measurement
+derby: Kentucky race
+deter: Discourage
+detox: Juice cleanse goal
+deuce: Tennis score of 40-40
+devil: One with horns and a pitchfork
+diary: Place for secrets
+dicey: Risky
+digit: Any number from 0 to 9
+dimly: With little light
+dinar: Money in Iraq
+diner: Place for all-day breakfast
+dingo: Wild Australian dog
+dingy: Dull and dirty
+diode: LED's "D"
+dirge: Funeral song
+dirty: Like laundry in the hamper
+disco: Bee Gees' music
+ditch: Hole beside the road
+ditto: "Same here"
+ditty: Short, simple song
+divan: Backless sofa
+dived: Went headfirst
+diver: Scuba enthusiast
+divot: Chunk of grass dug up by a golfer
+divvy: Share, with "up"
+dizzy: Feeling after a merry-go-round ride
+dodge: ___ ball
+dogma: Official set of beliefs
+doily: Lacy thing under a vase
+doing: "What are you ___?"
+dolly: Singer Parton
+donor: Blood drive need
+donut: Cop's stereotypical snack
+dopey: One of the Seven Dwarfs
+doubt: Lack of certainty
+dough: Pizza maker's need
+douse: Put out, as a fire
+dowdy: Frumpy
+dowel: Wooden rod
+dowry: Bride's property, once
+dozed: Nodded off
+dozen: Twelve
+draft: Early version of an essay
+drain: Sink feature
+drake: Male duck
+drama: Tragedy or soap opera
+drank: Had some water
+drape: Window hanging
+drawl: Southern speech style
+drawn: Sketched
+dread: Great fear
+dream: Martin Luther King Jr. had one
+dregs: Last bits in a wine glass
+dress: Prom purchase
+dried: Like raisins
+drier: Less wet
+drift: Snow pile
+drill: Dentist's tool
+drink: Milk or juice
+drive: Operate a car
+droid: R2-D2, for one
+droll: Oddly amusing
+drone: Flier with a remote control
+drool: Baby bib's target
+droop: Wilt
+drops: Eye medicine
+drove: Was behind the wheel
+drown: Cover in gravy, say
+druid: Ancient Celtic priest
+drums: Loudest part of a rock band
+drunk: Unfit to drive
+dryer: Laundry room machine
+dryly: With deadpan humor
+ducat: Old gold coin of Venice
+ducks: They may be in a row
+dummy: Ventriloquist's partner
+dumps: Down in the ___
+dunce: Pointy cap wearer
+dunes: Sahara features
+dusty: Like an attic
+dutch: Like Rembrandt and van Gogh
+duvet: Fluffy bed cover
+dwarf: Grumpy or Sneezy
+dwell: Live
+dwelt: Lived
+dying: On one's last legs
+eager: Like a beaver, in a saying
+eagle: Bald bird
+early: Ahead of schedule
+earth: Third rock from the sun
+eased: Made less painful
+easel: Painter's stand
+eaten: Gobbled up
+eater: Picky ___
+eaves: Roof overhang
+ebony: Piano key wood
+ebook: Kindle download
+edema: Swelling from fluid
+edges: Puzzle starter pieces
+edict: King's order
+edify: Improve the mind
+eerie: Spooky
+egret: White wading bird
+eight: Octopus's arm count
+eject: Remove a disc
+elate: Make very happy
+elbow: Funny bone's place
+elder: Wise senior of a tribe
+elect: Choose by voting
+elegy: Sad poem for the dead
+elfin: Small and mischievous
+elite: The very best
+elope: Run off to Vegas to marry
+elude: Escape from
+elves: Santa's workers
+email: Inbox item
+embed: Fix firmly in
+ember: Glowing bit of a dying fire
+emcee: Host of the show
+emery: Nail file board material
+emoji: Smiley face in a text
+emote: Overact
+empty: Like a gas tank on E
+enact: Make into law
+ended: Over and done
+endow: Give money to a college
+enemy: Archvillain, to a hero
+enjoy: Waiter's one-word wish
+ennui: Bored feeling
+ensue: Come next
+enter: Keyboard key
+entry: Diary item
+envoy: Diplomat
+epoch: Long period of history
+epoxy: Strong glue
+equal: The same in value
+equip: Supply with gear
+erase: Use a pencil's pink end
+erect: Standing straight up
+erode: Wear away, like a beach
+error: Shortstop's mistake
+erupt: Act like a volcano
+essay: English class assignment
+ester: Fruity-smelling compound
+ether: Early anesthetic
+ethic: Work ___
+ethos: Spirit of a group
+etude: Chopin piano piece
+evade: Dodge
+evens: Odds' opposites
+event: Happening
+evert: Tennis great Chris
+every: Each
+evict: Kick out a tenant
+evoke: Bring to mind
+exact: Precise
+exalt: Praise highly
+excel: Microsoft spreadsheet program
+exert: Put forth, as effort
+exile: Napoleon's punishment
+exist: Be
+expat: One living abroad
+expel: Kick out of school
+extol: Sing the praises of
+extra: Movie crowd member
+exude: Ooze, as confidence
+exult: Rejoice
+fable: "The Tortoise and the Hare," for one
+facet: Diamond's flat surface
+faded: Like old jeans
+faint: Pass out
+fairy: Tooth collector
+faith: George Michael's 1987 hit
+faker: Phony
+fakir: Holy man on a bed of nails
+falls: Niagara's attraction
+false: Not true
+famed: Well-known
+fancy: Like a black-tie dinner
+fangs: Vampire's teeth
+farce: Comedy with slamming doors
+farsi: Language of Iran
+fatal: Deadly
+fates: Three goddesses of destiny
+fatty: Like bacon
+fault: San Andreas feature
+fauna: Animals of a region
+favor: Party guest's gift
+fazed: Rattled
+fears: Phobias
+feast: Thanksgiving meal
+feign: Pretend
+feint: Boxer's fake move
+fella: Guy
+felon: Serious criminal
+femur: Thigh bone
+fence: Yard enclosure
+feral: Like an alley cat
+ferry: Boat that carries cars
+fetal: Curled-up sleeping position
+fetch: Game with a stick
+feted: Honored with a party
+fetid: Smelling awful
+fetus: Ultrasound sight
+fever: Thermometer's finding
+fewer: Not as many
+fiber: Oatmeal's benefit
+field: Place to play soccer
+fiend: Evil person
+fiery: Like a dragon's breath
+fifth: Beethoven's most famous symphony
+fifty: Number of U.S. states
+fight: Boxing event
+filch: Steal something small
+filet: Boneless piece of fish
+fills: Does a dentist's job
+filly: Young female horse
+films: Cannes festival showings
+filth: Disgusting dirt
+final: Last exam
+finch: Atticus of "To Kill a Mockingbird"
+finds: Lucky flea market buys
+finer: More delicate
+finis: The end, at the movies
+fired: Let go from a job
+first: Like a gold medalist
+firth: Scottish inlet
+fishy: Suspicious
+fiver: $5 bill
+fixed: No longer broken
+fizzy: Like soda
+fjord: Norwegian coastal feature
+flail: Wave one's arms wildly
+flair: Natural talent
+flake: Bit of snow
+flaky: Like pie crust
+flame: Candle's light
+flank: Cut of steak
+flaps: Airplane wing parts
+flare: Roadside emergency light
+flash: Camera's burst of light
+flask: Hip bottle
+flats: Shoes without heels
+fleck: Small spot of paint
+fleet: Navy's ships
+flesh: Zombie's craving
+flick: Movie, in slang
+flier: Pilot
+flies: Moves like a bird
+fling: Short romance
+flint: Stone that makes sparks
+flirt: Bat one's eyelashes
+float: Parade vehicle
+flock: Group of sheep
+flood: Noah's problem
+floor: Ceiling's opposite
+flora: Plant life
+floss: Dentist's between-teeth advice
+flour: Baker's bagful
+flout: Openly break, as rules
+flown: Traveled by plane
+fluff: Pillow stuffing
+fluid: Liquid
+fluke: Lucky accident
+flume: Log ride at a water park
+flung: Threw hard
+flunk: Get an F
+flush: Poker hand of one suit
+flute: James Galway's instrument
+flyer: Paper handed out on the street
+foamy: Like a bubble bath
+focal: ___ point
+focus: Make a photo sharp
+foggy: Like a San Francisco morning
+foist: Force upon someone
+folio: Large book size
+folks: Porky Pig's "That's all, ___!"
+folly: Foolishness
+foray: Quick raid
+force: "May the ___ be with you"
+forge: Blacksmith's workshop
+forgo: Do without
+forte: One's strong point
+forth: Back's partner
+forty: Number of winks in a nap
+forum: Place for online discussion
+found: No longer lost
+fount: Source of wisdom
+foyer: Entrance hall
+frail: Weak and delicate
+frame: Picture's border
+franc: Swiss money
+frank: Ballpark hot dog
+fraud: Con artist's crime
+freak: Control ___
+freed: Let out of jail
+fresh: Just picked
+friar: Tuck, to Robin Hood
+fried: Like chicken from KFC
+frill: Fancy extra
+frisk: Pat down for weapons
+fritz: On the ___ (broken)
+frizz: Bad hair day problem
+frock: Dress
+frond: Palm leaf
+front: Opposite of back
+frost: Windshield scraper's target
+froth: Beer topper
+frown: Upside-down smile
+froze: Turned to ice
+fruit: Apple or orange
+fryer: French fry cooker
+fudge: Rich chocolate candy
+fugue: Bach composition
+fully: Completely
+fumes: Exhaust pipe's output
+funds: Money for a project
+fungi: Mushrooms and molds
+funky: Like James Brown's beat
+funny: Ha-ha
+furor: Public uproar
+furry: Like a teddy bear
+fused: Melted together
+fussy: Like a baby who needs a nap
+futon: Couch that becomes a bed
+fuzzy: Like a peach
+gaffe: Embarrassing mistake
+games: Arcade contents
+gamma: Greek letter after beta
+gamut: Full range
+gassy: Like one who ate too many beans
+gator: Everglades reptile
+gaudy: Tastelessly showy
+gauge: Gas tank indicator
+gaunt: Looking starved
+gauze: Bandage material
+gavel: Judge's pounder
+gawky: Awkwardly tall
+gazed: Looked at the stars
+gecko: Geico's lizard
+geeks: Computer lovers
+geese: V-shaped fliers
+genie: Aladdin's three-wish granter
+genre: Sci-fi or romance
+genus: Homo, for humans
+geode: Rock with crystals inside
+germs: Sneeze spreaders
+getup: Outfit
+ghost: "Boo!" shouter
+ghoul: Halloween creature
+giant: Jack's foe at the top of the beanstalk
+giddy: Silly with excitement
+gifts: Birthday haul
+girth: Distance around the middle
+given: Donated
+giver: Generous person
+gizmo: Gadget
+glade: Open space in the woods
+gland: Sweat producer
+glare: Angry stare
+glass: Window material
+glaze: Doughnut coating
+gleam: Shine
+glean: Pick up bit by bit
+glide: Move like an ice skater
+glint: Sparkle in the eye
+glitz: Las Vegas style
+gloat: Be a bad winner
+globe: Round map of the world
+gloom: Doom's partner
+glory: Old ___ (American flag)
+gloss: Lip shine
+glove: Baseball fielder's need
+glued: Stuck together
+gnarl: Twist, like an old tree
+gnash: Grind, as teeth
+gnome: Garden statue
+goals: New Year's targets
+goats: Billy and nanny
+godly: Very religious
+going: "___ once, ___ twice, sold!"
+golem: Clay creature of Jewish legend
+golly: "Gee whiz!"
+goner: One who's doomed
+gonzo: Muppet with a hooked blue nose
+goody: ___ Two-Shoes
+gooey: Like melted marshmallows
+goofy: Mickey's doggy friend
+goose: Layer of golden eggs
+gorge: Eat way too much
+gouda: Dutch cheese
+gouge: Overcharge
+gourd: Squash relative
+grace: Prayer before dinner
+grade: A or B
+graft: Skin transplant
+grail: Holy cup
+grain: Wheat or rye
+grand: One thousand dollars, in slang
+grant: President on the $50 bill
+grape: Raisin, before drying
+graph: Math class drawing
+grasp: Hold firmly
+grass: Lawn cover
+grate: Shred cheese
+grave: Cemetery plot
+gravy: Mashed potato topper
+graze: Eat like cattle
+great: "Awesome!"
+greed: Scrooge's vice
+greek: Like gyros and feta
+green: Kermit's color
+greet: Say hello to
+grief: Charlie Brown's "Good ___!"
+grill: Burger cooker
+grime: Ground-in dirt
+grimm: Brothers who collected fairy tales
+grimy: Covered with dirt
+grind: Turn beans into coffee
+gripe: Complain
+grist: Mill's grain
+grits: Southern breakfast dish
+groan: Response to a bad pun
+groin: Goalie's common muscle pull
+groom: Best man's best friend
+gross: "Yuck!"
+group: Bunch
+grout: Tile filler
+grove: Orange trees' place
+growl: Angry dog's sound
+grown: No longer a child
+gruel: Oliver Twist's meal
+gruff: Like the Billy Goats in a fairy tale
+grump: Oscar the Grouch type
+grunt: Weightlifter's sound
+guano: Bat droppings
+guard: Buckingham Palace figure
+guava: Pink tropical fruit
+guess: Shot in the dark
+guest: Hotel visitor
+guide: Museum tour leader
+guild: Craftsmen's union
+guile: Sly cleverness
+guilt: Criminal's burden
+guise: False appearance
+gulch: Wild West ravine
+gulls: Beach scavengers
+gully: Ditch cut by rain
+gumbo: Louisiana stew
+gummy: Candy bear's texture
+guppy: Small aquarium fish
+gusto: Great enthusiasm
+gusty: Windy in bursts
+gutsy: Full of courage
+habit: Nail-biting, for one
+hades: Greek god of the underworld
+haiku: Japanese poem with 17 syllables
+hairs: Comb's catch
+hairy: Like a gorilla
+halls: Deck these with boughs of holly
+halve: Cut in two
+hands: Clock's pointers
+handy: Good at fixing things
+happy: Grinning
+hardy: Able to survive tough conditions
+harpy: Winged monster of myth
+harry: Potter at Hogwarts
+harsh: Severe
+haste: It makes waste
+hasty: Rushed
+hatch: Break out of an egg
+hated: Couldn't stand
+haunt: Visit like a ghost
+haven: Safe place
+havoc: Wreak ___
+hazel: Green-brown eye color
+heads: Coin toss call
+heady: Intoxicating
+heals: Gets better
+heaps: A whole lot
+heard: Caught the sound of
+heart: Tin Man's wish
+heath: ___ bar (toffee candy)
+heave: Throw with effort
+heavy: Weighing a lot
+hedge: Garden maze wall
+heels: Fancy women's shoes
+hefty: Big and heavy
+heist: Big bank robbery
+helix: DNA's shape
+hello: Phone greeting
+hence: Therefore
+henna: Dye for temporary tattoos
+herbs: Parsley, sage, rosemary and thyme
+heron: Long-legged wading bird
+hertz: Car rental company
+hijab: Muslim woman's headscarf
+hiker: Appalachian Trail walker
+hilly: Like San Francisco's streets
+hindi: Bollywood language
+hinge: Door part
+hippo: "Hungry Hungry" game animal
+hippy: Flower child
+hired: Got the job
+hitch: Thumb a ride
+hives: Itchy allergic reaction
+hoard: Dragon's pile of gold
+hoary: White with age
+hobby: Stamp collecting, for one
+hoist: Raise a flag
+hokey: ___ pokey (dance)
+holes: Swiss cheese features
+holly: Christmas plant with red berries
+homer: Bart's dad
+honey: Pooh's favorite food
+honor: Judge's title, with "Your"
+hooks: Coat hangers on a wall
+hoops: Basketball, informally
+hoped: Crossed one's fingers
+horde: Huge, wild crowd
+horse: Kentucky Derby runner
+hotel: Place with room service
+hotly: With anger or passion
+hound: Basset or blood follower
+hours: Store door sign info
+house: Monopoly purchase
+hovel: Miserable little home
+hover: Stay in place like a hummingbird
+howdy: Texan's hello
+human: Person
+humid: Like Florida in August
+humor: Joker's specialty
+humus: Rich garden soil
+hunch: Gut feeling
+hurry: "Get a move on!"
+husky: Sled dog
+hutch: Rabbit's home
+hydra: Many-headed monster of myth
+hyena: Laughing animal
+hyper: Like a kid after too much candy
+icing: Cupcake topping
+ideal: Perfect
+ideas: Brainstorming results
+idiom: "Raining cats and dogs," for one
+idled: Ran in neutral
+idler: Lazy person
+idyll: Peaceful country scene
+igloo: House of snow
+image: Picture
+imbue: Fill with a feeling
+impel: Drive forward
+imply: Hint at
+inane: Really silly
+incur: Run up, as debts
+index: Back-of-the-book list
+indie: Low-budget film, often
+inept: Clumsy and incompetent
+inert: Not moving
+infer: Read between the lines
+ingot: Gold bar
+inlay: Decoration set into wood
+inlet: Narrow strip of sea
+inner: ___ tube
+input: Feed into a computer
+inter: Bury
+intro: Opening part of a song
+inuit: Native people of the Arctic
+irate: Really angry
+irish: Like leprechauns
+irons: Golf clubs
+irony: Fire station burning down, for example
+islam: Religion with Ramadan
+isles: British ___
+islet: Tiny bit of land in the sea
+issue: Magazine edition
+itchy: Like a wool sweater
+ivory: Elephant tusk material
+jaded: Seen-it-all
+japan: Tokyo's country
+jaunt: Short pleasure trip
+jazzy: Like Duke Ellington's music
+jeans: Levi's product
+jeeps: Off-road vehicles
+jello: Wobbly dessert brand
+jelly: Peanut butter's partner
+jenga: Game with a wooden block tower
+jerky: Dried meat snack
+jetty: Pier
+jewel: Crown feature
+jiffy: Very short time
+jimmy: Pry open a lock
+jived: Danced to swing music
+joins: Becomes a member
+joint: Knee or elbow
+joker: Batman's foe
+jokes: Stand-up material
+jolly: Like Santa
+jonah: Man swallowed by a big fish
+joust: Knights' contest on horseback
+jowls: Bulldog's droopy features
+judas: Betrayer at the Last Supper
+judge: Person with a gavel
+juice: Orange breakfast drink
+juicy: Like a ripe peach
+julep: Kentucky Derby drink
+jumbo: Extra-large
+jumps: Leaps
+jumpy: Nervous
+junta: Military group in power
+juror: One of twelve in court
+kabob: Grilled meat on a stick
+kappa: Greek letter before lambda
+kaput: Broken beyond repair
+karat: Gold purity unit
+karma: What goes around comes around
+kayak: Boat spelled the same backward
+kazoo: Toy instrument you hum into
+kebab: Food on a skewer
+kenya: Nairobi's country
+keyed: ___ up (nervous)
+khaki: Safari jacket color
+kinda: Sort of, informally
+kings: Four in a deck
+kiosk: Mall stand
+kites: March sky sights
+kitty: Little cat
+klutz: One who trips over nothing
+knack: Special skill
+knave: Jack, in cards
+knead: Work bread dough
+kneel: Get down to propose
+knees: Bee's ___
+knell: Funeral bell's sound
+knelt: Got down on one leg
+knife: Fork's partner
+knock: "Who's there?" lead-in
+knoll: Small round hill
+knots: Scout's rope skills
+known: No secret
+koala: Eucalyptus eater
+kooky: Weird and wacky
+korea: Seoul's country
+kraft: Mac and cheese maker
+krill: Whale's tiny food
+kudos: "Great job!"
+label: Soup can wrapper
+labor: ___ Day
+laced: Tied up, as shoes
+laden: Heavily loaded
+ladle: Soup server
+lager: Pale beer
+laird: Scottish landowner
+lakes: Michigan and Erie
+lambs: Spring arrivals on a farm
+lance: Knight's weapon
+lanky: Tall and thin
+lapel: Place for a carnation
+lapse: Brief slip, as of memory
+large: Pizza size
+largo: Very slow, in music
+larva: Caterpillar, for one
+laser: Cat's red dot toy
+lasso: Cowboy's rope
+latch: Gate closer
+later: "See ya!"
+latex: Rubber glove material
+lathe: Woodturner's machine
+latin: Dead language of ancient Rome
+latke: Hanukkah potato pancake
+latte: Starbucks order
+laugh: "Ha ha ha!"
+layer: Part of an onion or a cake
+layup: Easy basketball shot
+leach: Seep out through soil
+leafy: Like spinach
+leaky: Like a dripping faucet
+learn: Gain knowledge
+lease: Apartment renter's agreement
+leash: Dog walker's need
+least: Last but not ___
+leave: Go away
+ledge: Narrow shelf on a cliff
+leech: Bloodsucking swamp creature
+leery: Suspicious
+lefty: Southpaw
+legal: Allowed by law
+leggy: Like a supermodel
+lemon: Source of summer stand drinks
+lemur: Madagascar animal with a ringed tail
+level: Video game stage
+lever: Seesaw, for one
+libel: Print a damaging lie
+light: Lamp's output
+liked: Enjoyed
+liken: Compare
+lilac: Pale purple flower
+limbo: "How low can you go?" dance
+limit: Speed sign number
+lined: Like notebook paper
+linen: Summer suit fabric
+liner: Cruise ship
+lines: Actor's memorized words
+lingo: Special jargon
+links: Golf course
+lions: Pride members
+liter: Soda bottle measure
+lithe: Gracefully flexible
+liver: Onions' partner
+lives: Cat's nine
+livid: Extremely angry
+llama: Spitting animal of the Andes
+loads: Tons
+loafs: Does nothing
+loans: Bank's business
+lobby: Hotel entrance area
+local: From around here
+lodge: Skier's place to stay
+lofty: High and mighty
+logic: Mr. Spock's strength
+login: Username and password
+loner: One who likes solitude
+loopy: A bit crazy
+loose: Not tight
+lorry: British truck
+loser: One without a medal
+lotto: Game with numbered balls
+lotus: Sacred water flower
+louis: Armstrong with a trumpet
+louse: Head pest
+lousy: Terrible
+loved: Adored
+lover: Romeo, to Juliet
+lower: Bring down
+loyal: Like a faithful dog
+lucid: Clear-headed
+lucky: Like a four-leaf clover holder
+lumen: Unit of brightness
+lunar: Like an eclipse of the moon
+lunch: Noon meal
+lunge: Fencer's forward move
+lungs: Air sacs' location
+lurch: Addams Family butler
+lured: Tempted
+lurid: Shockingly graphic
+lusty: Strong and healthy
+lying: Telling fibs
+lymph: ___ node
+lyric: Line from a song
+macaw: Colorful parrot
+macho: Like a tough guy
+macro: Computer shortcut
+madam: Polite word for a woman
+madly: How one may fall in love
+mafia: "The Godfather" group
+magic: Wizard's specialty
+magma: Melted rock underground
+maize: Corn
+major: College focus
+maker: Creator
+males: Roosters and bulls
+malta: Island nation south of Sicily
+mamba: Deadly African snake
+mambo: Latin dance
+mamma: ___ mia!
+manga: Japanese comic books
+mango: Tropical fruit in a lassi
+mangy: Like a scruffy stray dog
+mania: Beatles fans' excitement
+manic: Wildly energetic
+manly: Like a lumberjack
+manna: Food from heaven
+manor: Lord's country house
+maple: Syrup source
+march: Band's parade move
+marks: Teacher's grades
+marry: Say "I do"
+marsh: Swamp
+mason: ___ jar
+match: Fire starter
+mates: Chess victories
+matte: Not glossy
+mauve: Pale purple
+maven: Expert
+maxim: Wise saying
+maybe: "Perhaps"
+mayor: City hall leader
+meals: Breakfast, lunch and dinner
+means: "By all ___!"
+meant: Intended
+meaty: Like a good chili
+mecca: Pilgrimage city in Saudi Arabia
+medal: Olympian's award
+media: TV, radio and newspapers
+medic: Army doctor
+melee: Wild fight
+melon: Cantaloupe or honeydew
+merci: "Thanks," in Paris
+mercy: Beg for this when pinned
+merge: Highway sign
+merit: ___ badge
+merry: "We wish you a ___ Christmas"
+messy: Like spaghetti with no napkin
+metal: Iron or tin
+meter: Parking space need
+metro: Paris subway
+micro: Very small prefix
+midst: In the ___ of
+might: May
+miles: Odometer reading
+mimic: Copy like a parrot
+mince: Chop very finely
+miner: One of Snow White's friends, by job
+mines: Coal sources
+minor: Too young to vote
+mints: After-dinner candies
+minty: Like toothpaste
+minus: Subtraction sign
+mirth: Laughter and fun
+miser: Scrooge, for one
+missy: Young lady being scolded
+misty: Like air near a waterfall
+miter: Bishop's tall hat
+mitts: Catchers' gloves
+mixed: Like a bag of assorted nuts
+mixer: Cake batter machine
+mocha: Coffee with chocolate
+model: Runway walker
+modem: Internet connection box
+mogul: Bump on a ski run
+moist: Like good cake
+molar: Back tooth
+moldy: Like very old bread
+molly: Ringwald of "The Breakfast Club"
+mommy: Toddler's parent
+monet: "Water Lilies" painter
+money: Root of all evil, they say
+month: May or June
+mooch: Borrow and never return
+moody: Sulky one minute, cheerful the next
+moons: Jupiter's many
+moose: Animal with giant antlers
+moped: Scooter's relative
+moral: Lesson of a fable
+moray: Type of eel
+morse: Code of dots and dashes
+mosey: Walk slowly, cowboy-style
+mossy: Like the north side of a tree
+motel: Roadside stop for the night
+moths: Sweater eaters
+motif: Repeated theme
+motor: Boat's engine
+motto: "Be prepared," for scouts
+mound: Pitcher's place
+mount: Get on a horse
+mourn: Grieve
+mouse: Cheese lover
+mouth: Place for a tongue
+moved: Changed houses
+mover: One with a van and boxes
+movie: Popcorn event
+mower: Lawn machine
+moxie: Courage and determination
+mucus: Runny nose stuff
+muddy: Like a pig's pen
+muffs: Ear warmers
+mulch: Garden bed covering
+mummy: Wrapped-up Egyptian
+munch: Snack noisily
+mural: Painting on a wall
+murky: Dark and cloudy, like pond water
+mushy: Like overcooked peas
+music: Spotify's offering
+musty: Smelling like an old basement
+muted: Like a silenced TV
+mylar: Shiny balloon material
+myrrh: Gift with gold and frankincense
+nabob: Rich and powerful person
+nacho: Cheesy chip
+nadir: Lowest point
+naive: Too trusting
+naked: In one's birthday suit
+named: Christened
+names: Phone contacts
+nanny: Mary Poppins, for one
+nasal: Like a voice with a stuffed-up nose
+nasty: Mean
+natal: Relating to birth
+naval: Like battleships
+navel: Belly button
+needs: Requires
+needy: Wanting lots of attention
+neigh: Horse's sound
+nerds: Crunchy little candies
+nerdy: Like one who loves "Dungeons & Dragons"
+nerve: "You've got some ___!"
+never: Not once
+newer: Like the latest model
+newly: Just recently
+newsy: Full of the latest happenings
+nexus: Central link
+niche: Special corner of a market
+niece: Brother's daughter
+nifty: Really neat
+night: Time for stars
+ninja: Stealthy Japanese fighter
+ninny: Silly person
+ninth: Last inning, usually
+nippy: A bit chilly
+nitro: Drag racer's fuel, for short
+nobel: Peace Prize founder
+noble: Like a knight's deeds
+noise: Neighbor's complaint
+noisy: Like a drum kit
+nomad: Person with no fixed home
+norse: Like Thor and Odin
+north: Where a compass points
+notch: Cut in a belt
+noted: Wrote down
+novel: "Moby-Dick," for one
+nudge: Gentle push
+nurse: Florence Nightingale, for one
+nutty: Like peanut butter
+nylon: Stocking material
+nymph: Woodland spirit of myth
+oasis: Watering hole in the desert
+oaths: Solemn promises
+occur: Happen
+ocean: Atlantic or Pacific
+octet: Group of eight musicians
+oddly: In a strange way
+odors: Smells
+offal: Liver, kidneys and such
+offer: Make a bid
+often: Frequently
+oiled: Greased up
+olden: In the ___ days
+older: More senior
+oldie: Song from the past
+olive: Martini garnish
+omaha: Nebraska's largest city
+omega: Last Greek letter
+onion: Tear-jerking vegetable
+onset: Beginning
+oomph: Extra energy
+opens: Unlocks
+opera: "Carmen" or "Aida"
+opine: State one's view
+optic: ___ nerve
+orate: Give a grand speech
+orbit: Moon's path
+order: "I'll have the fish," for one
+organ: Heart or liver
+other: Significant ___
+otter: Playful river animal
+ought: Should
+ouija: Board for contacting spirits
+ounce: One-sixteenth of a pound
+outdo: Perform better than
+outer: ___ space
+ovary: Egg-producing organ
+ovens: Bakery needs
+overt: Out in the open
+owing: In debt
+owlet: Baby hooter
+owned: Had
+owner: Person with the keys
+oxide: Rust, for one
+ozone: Earth's protective layer
+pacer: Indiana basketball player
+padre: San Diego baseball player
+pagan: Worshipper of many gods
+pager: Doctor's old beeper
+pains: Growing ___
+paint: Artist's need
+pairs: Socks come in these
+panda: Bamboo eater
+panel: Game show group
+panic: "Don't ___!"
+pansy: Colorful garden flower
+pants: Trousers
+papal: Like the Vatican's leader
+paper: Rock beater
+parka: Hooded winter coat
+parry: Block a sword thrust
+parse: Break down a sentence
+parts: Mechanic's needs
+party: Place for balloons and cake
+pasta: Penne or linguine
+paste: Cut's partner on a computer
+pasty: Pale and unhealthy-looking
+patch: Pirate's eye cover
+patio: Place for a grill
+patsy: Singer Cline
+patty: Burger's meat
+pause: Stop a movie for a moment
+paved: Covered in asphalt
+pawed: Touched with a foot, like a dog
+payee: Name on a check
+payer: One who picks up the tab
+peace: War's opposite
+peach: Georgia's fuzzy fruit
+peaks: Mountain tops
+pearl: Oyster's treasure
+pears: Bosc and Bartlett
+pecan: Southern pie nut
+pedal: Bike part
+peeks: Sneaky looks
+peels: Takes the skin off
+peeve: Pet annoyance
+penal: Relating to prison
+penne: Tube-shaped pasta
+penny: Lincoln's coin
+peony: Big, showy flower
+peppy: Full of energy
+perch: Parrot's place
+peril: Serious danger
+perks: Job benefits
+perky: Cheerful and lively
+perry: Katy who sang "Roar"
+pesky: Like mosquitoes
+pesos: Cancun cash
+pesto: Green pasta sauce
+petal: Rose part
+petty: Concerned with small things
+phase: Full or new, for the moon
+phone: Pocket device
+phony: Not genuine
+photo: Wallet picture
+piano: Instrument with 88 keys
+picks: Guitarists' needs
+picky: Hard to please
+piece: Part of a puzzle
+piety: Religious devotion
+piggy: Savings bank shape
+pilaf: Rice side dish
+pilot: One in the cockpit
+pinch: Small amount of salt
+pined: Longed (for)
+pines: Trees with needles
+pinky: Smallest finger
+pinot: ___ noir
+pinto: Spotted horse
+pious: Very religious
+piper: One with a flute and a trail of rats
+pipes: Plumbing
+pique: Stir up, as interest
+pitch: Throw to a batter
+pithy: Short but full of meaning
+pivot: Turn on one foot
+pixel: Dot on a screen
+pixie: Tinker Bell, for one
+pizza: Pepperoni pie
+place: Location
+plaid: Lumberjack shirt pattern
+plain: Without toppings
+plane: Runway vehicle
+plank: Pirate's walkway
+plans: Architect's drawings
+plant: Fern or fig
+plate: Dinner dish
+plaza: Town square
+plead: Beg
+pleat: Skirt fold
+pluck: Remove an eyebrow hair
+plugs: Outlet fillers
+plumb: Exactly vertical
+plume: Feather in a hat
+plump: Pleasantly round
+plums: Purple fruits
+plunk: Set down heavily
+plush: Like a stuffed toy
+pluto: Former ninth planet
+poach: Cook an egg without its shell
+poems: Dickinson's works
+poets: Keats and Yeats
+point: Use one finger to show
+poise: Calm confidence
+poked: Jabbed with a finger
+poker: Game with a royal flush
+polar: Like bears of the Arctic
+poles: Skiers' needs
+polio: Disease beaten by Salk's vaccine
+polka: ___ dots
+polls: Places to vote
+polyp: Coral animal
+pooch: Dog
+popes: Vatican leaders
+poppy: Flower that puts Dorothy to sleep
+porch: Place for a rocking chair
+posed: Stood still for a portrait
+poser: One who pretends to be cool
+posit: Put forward, as a theory
+posse: Sheriff's group of riders
+pouch: Kangaroo's pocket
+pound: Sixteen ounces
+power: Electricity
+prank: April 1st joke
+prawn: Large shrimp
+prays: Talks to God
+preen: Groom one's feathers
+press: Iron a shirt
+price: Tag info
+pride: Group of lions
+prima: ___ ballerina
+prime: Like 2, 3, 5 or 7
+primo: First-rate, in slang
+primp: Fuss in front of the mirror
+print: Make a paper copy
+prior: Earlier
+prism: Rainbow maker
+privy: Outhouse
+prize: Cracker Jack box surprise
+probe: Space explorer with no crew
+prone: Lying face down
+prong: Fork part
+proof: Evidence
+props: Stage items
+prose: Writing that's not poetry
+proud: Like a peacock
+prove: Show to be true
+prowl: Sneak around like a cat
+proxy: Stand-in
+prude: One easily shocked
+prune: Wrinkly dried fruit
+psalm: Sacred song in the Bible
+pudgy: A bit chubby
+puffy: Like clouds
+pulls: Tugs
+pulse: Wrist beat
+pumps: Gas station lineup
+punch: Party bowl drink
+pupil: Student
+puppy: Young dog
+puree: Make baby food
+purge: Clear out completely
+purse: Lipstick's place
+pushy: Like an aggressive salesperson
+putty: Silly stuff in a plastic egg
+pygmy: Like a tiny hippo
+pylon: Orange traffic cone
+pyrex: Glass measuring cup brand
+quack: Duck's sound
+quads: Thigh muscles
+quaff: Drink heartily
+quail: Small game bird
+quake: San Francisco worry
+qualm: Uneasy feeling
+quark: Particle smaller than a proton
+quart: Four cups
+quash: Put down, as a rebellion
+quasi: Sort of
+queen: Freddie Mercury's band
+quell: Put an end to
+query: Question
+quest: Hero's journey
+queue: Line, in London
+quick: Fast
+quiet: Like a library
+quill: Feather pen
+quilt: Patchwork bedcover
+quirk: Odd habit
+quite: Very
+quits: Gives up
+quota: Salesperson's target
+quote: Use someone's exact words
+rabbi: Leader at a temple
+rabid: Like a dog foaming at the mouth
+raced: Ran against others
+racer: Indy 500 driver
+radar: Storm tracker's tool
+radio: Car's music source
+radon: Basement gas to test for
+rafts: White-water vehicles
+rainy: Like a good day for a movie
+raise: Boss's reward
+rally: Big political gathering
+ranch: Popular salad dressing
+range: Where the deer and the antelope play
+ranks: Captain and major
+rants: Goes on an angry tear
+rapid: Very fast
+rarer: Less common
+rates: Gives stars to
+ratio: Three to one, for example
+ratty: In bad shape, as a sweater
+raven: Poe's "Nevermore" bird
+rayon: Silky man-made fabric
+razor: Shaver's need
+reach: Stretch out for
+react: Respond
+reads: Enjoys a novel
+ready: Set's partner before "go"
+realm: King's land
+rebel: James Dean had no cause as one
+rebut: Argue against
+recap: Short summary
+recur: Happen again
+redid: Started over on
+reeds: Marsh plants
+reefs: Snorkelers' spots
+refer: Send to a specialist
+regal: Like a king
+reign: Be on the throne
+relax: Take it easy
+relay: Race with a baton
+relic: Object from long ago
+remit: Send payment
+renal: Relating to the kidneys
+renew: Extend, as a library book
+repay: Give money back
+repel: Drive away, like bug spray
+reply: Answer
+rerun: Old TV episode
+reset: Start over, as a game
+resin: Sticky tree substance
+rests: Takes a break
+retch: Gag
+retro: Cool again, like bell-bottoms
+retry: Attempt again
+reuse: Recycle's partner
+revel: Party hard
+revue: Song-and-dance show
+rhino: Horned African animal
+rhyme: Cat and hat, for example
+rider: Jockey, for one
+ridge: Feature of some potato chips
+rifle: Long gun
+right: Opposite of wrong
+rigid: Not bending
+rigor: Strictness
+riled: ___ up (angry)
+rings: Saturn's features
+rinse: Wash off the shampoo
+risen: Like bread dough after an hour
+riser: Early ___
+rises: Gets up
+risky: Dangerous
+ritzy: Fancy and expensive
+rival: Coke, to Pepsi
+river: Nile or Amazon
+rivet: Metal fastener on jeans
+roach: Pest that scatters when the lights come on
+roads: Map lines
+roast: Cook a turkey
+robin: Batman's sidekick
+robot: R2-D2 or WALL-E
+rocks: Geologist's study
+rocky: Boxer who ran up the museum steps
+rodeo: Bronco rider's event
+rogue: Charming rascal
+roman: Like the Colosseum
+romeo: Juliet's love
+roomy: Having lots of space
+roost: Chicken's resting place
+roots: Tree's underground parts
+ropes: Boxing ring's sides
+roses: Derby winner's flowers
+rotor: Helicopter part
+rouge: Moulin ___
+rough: Like sandpaper
+round: Like a ball
+rouse: Wake up
+route: GPS suggestion
+rover: Mars explorer on wheels
+rowan: Atkinson who plays Mr. Bean
+rowdy: Loud and disorderly
+rower: One with an oar
+royal: Like a queen's family
+ruble: Russian money
+ruddy: Having a healthy red color
+rugby: Sport with scrums
+ruins: Remains of an ancient city
+ruled: Was king
+ruler: Twelve-inch stick
+rumba: Cuban dance
+rummy: Gin game
+rumor: Bit of gossip
+runny: Like a nose with a cold
+runts: Litter's smallest
+runty: Smaller than the rest
+rupee: Money in India
+rural: In the country
+rusty: Like an old nail
+saber: Fencer's sword
+sable: Expensive fur
+sadly: With a frown
+safer: Less risky
+saint: Patrick or Nicholas
+salad: Bowl of greens
+sales: Black Friday events
+sally: Harry's movie partner
+salon: Place for a haircut
+salsa: Tortilla chip dip
+salty: Like pretzels
+salve: Soothing ointment
+salvo: Burst of gunfire
+samba: Brazilian carnival dance
+sandy: Like a beach towel
+santa: Man in a red suit
+sappy: Overly sentimental
+sarge: Beetle Bailey's boss
+sassy: Full of back talk
+satin: Shiny pajama fabric
+satyr: Half-goat of Greek myth
+sauce: Spaghetti topper
+saucy: Pert and bold
+sauna: Hot, steamy room
+saute: Cook quickly in a little oil
+saved: Put money in the bank
+saver: Screen ___
+saves: Goalie's statistic
+savor: Enjoy slowly
+savvy: Tech-___
+saxes: Jazz band horns
+scald: Burn with hot water
+scale: Weight watcher's device
+scalp: Dandruff's place
+scaly: Like a fish or a dragon
+scamp: Mischievous kid
+scant: Hardly any
+scare: Shout "Boo!" to
+scarf: Neck warmer
+scary: Like a horror movie
+scene: Part of an act
+scent: Bloodhound's trail
+scion: Heir to a family fortune
+scoff: Show scorn
+scold: Yell at for misbehaving
+scone: British teatime treat
+scoop: Ice cream serving
+scoot: Move over on a bench
+scope: Range
+score: Result of the game
+scorn: Total contempt
+scour: Scrub hard
+scout: Cookie seller
+scowl: Angry expression
+scram: "Get out of here!"
+scrap: Leftover bit
+screw: Phillips-head item
+scrub: Wash hard
+scrum: Rugby huddle
+scuba: ___ diving
+scuff: Mark on a shoe
+scull: Light racing rowboat
+seals: Circus animals with balls on their noses
+seams: Tailor's stitches
+seats: Theater's rows
+sedan: Four-door car
+seder: Passover meal
+seedy: Run-down and shady
+segue: Smooth transition
+seize: Grab by force
+sells: Offers at a store
+senor: Mister, in Mexico
+sense: Sight or smell
+sepia: Old photo tint
+serif: Small line on the end of a letter
+serum: Truth ___
+serve: Start a tennis point
+setup: Arrangement
+seven: Number of days in a week
+sever: Cut off
+sewed: Stitched
+sewer: Teenage Mutant Ninja Turtles' home
+shack: Love ___ (B-52's hit)
+shade: Place to cool off on a sunny day
+shady: Like the spot under an oak
+shaft: Elevator's passage
+shake: McDonald's drink
+shaky: Not steady
+shale: Layered rock
+shall: "___ we dance?"
+shame: "___ on you!"
+shape: Circle or square
+shard: Piece of broken glass
+share: Split with a friend
+shark: "Jaws" creature
+sharp: Like a tack
+shave: Remove a beard
+shawl: Grandma's shoulder wrap
+shear: Cut the wool off
+sheen: Soft shine
+sheep: Insomniac's count
+sheer: See-through
+sheet: Ghost costume, often
+shelf: Place for books
+shell: Turtle's home
+shied: Moved away nervously
+shift: Worker's hours
+shine: What the sun does
+shins: Soccer guards' spots
+shiny: Like a new penny
+ships: Harbor sights
+shire: Frodo's home
+shirk: Avoid, as a duty
+shirt: Top with buttons
+shiva: Hindu god called the destroyer
+shoal: Shallow place in the sea
+shock: Static electricity's effect
+shoes: Pair with laces
+shone: Was bright
+shook: Trembled
+shoot: Try for a basket
+shops: Goes to the mall
+shore: Place for seashells
+short: Not tall
+shout: Isley Brothers' wedding dance hit
+shove: Rough push
+shown: Put on display
+shows: Broadway offerings
+showy: Flashy
+shred: Destroy documents
+shrew: Shakespeare's tamed one
+shrub: Bush
+shrug: "I don't know" gesture
+shunt: Move to another track
+shush: Librarian's sound
+sided: Took a team's part
+siege: Castle attack
+sieve: Kitchen strainer
+sight: One of the five senses
+sigma: Greek S
+signs: Stop and yield
+silks: Jockey's outfit
+silky: Smooth and soft
+silly: Goofy
+since: Ever ___
+sinew: Tendon
+singe: Burn slightly
+sings: Performs at a karaoke bar
+sinks: Goes to the bottom
+sinus: Cold sufferer's clogged area
+siren: Ambulance sound
+sitar: Ravi Shankar's instrument
+sites: Web destinations
+sixth: Like June, among months
+sixty: Seconds in a minute
+sized: King-___ bed
+skate: Move on ice
+skeet: Clay pigeon shooting
+skein: Length of yarn
+skier: One on the slopes
+skies: Pilots spend the day in them
+skiff: Small flat-bottomed boat
+skill: Ability
+skimp: Spend too little
+skins: Potato appetizers
+skips: Moves like a happy child
+skirt: Kilt, for one
+skulk: Sneak around
+skull: Pirate flag picture
+skunk: Smelly striped animal
+slack: Loose, like a rope
+slang: "Dope" or "groovy," for example
+slant: Lean
+slash: Backward key on a keyboard
+slate: Blackboard material
+sleds: Snow day vehicles
+sleek: Smooth and shiny
+sleep: Eight hours' worth
+sleet: Icy rain
+slept: Was out cold
+slice: Piece of pizza
+slick: Like an icy road
+slide: Playground feature
+slime: Ghostbusters' green goo
+slimy: Like a slug
+sling: Broken arm's support
+slink: Move like a sneaky cat
+slope: Ski hill
+slosh: Splash around in a bucket
+sloth: Slow tree-hanger
+slots: Casino machines
+slows: Puts on the brakes
+slump: Batter's bad streak
+slung: Hung loosely
+slurp: Eat soup noisily
+slush: Melting snow
+slyly: In a sneaky way
+smack: Kiss loudly
+small: Tiny
+smart: Like Einstein
+smash: Big hit
+smear: Bagel's cream cheese layer
+smell: Nose's sense
+smelt: Small silvery fish
+smile: Photographer's request
+smirk: Smug grin
+smith: Will, Maggie or Adam
+smock: Painter's cover-up
+smoke: Chimney's output
+smoky: Like a campfire
+snack: Food between meals
+snafu: Messed-up situation
+snags: Stocking problems
+snail: Garden crawler with a shell
+snake: Animal that slithers
+snaps: Western shirt fasteners
+snare: Type of drum
+snarl: Growl with teeth showing
+sneak: Tiptoe around
+sneer: Villain's expression
+snide: Nasty in a sly way
+sniff: Smell the flowers
+snipe: Shoot from a hidden spot
+snips: Cuts with scissors
+snoop: Rapper ___ Dogg
+snore: Noise from a sleeper
+snort: Pig's laugh
+snout: Pig's nose
+snowy: Like the Alps in winter
+snuck: Crept quietly
+soaks: Sits in the tub
+soapy: Like dishwater
+sober: Fit to drive
+socks: Hamper pairs
+sofas: Living room seats
+soggy: Like cereal left in milk
+solar: ___ system
+solid: Like ice, but not water
+solve: Finish a crossword
+songs: Album's contents
+sonic: Sega's blue hedgehog
+sooty: Like a chimney sweep
+sorry: Apology
+sorts: "All ___ of things"
+souls: Ferryman's passengers in myth
+sound: Speaker's output
+soups: Minestrone and gazpacho
+south: Opposite of north
+space: Captain Kirk's final frontier
+spade: Garden digger
+spare: Trunk tire
+spark: Flash from a campfire
+spasm: Sudden muscle twitch
+spate: Sudden flood
+spawn: Produce eggs, like salmon
+speak: "___ now or forever hold your peace"
+spear: Asparagus stalk
+speck: Tiny dot
+specs: Glasses, for short
+speed: Ticket cause
+spell: Compete in a bee
+spend: Use money
+spent: Used up
+spice: Cinnamon or nutmeg
+spicy: Like jalapeños
+spied: Saw with my little eye
+spiel: Salesman's pitch
+spike: Volleyball slam
+spill: Paper towel's target
+spilt: Like milk not worth crying over
+spine: Book's back
+spins: Turns around and around
+spiny: Like a cactus
+spire: Church's pointy top
+spite: Petty ill will
+splat: Sound of a dropped tomato
+split: Banana dessert
+spoil: Give away the ending
+spoke: Bike wheel part
+spoof: "Airplane!" or "Spaceballs"
+spool: Thread holder
+spoon: Soup need
+spore: Mushroom's seed
+spork: Half-and-half utensil
+sport: Tennis or hockey
+spots: Dalmatian's features
+spout: Teapot's pouring part
+spray: Skunk's defense
+spree: Shopping binge
+sprig: Parsley piece
+spurn: Reject with scorn
+spurs: Cowboy boot attachments
+spurt: Sudden burst
+squad: Cheerleaders' group
+squat: Weightlifter's leg exercise
+squid: Calamari source
+stack: Pile of pancakes
+staff: Employees
+stage: Actor's place
+staid: Serious and dull
+stain: Dry cleaner's concern
+stair: Single step
+stake: Vampire slayer's need
+stale: Like old bread
+stalk: Celery piece
+stall: Horse's spot in a barn
+stamp: Letter's need
+stand: Get out of a chair
+stank: Smelled awful
+stare: Look without blinking
+stark: Iron Man's last name
+stars: Night sky twinklers
+start: "On your mark" moment
+stash: Secret supply
+state: Ohio or Utah
+stats: Baseball card numbers
+stave: ___ off (keep away)
+stays: Doesn't leave
+steak: Sirloin, for one
+steal: Take what's not yours
+steam: Kettle's output
+steed: Knight's horse
+steel: Superman is a man of this
+steep: Like a hard climb
+steer: Turn the wheel
+stein: Oktoberfest mug
+stems: Flower supports
+stent: Device that opens an artery
+steps: Fitbit's count
+stern: Back of a ship
+stews: Slow-cooked dishes
+stick: Dog's fetching toy
+stiff: Like a board
+still: Not moving
+stilt: Circus walker's leg extender
+sting: Bee's weapon
+stink: Smell bad
+stint: Period of work
+stoat: Weasel with a white winter coat
+stock: Wall Street purchase
+stoic: Showing no emotion
+stoke: Add fuel to a fire
+stole: Took without asking
+stomp: Walk like an angry toddler
+stone: Sword's holder, in legend
+stony: Full of rocks
+stood: Got up
+stool: Bar seat
+stoop: Brooklyn front steps
+stops: Bus route points
+store: Place to shop
+stork: Baby-delivering bird
+storm: Thunder and lightning event
+story: Bedtime request
+stout: Dark beer such as Guinness
+stove: Teakettle's place
+strap: Watch part
+straw: Camel's back breaker
+stray: Homeless cat
+strep: ___ throat
+strew: Scatter
+strip: Las Vegas street, with "The"
+strum: Play a guitar
+strut: Walk like a peacock
+stuck: Like a car in mud
+study: Hit the books
+stuff: Fill a turkey
+stump: What's left of a cut tree
+stung: Hurt like a bee
+stunk: Smelled like a skunk
+stunt: Daredevil's act
+style: Fashion sense
+suave: Smooth and charming
+suede: Blue shoe material, for Elvis
+sugar: Spoonful that helps the medicine go down
+suite: Fancy hotel rooms
+suits: Hearts, clubs, spades and diamonds
+sulky: In a silent bad mood
+sumac: Poison ivy's relative
+sunny: Like an egg cooked on one side
+super: Man or Bowl lead-in
+surge: Sudden increase
+surly: Bad-tempered
+sushi: California roll, for one
+swami: Hindu teacher
+swamp: Shrek's home
+swans: Seven a-swimming
+swarm: Cloud of bees
+swash: Buckler's lead-in
+swear: Take an oath
+sweat: Gym towel's target
+swede: Person from Stockholm
+sweep: Use a broom
+sweet: Like honey
+swell: Get bigger
+swept: Used a broom
+swift: "Shake It Off" singer Taylor
+swill: Pig food
+swims: Does laps
+swine: Pigs
+swing: Playground seat
+swipe: Use a credit card
+swirl: Soft-serve twist
+swish: Sound of a perfect basket
+swiss: Cheese with holes
+swoon: Faint with delight
+swoop: Dive like a hawk
+sword: Excalibur, for one
+swore: Used bad language
+sworn: Under oath
+swung: Took a turn at bat
+syrup: Pancake topping
+tabby: Striped cat
+table: Dinner spot
+taboo: Off-limits
+tacit: Understood without words
+tacky: In poor taste
+tacos: Tuesday dinner, traditionally
+taffy: Chewy saltwater candy
+tails: Heads' opposite
+taint: Spoil
+taken: Like a seat that's not free
+taker: Giver's opposite
+tales: Grimm works
+talks: Has a chat
+tally: Keep count
+talon: Eagle's claw
+tamed: Trained, as a lion
+tango: It takes two to do this
+tangy: Like lemonade
+tanks: Scuba gear
+taper: Get thinner toward one end
+tapes: Cassettes
+tardy: Late for school
+tarot: Fortune-teller's cards
+tarts: The Knave of Hearts stole them
+taste: Tongue's sense
+tasty: Delicious
+taunt: Tease cruelly
+taupe: Brownish gray
+tawny: Lion-colored
+taxes: April 15 concern
+taxis: Airport lineup
+teach: Work in a classroom
+teams: Playoff competitors
+tears: Crying result
+tease: Poke fun at
+techs: IT people
+teddy: Stuffed bear
+teens: High schoolers
+teeny: ___-weeny
+teeth: Dentist's focus
+tempo: Speed of music
+tempt: Wave a cookie in front of
+tenet: Core belief
+tenor: Pavarotti, for one
+tense: Past or present
+tenth: Like October, among months
+tents: Campground sights
+tepee: Cone-shaped home on the Plains
+tepid: Lukewarm
+terms: Conditions' partner
+terra: ___ cotta
+terry: Bath towel cloth
+terse: Short and to the point
+tesla: Electric car company
+tests: Exams
+testy: Easily annoyed
+texas: Alamo's state
+texts: Thumb-typed messages
+thank: Send a note to for a gift
+theft: Crime of stealing
+their: Belonging to them
+theme: Costume party's idea
+there: Over yonder
+these: The ones here
+theta: Greek letter after eta
+thick: Like a good milkshake
+thief: Robin Hood, to the Sheriff
+thigh: Drumstick's neighbor
+thing: One of two troublemakers in "The Cat in the Hat"
+think: Use your brain
+third: Bronze medal place
+thorn: Rose's defense
+those: The ones over there
+three: Number of little pigs
+threw: Pitched
+throb: Pound with pain
+throw: Toss
+thumb: Hitchhiker's need
+thump: Sound of something heavy falling
+thyme: Herb that sounds like it's on the clock
+tiara: Princess's sparkly headpiece
+tidal: ___ wave
+tiger: Tony of cereal fame
+tight: Like shoes a size too small
+tilde: Mark over the n in "piñata"
+tiled: Like a bathroom floor
+tiles: Scrabble pieces
+timed: Used a stopwatch
+timer: Egg cooker's need
+times: X, in math
+timid: Shy as a mouse
+tinge: Slight bit of color
+tints: Shades
+tipsy: Slightly drunk
+tired: Ready for bed
+tires: Michelin products
+titan: Giant of Greek myth
+title: Name of a book
+tizzy: State of nervous excitement
+toads: Warty hoppers
+toast: Wedding speech
+today: Between yesterday and tomorrow
+token: Monopoly's dog or thimble
+tombs: Pyramids, really
+tonal: Relating to pitch
+toned: Having firm muscles
+toner: Copier need
+tongs: Barbecue tool
+tonic: Gin's partner
+tools: Hammer and wrench
+tooth: Thing under a child's pillow
+topaz: November's birthstone
+topic: Subject
+toque: Chef's tall hat
+torah: Synagogue scroll
+torch: Statue of Liberty's handful
+torso: Body without head or limbs
+torus: Doughnut shape, in math
+total: Grand sum
+totem: ___ pole
+touch: Feel
+tough: Like overcooked steak
+towed: Like a car parked illegally
+towel: Beachgoer's need
+tower: Eiffel's creation
+towns: Places smaller than cities
+toxic: Poisonous
+toxin: Poison
+toyed: Played (with)
+trace: Copy by drawing over
+track: Place for a train
+tract: Area of land
+trade: Swap
+trail: Hiker's path
+train: Vehicle with a caboose
+trait: Blue eyes or curly hair
+trams: Streetcars
+trash: Garbage
+trawl: Fish with a big net
+trays: Cafeteria needs
+tread: Tire feature
+treat: Trick's alternative
+trees: Forest members
+trend: What goes viral
+triad: Group of three
+trial: Courtroom event
+tribe: Native American group
+trick: Magician's act
+tried: Made an effort
+tries: Attempts
+trike: Three-wheeler for tots
+trill: Bird's song
+trims: Cuts a little off
+tripe: Cow's stomach, as food
+trips: Stumbles
+trite: Overused, as a phrase
+troll: Bridge dweller in a fairy tale
+troop: Group of scouts
+trope: Overused plot device
+troth: Pledge made at a wedding
+trout: Rainbow fish
+trove: Treasure ___
+truce: Agreement to stop fighting
+truck: Food vendor's vehicle
+truer: More accurate
+truly: "Yours ___"
+trump: Play a higher-ranking suit in bridge
+trunk: Elephant's nose
+truss: Tie up a turkey
+trust: Have faith in
+truth: "Nothing but the ___"
+tryst: Lovers' secret meeting
+tubas: Marching band's big horns
+tubes: Macaroni shapes
+tudor: Henry VIII's family name
+tulip: Dutch flower
+tummy: Baby's belly
+tuned: Like a piano in good shape
+tuner: Guitarist's gadget
+tunes: Looney cartoons
+tunic: Roman soldier's shirt
+turns: Goes left or right
+tutor: After-school helper
+twain: "Tom Sawyer" author Mark
+twang: Country singer's sound
+tweak: Make a small adjustment
+tweed: Professor's jacket fabric
+tweet: Bird's sound
+twerp: Annoying little pest
+twice: Two times
+twigs: Nest materials
+twine: Strong string
+twins: Minnesota's baseball team
+twirl: Spin like a ballerina
+twist: Chubby Checker's dance
+typed: Used a keyboard
+udder: Milk source on a cow
+ulcer: Stomach sore
+ultra: Extremely
+umber: Earthy brown
+unbox: Open a new purchase
+uncle: Cry of surrender
+uncut: Like a rough diamond
+under: Beneath
+undid: Opened, as a button
+undue: More than is proper
+unfit: Out of shape
+unify: Bring together
+union: Workers' group
+unite: Come together
+units: Inches and ounces
+unity: Togetherness
+unlit: Dark
+unsay: Take back, as words
+untie: Loosen, as shoelaces
+until: Up to the time that
+unwed: Single
+unzip: Open, as a tent
+upend: Turn over
+upper: ___ crust
+upset: Underdog's surprise win
+urban: In the city
+urged: Pushed
+usage: Grammar book's subject
+users: Account holders
+usher: One who shows you to your seat
+using: Putting to work
+usual: Regular's order, with "the"
+usurp: Seize the throne
+usury: Lending at sky-high interest
+utter: Say out loud
+uvula: Dangler at the back of the throat
+vague: Not clear
+valet: Hotel car parker
+valid: Like a good coupon
+valor: Bravery in battle
+value: Worth
+valve: Trumpet part
+vapid: Dull and empty
+vapor: Steam
+vases: Flower holders
+vault: Gymnast's event
+vegan: One who eats no meat, eggs or dairy
+veins: Blood vessels
+venom: Snake's poison
+venue: Concert place
+venus: Planet or goddess of love
+verbs: Run and jump
+verge: On the ___ of tears
+verse: Chorus's partner
+verve: Energy and spirit
+vests: Waistcoats
+vexed: Annoyed
+vibes: Good feelings, in slang
+vicar: English parish priest
+video: YouTube offering
+views: YouTuber's count
+vigil: Night of keeping watch
+vigor: Strength and energy
+villa: House in Tuscany
+vines: Grapes grow on these
+vinyl: Record material
+viola: Instrument a bit bigger than a fiddle
+viper: Poisonous snake
+viral: Like a wildly popular video
+virus: Flu cause
+visas: Travelers' documents
+visit: Drop by
+visor: Sun-blocking cap
+vista: Beautiful view
+vital: Absolutely necessary
+vivid: Bright and intense
+vixen: Female fox
+vocal: Singer's track
+vodka: Bloody Mary ingredient
+vogue: Fashion magazine
+voice: Singer's instrument
+voted: Cast a ballot
+voter: Person at the polls
+votes: Election count
+vouch: Give a guarantee, with "for"
+vowed: Promised
+vowel: "Wheel of Fortune" purchase
+vroom: Sound of a race car
+wacko: Crazy person
+wacky: Like a zany cartoon
+waded: Walked in the shallows
+wader: Heron, for one
+wafer: Vanilla cookie
+wager: Bet
+wages: Paycheck money
+wagon: Little red pull toy
+wahoo: Cowboy's happy shout
+waist: Belt's place
+waits: Stands in line
+waive: Give up, as a right
+waked: Roused
+walks: Dog's daily outings
+walls: Room's four
+waltz: Dance in 3/4 time
+wants: Desires
+warts: Toad's bumps
+waste: Use carelessly
+watch: Wrist wear
+water: Ice, once melted
+waver: Be undecided
+waves: Surfers' needs
+waxed: Like a shiny car
+weary: Very tired
+weave: Make a basket
+wedge: Golf club for sand
+weeds: Gardener's problem
+weeks: Year's 52
+weepy: Teary-eyed
+weigh: Put on a scale
+weird: Strange
+wells: Water sources
+welsh: Like people from Cardiff
+whack: Hit hard, like a mole
+whale: Moby Dick, for one
+wharf: Fisherman's place in San Francisco
+wheat: Bread grain
+wheel: Hamster's exercise spot
+whelp: Young wolf
+where: "___ in the World Is Carmen Sandiego?"
+which: "___ way did they go?"
+whiff: Quick smell
+while: "___ you were out"
+whims: Sudden fancies
+whine: Complain like a child
+whiny: Like a cranky toddler
+whips: Makes cream fluffy
+whirl: Spin quickly
+whisk: Egg-beating tool
+white: Snow's color
+whole: Entire
+whoop: Shout of joy
+whose: "___ turn is it?"
+widen: Make broader
+wider: More spread out
+widow: Black spider
+width: Distance across
+wield: Handle, as a sword
+wimpy: Popeye's hamburger-loving friend
+wince: React to a paper cut
+winch: Tow truck's cable puller
+winds: Flute and clarinet section
+windy: Like Chicago, famously
+wines: Merlot and chardonnay
+wings: Angel's pair
+winks: Forty of these make a nap
+wiped: Dried the dishes
+wiper: Windshield cleaner
+wired: Full of caffeine
+wires: Electrician's needs
+wiser: With age comes being this
+wispy: Like thin clouds
+witch: Broom rider
+witty: Cleverly funny
+wives: Husbands' partners
+woken: Roused from sleep
+woman: Wonder ___
+women: "Little ___"
+woods: Goldilocks's walking place
+woody: "Toy Story" cowboy
+wooed: Courted
+words: Crossword fillers
+wordy: Using too much text
+works: Does a job
+world: Globe's picture
+worms: Robin's breakfast
+worry: "Don't ___, be happy"
+worse: Going downhill
+worst: Opposite of best
+worth: Value
+would: "___ you like fries with that?"
+wound: Bandage's place
+woven: Like a basket
+wraps: Tortilla sandwiches
+wrath: "The Grapes of ___"
+wreak: ___ havoc
+wreck: Titanic, today
+wrens: Small songbirds
+wrest: Take by force
+wring: Twist water out of
+wrist: Bracelet's place
+write: Use a pen
+wrong: Incorrect
+wrote: Put on paper
+wryly: With dry humor
+xerox: Big name in copiers
+yacht: Billionaire's boat
+yahoo: Early web search giant
+yards: Football field's hundred
+yearn: Long (for)
+years: Decade's ten
+yeast: Bread riser
+yells: Shouts
+yenta: Town gossip, in Yiddish
+yield: Triangular road sign
+yikes: "That's scary!"
+yodel: Sing in the Alps
+yokel: Country bumpkin
+young: Like kids
+yours: Not mine
+youth: Fountain of ___
+yummy: "Delicious!"
+zebra: Striped African animal
+zesty: Full of tangy flavor
+zilch: Absolutely nothing
+zippy: Quick and lively
+zones: Areas on a time map

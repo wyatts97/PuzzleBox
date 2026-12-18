@@ -3,5 +3,6 @@
 apps/web/build
 packages/engine/data
 .env
+backups
 .git
 *.log

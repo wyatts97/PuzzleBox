@@ -32,9 +32,12 @@
 			const levels = LEVELLED[g.id];
 			if (levels) {
 				const done = levels.filter((id) => getHistory(id)[today]?.solved);
-				if (done.length) played++;
+				const tried = levels.some((id) => getHistory(id)[today]);
+				if (tried) played++;
 				status[g.id] = !done.length
-					? 'Play today'
+					? tried
+						? 'Missed today'
+						: 'Play today'
 					: done.length === levels.length
 						? 'Solved all three'
 						: `Solved · ${done.map((id) => id.slice(g.id.length + 1)).join(', ')}`;
@@ -84,6 +87,10 @@
 		{/if}
 		<span class="box mono chip">{played}/{ready.length} played</span>
 	</div>
+	<nav class="links" aria-label="More">
+		<a class="box lift" href="/leaderboards"><Icon name="trophy" size="1.25rem" />Leaderboards</a>
+		<a class="box lift" href="/archive"><Icon name="calendar" size="1.25rem" />Archive</a>
+	</nav>
 </section>
 
 <section>
@@ -161,6 +168,23 @@
 		stroke: var(--accent-text);
 		stroke-width: 2.4;
 	}
+	.links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+		margin-top: 1.1rem;
+	}
+	.links a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 2.9rem;
+		color: var(--text);
+		font-family: var(--font-display);
+		font-weight: 700;
+		text-decoration: none;
+	}
 	h2 {
 		font-size: 1.1rem;
 		margin: 0 0 0.75rem;
@@ -216,7 +240,8 @@
 		color: #fff;
 	}
 	.card strong {
-		font-size: 1.75rem;
+		/* Shrinks on narrow phones, where "Wordwheel" would push its card past the column. */
+		font-size: min(1.75rem, 6.5vw);
 		line-height: 1;
 	}
 	.blurb {

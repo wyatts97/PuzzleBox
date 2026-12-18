@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { FIVER_GUESSES, FIVER_LENGTH, localDate, scoreGuess, shareFiver, unsealWord, type Mark } from '@puzzlebox/engine';
+	import { FIVER_GUESSES, FIVER_LENGTH, scoreGuess, shareFiver, unsealWord, type Mark } from '@puzzlebox/engine';
 	import Keyboard from '#lib/components/Keyboard.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, fetchWords, prefetchTomorrow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -19,6 +20,7 @@
 	const RANK: Record<Mark, number> = { miss: 0, near: 1, hit: 2 };
 	const BUCKETS = ['1', '2', '3', '4', '5', '6', 'X'];
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let answer = $state('');
 	let guesses = $state<string[]>([]);
@@ -44,7 +46,7 @@
 	});
 
 	onMount(async () => {
-		const date = localDate();
+		const { date } = playDay();
 		fetchWords('fiver')
 			.then((list) => (allowed = new Set(list)))
 			.catch(() => {});
@@ -54,9 +56,9 @@
 			guesses = load<string[]>(`fiver:${p.date}`, []);
 			puzzle = p;
 			if (over) showResult = true;
-			prefetchTomorrow('fiver', date);
+			if (!archived) prefetchTomorrow('fiver', date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	});
 
@@ -91,8 +93,8 @@
 	}
 
 	function finish(date: string) {
-		recordResult('fiver', date, { solved, bucket: solved ? String(guesses.length) : 'X' });
-		submitResult('fiver', date, { guesses });
+		recordResult('fiver', date, { solved, bucket: solved ? String(guesses.length) : 'X' }, archived);
+		if (!archived) submitResult('fiver', date, { guesses });
 		const praise = ['Unreal!', 'Brilliant!', 'Lovely!', 'Nice!', 'Solid.', 'Phew!'];
 		flash(solved ? praise[guesses.length - 1] : answer.toUpperCase(), 2200);
 		setTimeout(() => (showResult = true), 1700);

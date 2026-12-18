@@ -37,4 +37,20 @@ export function migrateLocal(): void {
 		}
 		save('outbox', outbox);
 	});
+
+	// Wordwheel's ranks went from plants to writers. Stats are grouped by rank name.
+	run('wordwheel-writers', () => {
+		const renamed: Record<string, string> = {
+			Seedling: 'Scribbler',
+			Sprout: 'Hobbyist',
+			Sapling: 'Essayist',
+			Bloom: 'Poet',
+			Grove: 'Novelist',
+			Canopy: 'Wordsmith',
+			Evergreen: 'Laureate'
+		};
+		const history = load<Record<string, { bucket: string }>>('history:wordwheel', {});
+		for (const day of Object.values(history)) day.bucket = renamed[day.bucket] ?? day.bucket;
+		save('history:wordwheel', history);
+	});
 }

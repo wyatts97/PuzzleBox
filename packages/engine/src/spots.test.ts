@@ -6,6 +6,7 @@ import {
 	ruleHolds,
 	ruleLabel,
 	shareSpots,
+	solveSpots,
 	SPOTS_LEVELS,
 	spotsValues,
 	verifySpots,
@@ -61,6 +62,18 @@ describe('countSpots', () => {
 		const split: SpotsPublic = { ...TINY, regions: [{ cells: [0], rule: { kind: 'lt', n: 5 } }] };
 		// Top row across: 1|4 or 4|1 both keep square 0 under 5, and the 0-0 has two spots to go.
 		expect(countSpots(split, 10).count).toBeGreaterThan(2);
+	});
+});
+
+describe('solveSpots', () => {
+	it('finishes boards at every level from the public puzzle alone', () => {
+		for (const level of SPOTS_LEVELS) {
+			const p = generateSpots({ seed: 'give-up', level }).public;
+			expect(verifySpots(p, solveSpots(p)).solved).toBe(true);
+		}
+	});
+	it('says so when there is no answer', () => {
+		expect(solveSpots({ ...TINY, regions: [{ cells: [0, 1], rule: { kind: 'sum', n: 12 } }] })).toBeNull();
 	});
 });
 

@@ -1,6 +1,7 @@
 // Builds the data Clusters and Weave are generated from:
 //
-// 1. Reads the hand-written category bank (bank/categories.txt).
+// 1. Reads the hand-written category bank (bank/categories.txt), and the themes only
+//    Weave uses (bank/weave-themes.txt).
 // 2. Mines wordplay categories from the word lists: "___ ball", hidden words,
 //    palindromes, silent letters and so on. These use exact rules.
 // 3. For every word any category can use, works out every category it could fit, not
@@ -16,6 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { fetchCached, SOURCES } from './build-crossword.mjs';
+import { fillable, parseWeaveThemes } from './weave-bank.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = join(here, '..', 'data');
@@ -27,7 +29,6 @@ const MINED_MIN = 5;
 const ANCHOR_SHARE = 0.5;
 /** ...and isn't too general ("object", "person"). */
 const ANCHOR_MAX = 300;
-const WEAVE_CELLS = 48;
 
 const read = (p) => readFileSync(p, 'utf8');
 const letters = (w) => w.replace(/[^a-z]/g, '');
@@ -309,21 +310,6 @@ for (const w of union) {
 
 // ---- Weave themes ----
 
-/** Can some 4 to 9 of these words fill the rest of the grid exactly? */
-function fillable(words, span) {
-	const target = WEAVE_CELLS - span.length;
-	let reach = new Set(['0:0']);
-	for (const w of words) {
-		const next = new Set(reach);
-		for (const r of reach) {
-			const [n, sum] = r.split(':').map(Number);
-			if (n < 9 && sum + w.length <= target) next.add(`${n + 1}:${sum + w.length}`);
-		}
-		reach = next;
-	}
-	return [4, 5, 6, 7, 8, 9].some((n) => reach.has(`${n}:${target}`));
-}
-
 const themes = [];
 for (const c of cats) {
 	if (!c.weave) continue;
@@ -334,6 +320,7 @@ for (const c of cats) {
 	}
 	themes.push({ title: c.title, span: c.weave.span, clue: c.weave.clue, words, all: c.members.map(letters) });
 }
+themes.push(...parseWeaveThemes(read(join(here, '..', 'bank', 'weave-themes.txt')), themes, blocklist));
 
 // ---- output ----
 

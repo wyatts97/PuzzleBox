@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import {
-		localDate,
 		shapeProblem,
 		shareSides,
 		sideMap,
@@ -15,6 +14,7 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -34,6 +34,7 @@
 		return [EDGE, 100 - t];
 	}
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let words = $state<string[]>([]);
 	let current = $state('');
@@ -63,7 +64,7 @@
 			.join(' ');
 
 	onMount(async () => {
-		const date = localDate();
+		const { date } = playDay();
 		try {
 			const p = await fetchPuzzle<Puzzle>('foursides', date);
 			hashes = new Set(p.hashes);
@@ -71,9 +72,9 @@
 			puzzle = p;
 			if (new Set(words.join('')).size === 12) showResult = true;
 			else if (words.length) current = words[words.length - 1].slice(-1);
-			prefetchTomorrow('foursides', date);
+			if (!archived) prefetchTomorrow('foursides', date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	});
 
@@ -146,8 +147,8 @@
 
 	function finish(date: string) {
 		current = '';
-		recordResult('foursides', date, { solved: true, bucket: sidesBucket(words.length) });
-		submitResult('foursides', date, { words });
+		recordResult('foursides', date, { solved: true, bucket: sidesBucket(words.length) }, archived);
+		if (!archived) submitResult('foursides', date, { words });
 		say(words.length <= 2 ? `Perfect! ${words.length} words` : `Solved in ${words.length} words`, true, 2200);
 		setTimeout(() => (showResult = true), 1600);
 	}

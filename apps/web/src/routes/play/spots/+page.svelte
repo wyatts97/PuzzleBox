@@ -2,11 +2,11 @@
 	import { onMount } from 'svelte';
 	import {
 		formatTime,
-		localDate,
 		regionStates,
 		ruleLabel,
 		ruleText,
 		shareSpots,
+		solveSpots,
 		SPOTS_BUCKETS,
 		SPOTS_LEVEL_NAMES,
 		SPOTS_LEVELS,
@@ -21,8 +21,9 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
-	import { getHistory, recordResult } from '#lib/stats.ts';
+	import { getDay, recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
 
@@ -40,6 +41,8 @@
 		turns: Turn[];
 		seconds: number;
 		done: boolean;
+		/** Finished by showing the answer rather than solving it. */
+		gaveUp: boolean;
 	}
 
 	/** A domino being dragged: where it came from, where the pointer is, and where it would land. */
@@ -57,10 +60,13 @@
 
 	const gameId = (l: SpotsLevel) => `spots-${l}`;
 
+	const { archived } = playDay();
 	let level = $state<SpotsLevel>('easy');
 	let solvedLevels = $state<Set<SpotsLevel>>(new Set());
+	/** Solved or given up today. */
+	let playedLevels = $state<Set<SpotsLevel>>(new Set());
 	let puzzle = $state<Puzzle | null>(null);
-	let s = $state<Saved>({ placed: [], turns: [], seconds: 0, done: false });
+	let s = $state<Saved>({ placed: [], turns: [], seconds: 0, done: false, gaveUp: false });
 	let picked = $state<number | null>(null);
 	let drag = $state<Drag | null>(null);
 	let boardEl = $state<HTMLDivElement | null>(null);
@@ -69,6 +75,7 @@
 	let note = $state<{ text: string; id: number } | null>(null);
 	let showResult = $state(false);
 	let showRules = $state(false);
+	let askGiveUp = $state(false);
 
 	const W = $derived(puzzle?.width ?? 1);
 	const present = $derived(new Set(puzzle?.cells ?? []));
@@ -108,7 +115,9 @@
 	const placedCount = $derived(s.placed.filter(Boolean).length);
 	const brokenCount = $derived(states.filter((st) => st === 'broken').length);
 	const status = $derived(
-		s.done
+		s.gaveUp
+			? 'Answer shown'
+			: s.done
 			? `Solved in ${formatTime(s.seconds)}`
 			: brokenCount
 				? `${brokenCount} ${brokenCount === 1 ? 'rule' : 'rules'} broken`
@@ -139,7 +148,8 @@
 	});
 
 	function refreshSolved(date: string) {
-		solvedLevels = new Set(SPOTS_LEVELS.filter((l) => getHistory(gameId(l))[date]?.solved));
+		solvedLevels = new Set(SPOTS_LEVELS.filter((l) => getDay(gameId(l), date)?.solved));
+		playedLevels = new Set(SPOTS_LEVELS.filter((l) => getDay(gameId(l), date)));
 	}
 
 	/** Switch to a level's puzzle for today, picking up where you left it. */
@@ -149,10 +159,11 @@
 		level = l;
 		save('spots:level', l);
 		showResult = false;
+		askGiveUp = false;
 		picked = null;
 		drag = null;
 		press = null;
-		const date = localDate();
+		const { date } = playDay();
 		refreshSolved(date);
 		try {
 			const p = await fetchPuzzle<Puzzle>(gameId(l), date);
@@ -162,14 +173,16 @@
 				placed: saved.placed?.length === p.dominoes.length ? saved.placed : p.dominoes.map(() => null),
 				turns: saved.turns?.length === p.dominoes.length ? saved.turns : p.dominoes.map(() => 0 as Turn),
 				seconds: saved.seconds ?? 0,
-				done: saved.done ?? false
+				done: saved.done ?? false,
+				gaveUp: saved.gaveUp ?? false
 			};
 			puzzle = p;
 			loadError = '';
-			if (s.done) showResult = true;
-			prefetchTomorrow(gameId(l), date);
+			// After giving up, the board itself is what you came back to see.
+			if (s.done && !s.gaveUp) showResult = true;
+			if (!archived) prefetchTomorrow(gameId(l), date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	}
 
@@ -285,6 +298,10 @@
 
 	function onKeydown(e: KeyboardEvent) {
 		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult) return;
+		if (askGiveUp) {
+			if (e.key === 'Escape') askGiveUp = false;
+			return;
+		}
 		if (e.key === 'r' || e.key === 'R') turn();
 		else if (e.key === 'Escape') {
 			picked = null;
@@ -378,8 +395,8 @@
 		if (!puzzle) return;
 		s.done = true;
 		persist();
-		recordResult(gameId(level), puzzle.date, { solved: true, bucket: spotsBucket(s.seconds) });
-		submitResult(gameId(level), puzzle.date, { placements: s.placed, seconds: s.seconds });
+		recordResult(gameId(level), puzzle.date, { solved: true, bucket: spotsBucket(s.seconds) }, archived);
+		if (!archived) submitResult(gameId(level), puzzle.date, { placements: s.placed, seconds: s.seconds });
 		refreshSolved(puzzle.date);
 		say(`Solved in ${formatTime(s.seconds)}`);
 		const l = level;
@@ -388,8 +405,24 @@
 		}, 1400);
 	}
 
-	/** The next level not yet solved today, to offer after a solve. */
-	const nextLevel = $derived(SPOTS_LEVELS.find((l) => l !== level && !solvedLevels.has(l)));
+	/** Shows the finished board. The day counts as played but not solved, and nothing goes to the leaderboard. */
+	function giveUp() {
+		askGiveUp = false;
+		if (!puzzle || s.done) return;
+		const answer = solveSpots($state.snapshot(puzzle));
+		if (!answer) return say('Couldn’t work out the answer');
+		s.placed = answer;
+		s.done = true;
+		s.gaveUp = true;
+		picked = null;
+		persist();
+		recordResult(gameId(level), puzzle.date, { solved: false, bucket: 'X' }, archived);
+		refreshSolved(puzzle.date);
+		boardEl?.scrollIntoView({ block: 'center' });
+	}
+
+	/** The next level not yet played today, to offer after finishing one. */
+	const nextLevel = $derived(SPOTS_LEVELS.find((l) => l !== level && !playedLevels.has(l)));
 
 	async function share() {
 		if (!puzzle) return;
@@ -519,7 +552,7 @@
 			{#if note}
 				{#key note.id}<span class="status note">{note.text}</span>{/key}
 			{:else}
-				<span class="status" class:bad={brokenCount > 0 && !s.done} class:won={s.done}>{status}</span>
+				<span class="status" class:bad={brokenCount > 0 && !s.done} class:won={s.done && !s.gaveUp}>{status}</span>
 			{/if}
 		</div>
 
@@ -571,6 +604,12 @@
 					{/each}
 				</ul>
 			{/if}
+			<button class="btn" onclick={() => (askGiveUp = true)}>Give up</button>
+		{:else if s.gaveUp}
+			<div class="after">
+				{#if nextLevel}<button class="btn primary" onclick={() => open(nextLevel)}>Try {SPOTS_LEVEL_NAMES[nextLevel]}</button>{/if}
+				<button class="btn" onclick={() => (showResult = true)}>See stats</button>
+			</div>
 		{:else}
 			<button class="btn primary" onclick={() => (showResult = true)}>See results</button>
 		{/if}
@@ -592,15 +631,32 @@
 
 {#if toast}<div class="toast" role="status">{toast}</div>{/if}
 
+{#if askGiveUp && puzzle}
+	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (askGiveUp = false)}>
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Give up">
+			<h2>Give up?</h2>
+			<p class="muted">
+				You’ll see the finished {SPOTS_LEVEL_NAMES[level].toLowerCase()} board. {#if !archived}Today counts as played but not solved, so it ends your {SPOTS_LEVEL_NAMES[level].toLowerCase()} streak.{/if}
+			</p>
+			<div class="sheet-actions">
+				<button class="btn accent" onclick={giveUp}>Show the answer</button>
+				<button class="btn" onclick={() => (askGiveUp = false)}>Keep playing</button>
+			</div>
+		</div>
+	</div>
+{/if}
+
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
 		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
-			<h2>Solved.</h2>
-			<p class="muted">{SPOTS_LEVEL_NAMES[level]} in <strong class="time">{formatTime(s.seconds)}</strong></p>
-			<Stats game={gameId(level)} buckets={SPOTS_BUCKETS} highlight={spotsBucket(s.seconds)} winLabel="Solved %" />
+			<h2>{s.gaveUp ? 'Not this time.' : 'Solved.'}</h2>
+			<p class="muted">
+				{#if s.gaveUp}{SPOTS_LEVEL_NAMES[level]}, answer shown{:else}{SPOTS_LEVEL_NAMES[level]} in <strong class="time">{formatTime(s.seconds)}</strong>{/if}
+			</p>
+			<Stats game={gameId(level)} buckets={SPOTS_BUCKETS} highlight={s.gaveUp ? '' : spotsBucket(s.seconds)} winLabel="Solved %" />
 			<Leaderboard game={gameId(level)} date={puzzle.date} value={boardTime} />
 			<div class="sheet-actions">
-				<button class="btn accent" onclick={share}>Share</button>
+				{#if !s.gaveUp}<button class="btn accent" onclick={share}>Share</button>{/if}
 				{#if nextLevel}
 					<button class="btn" onclick={() => open(nextLevel)}>Try {SPOTS_LEVEL_NAMES[nextLevel]}</button>
 				{:else}
@@ -956,6 +1012,10 @@
 		height: 1rem;
 		border: 1.5px solid var(--line);
 		background: var(--fill);
+	}
+	.after {
+		display: flex;
+		gap: 0.75rem;
 	}
 	.sheet-actions {
 		display: flex;

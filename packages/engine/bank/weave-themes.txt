@@ -1,0 +1,11 @@
+# Extra themes for Weave only. Themes that Clusters uses too are in categories.txt.
+#
+#   Title: word, word, word | THREAD | Clue
+#
+# - Give each theme at least 10 words, each a single word of 4 to 10 letters.
+# - THREAD is a word or phrase of 6 to 14 letters, written without spaces. It names the
+#   theme and runs right across the grid.
+# - The clue is the hint players see: 60 characters at most, with none of the words in it.
+#
+# After editing, run `npm run words`, which checks all of this. To add a batch and test
+# it in real grids first, use `npm run add-weave`.

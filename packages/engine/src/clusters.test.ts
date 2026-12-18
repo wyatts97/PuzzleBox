@@ -11,6 +11,7 @@ import {
 	type ClusterBank,
 	type ClusterGroup
 } from './clusters';
+import { restFrom } from './rotation';
 
 const bank = bankJson as unknown as ClusterBank;
 const DAYS = Array.from({ length: 60 }, (_, i) => 300 + i);
@@ -48,7 +49,13 @@ describe('countSplits', () => {
 });
 
 describe('generateClusters', () => {
-	const puzzles = DAYS.map((day) => generateClusters({ bank, secret: 'test', day }));
+	const used: [string, number][] = [];
+	const make = (day: number, uses = used) => generateClusters({ bank, secret: 'test', day, rest: restFrom(uses, day) });
+	const puzzles = DAYS.map((day) => {
+		const p = make(day);
+		for (const g of p.groups) used.push([g.title, day]);
+		return p;
+	});
 
 	it('makes four groups of four different words, one from each tier', () => {
 		for (const p of puzzles) {
@@ -61,15 +68,14 @@ describe('generateClusters', () => {
 		for (const p of puzzles) expect(countSplits(p.words, bank.fits)).toBe(1);
 	});
 	it('is the same for everyone on the same day, and different the next day', () => {
-		expect(generateClusters({ bank, secret: 'test', day: DAYS[0] })).toEqual(puzzles[0]);
+		expect(make(DAYS[0], [])).toEqual(puzzles[0]);
 		expect(puzzles[1].words).not.toEqual(puzzles[0].words);
 	});
-	it('waits at least eleven days before a category comes back', () => {
+	it('waits at least thirty days before a category comes back', () => {
 		const last = new Map<string, number>();
 		puzzles.forEach((p, day) => {
 			for (const { title } of p.groups) {
-				if (title === 'Anagrams of each other') continue; // several families share this title
-				expect(day - (last.get(title) ?? -99), title).toBeGreaterThanOrEqual(11);
+				expect(day - (last.get(title) ?? -99), title).toBeGreaterThanOrEqual(30);
 				last.set(title, day);
 			}
 		});

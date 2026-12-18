@@ -5,7 +5,6 @@
 		CLUSTERS_BUCKETS,
 		CLUSTERS_GROUP,
 		CLUSTERS_MISTAKES,
-		localDate,
 		matchGroup,
 		oneAway,
 		replayClusters,
@@ -17,6 +16,7 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -29,6 +29,7 @@
 		sealed: string;
 	}
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let groups = $state<ClusterGroup[]>([]);
 	let order = $state<string[]>([]);
@@ -51,7 +52,7 @@
 
 	onMount(async () => {
 		still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const date = localDate();
+		const { date } = playDay();
 		try {
 			const p = await fetchPuzzle<Puzzle>('clusters', date);
 			groups = JSON.parse(unsealWord(p.sealed, p.date));
@@ -61,9 +62,9 @@
 			order = p.words;
 			puzzle = p;
 			if (over) showResult = true;
-			prefetchTomorrow('clusters', date);
+			if (!archived) prefetchTomorrow('clusters', date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	});
 
@@ -116,8 +117,8 @@
 
 	function finish(date: string) {
 		picked = [];
-		recordResult('clusters', date, { solved: game.solved, bucket });
-		submitResult('clusters', date, { guesses });
+		recordResult('clusters', date, { solved: game.solved, bucket }, archived);
+		if (!archived) submitResult('clusters', date, { guesses });
 		say(game.solved ? (game.mistakes ? 'Solved' : 'Perfect') : 'Out of guesses', 4000);
 		setTimeout(() => (showResult = true), 1700);
 	}

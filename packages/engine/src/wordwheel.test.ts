@@ -84,8 +84,8 @@ describe('bonus words', () => {
 
 describe('wheelRank', () => {
 	it('climbs with score', () => {
-		expect(wheelRank(0, 100).name).toBe('Seedling');
-		expect(wheelRank(50, 100).name).toBe('Canopy');
+		expect(wheelRank(0, 100).name).toBe('Scribbler');
+		expect(wheelRank(50, 100).name).toBe('Wordsmith');
 		expect(wheelRank(100, 100).next).toBeNull();
 	});
 });

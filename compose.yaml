@@ -35,5 +35,31 @@ services:
       timeout: 5s
       retries: 10
 
+  # Saves the database to ./backups/puzzlebox.dump every night, replacing the night before's.
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ["sh", "/backup.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: puzzlebox
+      PGPASSWORD: ${POSTGRES_PASSWORD:-puzzlebox}
+      PGDATABASE: puzzlebox
+      TZ: ${PUZZLE_TZ:-UTC}
+      BACKUP_AT: ${BACKUP_AT:-03:30}
+    volumes:
+      - ./docker/backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    # Shows as unhealthy when the newest backup is more than 26 hours old.
+    healthcheck:
+      test: ["CMD-SHELL", "test -n \"$$(find /backups/puzzlebox.dump -mmin -1560)\""]
+      interval: 10m
+      timeout: 5s
+      retries: 1
+      start_period: 5m
+
 volumes:
   pgdata:

@@ -118,15 +118,18 @@ export function verifyWheel(found: readonly string[], answers: readonly string[]
 	return { words, score, complete: answers.every((w) => have.has(w)) };
 }
 
-/** Rank names and the share of the maximum score needed for each. */
+/**
+ * Rank names and the share of the maximum score needed for each. Players' saved stats are grouped by
+ * these names, so renaming one needs a step in apps/web/src/lib/migrate.ts.
+ */
 export const WHEEL_RANKS: ReadonlyArray<readonly [name: string, share: number]> = [
-	['Seedling', 0],
-	['Sprout', 0.05],
-	['Sapling', 0.12],
-	['Bloom', 0.22],
-	['Grove', 0.35],
-	['Canopy', 0.5],
-	['Evergreen', 0.7]
+	['Scribbler', 0],
+	['Hobbyist', 0.05],
+	['Essayist', 0.12],
+	['Poet', 0.22],
+	['Novelist', 0.35],
+	['Wordsmith', 0.5],
+	['Laureate', 0.7]
 ];
 
 export function wheelRank(score: number, maxScore: number) {

@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { db } from '#lib/server/db.ts';
 import { SERVER_GAMES, type Verified } from '#lib/server/games.ts';
 import { getPuzzle } from '#lib/server/puzzles.ts';
-import { assertGame, assertPlayableDate, assertPlayer } from '#lib/server/validate.ts';
+import { assertGame, assertPlayableDate, assertPlayer, assertStillCounts } from '#lib/server/validate.ts';
 import type { RequestHandler } from './$types';
 
 /** Records a player's result. The server recomputes the score from the moves; the client's claim is ignored. */
@@ -12,6 +12,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (typeof game !== 'string' || typeof date !== 'string') error(400, 'game and date are required');
 	assertGame(game);
 	assertPlayableDate(date);
+	assertStillCounts(date);
 	const player = assertPlayer(body.playerId, body.name);
 
 	const puzzle = await getPuzzle(game, date);

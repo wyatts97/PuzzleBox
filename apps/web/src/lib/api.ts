@@ -1,7 +1,9 @@
 import { addDays } from '@puzzlebox/engine';
+import { getPlayer } from './player';
+import type { Period } from './standings';
 
-async function getJson<T>(url: string): Promise<T> {
-	const res = await fetch(url);
+async function getJson<T>(url: string, headers?: HeadersInit): Promise<T> {
+	const res = await fetch(url, { headers });
 	if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 	return res.json() as Promise<T>;
 }
@@ -16,9 +18,13 @@ export function prefetchTomorrow(game: string, date: string): void {
 
 export const fetchWords = (game: string) => getJson<string[]>(`/api/words/${game}`);
 
+/** Lets the server mark your own row. Sent as a header, so it stays out of addresses and logs. */
+const asMe = () => ({ 'x-player-id': getPlayer().id });
+
 export interface BoardRow {
-	id: string;
 	name: string;
+	/** This device's player. */
+	me: boolean;
 	score: number;
 	solved: boolean;
 	/** Timed games only. */
@@ -27,4 +33,17 @@ export interface BoardRow {
 	helped: boolean;
 }
 
-export const fetchLeaderboard = (game: string, date: string) => getJson<BoardRow[]>(`/api/leaderboard/${game}/${date}`);
+export const fetchLeaderboard = (game: string, date: string) => getJson<BoardRow[]>(`/api/leaderboard/${game}/${date}`, asMe());
+
+export interface StandingRow {
+	name: string;
+	me: boolean;
+	points: number;
+	/** Daily first places. */
+	wins: number;
+	played: number;
+}
+
+/** `game` is a game id, or a card's id for all of its levels; leave it out for every game. */
+export const fetchStandings = (period: Period, date: string, game?: string) =>
+	getJson<StandingRow[]>(`/api/standings?${new URLSearchParams({ period, date, ...(game && { game }) })}`, asMe());

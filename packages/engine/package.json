@@ -11,6 +11,7 @@
   },
   "scripts": {
     "words": "node scripts/build-words.mjs && node scripts/build-crossword.mjs && node scripts/build-categories.mjs",
+    "add-weave": "node scripts/add-weave.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

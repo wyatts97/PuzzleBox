@@ -31,14 +31,21 @@ function collect(maxTier, dialects) {
 const US = ['english', 'english/american'];
 const ALL = ['english', 'english/american', 'english/british', 'english/canadian', 'english/australian'];
 
-const common = collect(20, US); // everyday words: daily answers
+const common = collect(20, US); // everyday words: what daily boards are built around
 const familiar = collect(35, US); // words most players know: these decide which boards are made
 const everything = collect(70, ALL); // anything real: accepted in every word game
 
-const isPluralish = (w) => w.endsWith('s') && !w.endsWith('ss');
+// Fiver's answers are a reviewed list: no word list can tell which words people would rather not meet.
+const fiverAnswers = readFileSync(join(here, '..', 'bank', 'fiver-answers.txt'), 'utf8')
+	.split(/\r?\n/)
+	.filter((line) => !line.startsWith('#'))
+	.flatMap((line) => line.split(/\s+/).filter(Boolean))
+	.sort();
+const real = new Set(everything);
+const bad = fiverAnswers.filter((w, i) => w.length !== 5 || !real.has(w) || w === fiverAnswers[i - 1]);
+if (bad.length) throw new Error(`fiver-answers.txt: repeated, blocked or not a five-letter word: ${bad.join(', ')}`);
 
-const fiverAnswers = common.filter((w) => w.length === 5 && !isPluralish(w));
-const fiverGuesses = [...new Set([...everything.filter((w) => w.length === 5), ...fiverAnswers])].sort();
+const fiverGuesses = everything.filter((w) => w.length === 5);
 const wheelWords = familiar.filter((w) => w.length >= 4 && new Set(w).size <= 7);
 // No "s" in the letter set, otherwise plurals inflate every puzzle.
 const wheelPangrams = common.filter((w) => new Set(w).size === 7 && !w.includes('s'));

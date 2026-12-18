@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { runnerImport } from 'vite';
 
 const { module } = await runnerImport(fileURLToPath(new URL('../src/index.ts', import.meta.url)));
-const { buildTrie, countSplits, generateClusters, generateWeave, weaveWords } = module;
+const { buildTrie, countSplits, generateClusters, generateWeave, restFrom, weaveKey, weaveWords } = module;
 
 const [game = 'clusters', count = '5', secret = 'preview'] = process.argv.slice(2);
 const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 const times = [];
+/** What earlier days used, as the server would look up. */
+const used = [];
 const timed = (make) => {
 	const t = performance.now();
 	const out = make();
@@ -21,7 +23,8 @@ const timed = (make) => {
 if (game === 'clusters') {
 	const bank = data('clusters');
 	for (let day = 0; day < Number(count); day++) {
-		const p = timed(() => generateClusters({ bank, secret, day }));
+		const p = timed(() => generateClusters({ bank, secret, day, rest: restFrom(used, day) }));
+		for (const g of p.groups) used.push([g.title, day]);
 		const ids = p.groups.map((g) => bank.cats.findIndex((c) => c.title === g.title && g.words.every((w) => c.words.includes(w))));
 		console.log(`\n#${day}  splits: ${countSplits(p.words, bank.fits)}`);
 		for (const g of p.groups) {
@@ -34,7 +37,8 @@ if (game === 'clusters') {
 	const themes = data('weave-themes');
 	const trie = buildTrie(weaveWords(data('dictionary')));
 	for (let day = 0; day < Number(count); day++) {
-		const p = timed(() => generateWeave({ themes, trie, secret, day }));
+		const p = timed(() => generateWeave({ themes, trie, secret, day, rest: restFrom(used, day) }));
+		used.push([weaveKey(p), day]);
 		console.log(`\n#${day}  ${p.title} — “${p.clue}”  (${p.extras.length} ordinary words)`);
 		console.log(`  ${p.words[0].toUpperCase()} + ${p.words.slice(1).join(', ')}`);
 		for (let r = 0; r < 8; r++) console.log('  ' + [...p.letters.slice(r * 6, r * 6 + 6)].map((ch, c) => (p.paths[0].includes(r * 6 + c) ? ch.toUpperCase() : ch)).join(' '));

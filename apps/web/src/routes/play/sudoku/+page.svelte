@@ -3,7 +3,6 @@
 	import {
 		conflicts,
 		formatTime,
-		localDate,
 		noteClear,
 		noteHas,
 		noteToggle,
@@ -21,8 +20,9 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
-	import { getHistory, recordResult } from '#lib/stats.ts';
+	import { getDay, recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
 
@@ -58,6 +58,7 @@
 	const gameId = (l: SudokuLevel) => `sudoku-${l}`;
 	const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+	const { archived } = playDay();
 	let level = $state<SudokuLevel>('easy');
 	let puzzle = $state<Puzzle | null>(null);
 	let answer = $state<number[]>([]);
@@ -110,7 +111,7 @@
 	});
 
 	function refreshSolved(date: string) {
-		solvedLevels = new Set(SUDOKU_LEVELS.filter((l) => getHistory(gameId(l))[date]?.solved));
+		solvedLevels = new Set(SUDOKU_LEVELS.filter((l) => getDay(gameId(l), date)?.solved));
 	}
 
 	async function open(l: SudokuLevel) {
@@ -122,7 +123,7 @@
 		showResult = false;
 		undoStack = [];
 		canUndo = false;
-		const date = localDate();
+		const { date } = playDay();
 		refreshSolved(date);
 		try {
 			const p = await fetchPuzzle<Puzzle>(gameId(l), date);
@@ -134,9 +135,9 @@
 			cur = s.cells.findIndex((d) => !d);
 			if (cur < 0) cur = 0;
 			if (s.done) showResult = true;
-			prefetchTomorrow(gameId(l), date);
+			if (!archived) prefetchTomorrow(gameId(l), date);
 		} catch {
-			loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 		}
 	}
 
@@ -294,8 +295,8 @@
 		if (!puzzle) return;
 		s.done = true;
 		persist();
-		recordResult(gameId(level), puzzle.date, { solved: true, bucket: sudokuBucket(s.seconds) });
-		submitResult(gameId(level), puzzle.date, { grid: s.cells.join(''), seconds: s.seconds, helped: s.helped });
+		recordResult(gameId(level), puzzle.date, { solved: true, bucket: sudokuBucket(s.seconds) }, archived);
+		if (!archived) submitResult(gameId(level), puzzle.date, { grid: s.cells.join(''), seconds: s.seconds, helped: s.helped });
 		refreshSolved(puzzle.date);
 		say(`Solved in ${formatTime(s.seconds)}`);
 		setTimeout(() => (showResult = true), 1400);
@@ -653,7 +654,7 @@
 	.grid {
 		border-radius: var(--r-m);
 		overflow: var(--clip);
-		width: min(94vw, 26rem);
+		width: min(100%, 26rem);
 		aspect-ratio: 1;
 		display: grid;
 		/* minmax(0, 1fr) keeps every square the same size whatever it holds. */

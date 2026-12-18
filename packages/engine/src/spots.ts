@@ -77,6 +77,9 @@ export function ruleHolds(rule: SpotsRule, values: readonly number[]): boolean {
 	}
 }
 
+/** The finished board, worked out from the puzzle alone, so it can be shown offline. Takes well under a second. */
+export const solveSpots = (p: SpotsPublic): SpotsPlacement[] | null => countSpots(p, 1).first?.placements ?? null;
+
 /** Whether a partly covered region could still work out. */
 function ruleCouldHold(rule: SpotsRule, values: readonly number[], open: number): boolean {
 	const sum = values.reduce((a, b) => a + b, 0);

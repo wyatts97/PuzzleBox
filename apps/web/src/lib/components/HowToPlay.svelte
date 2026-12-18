@@ -194,6 +194,7 @@
 				<li>Tap a domino on the board to turn it where it lies. Drag it off the board to put it back.</li>
 				<li>Tap a domino in the tray to turn it. It stays held (outlined in red), so you can also tap a square to put it there. <span class="kbd">R</span> turns the held domino.</li>
 				<li>Each domino covers two squares, and every square gets covered.</li>
+				<li><strong>Give up</strong> shows the finished board. The day counts as played but not solved.</li>
 			</ul>
 
 			<h3>Region rules</h3>

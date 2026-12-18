@@ -30,7 +30,10 @@
 - **New puzzles every day** at each player's local midnight. They're generated automatically, so there's nothing to curate.
 - **Install it like an app** on iPhone and Android (PWA). It works offline and syncs when you reconnect.
 - **Leaderboards for your household or friends.** Every score is checked on the server, so nobody can fake one.
+- **Today, this week and all time:** leaderboards add up daily places across every game.
 - **Streaks and stats** for every game, kept on each device.
+- **An archive of every past puzzle.** Catching up is just for fun: it doesn't change streaks or leaderboards.
+- **Nightly backups** of the database, built in.
 - **Two themes:** Ink Classic, with clean square edges, and Cozy Modern, with rounded tiles and soft pastels. Both come in light and dark.
 - **Private by default:** no accounts, no ads, no tracking, and no third-party requests. Fonts are bundled with the app.
 - **Open data only:** word lists and clues come from openly licensed sources (see [Credits](#license-and-credits)).
@@ -73,13 +76,26 @@ All settings live in `.env`:
 | `POSTGRES_PASSWORD` | `puzzlebox` | Database password |
 | `PUZZLE_SECRET` | `change-me` | Seeds every puzzle generator, so your server gets its own sequence of puzzles |
 | `PUZZLE_TZ` | `UTC` | Server time zone. Requests for puzzles more than a day ahead are refused. |
+| `BACKUP_AT` | `03:30` | When the nightly database backup runs, in `PUZZLE_TZ` |
 | `PUZZLE_DAYS_AHEAD` | `14` | How many days of puzzles to generate in advance |
 | `SOURCE_URL` | *(empty)* | Link to your copy's source code, shown in Settings. The AGPL requires it if you host a modified copy for other people. |
 
-Back up the `pgdata` Docker volume to keep leaderboards and results.
-
 > [!IMPORTANT]
 > Postgres sets its password only once, when it first creates the `pgdata` volume. Set `POSTGRES_PASSWORD` in `.env` **before** the first `docker compose up`.
+
+### Backups
+
+Every night the `backup` service saves the whole database to `backups/puzzlebox.dump`, replacing the one from the night before, so it never takes more space than one copy. The old file is only replaced once the new one is complete, and never by a database that has lost most of its results.
+
+The file is on the same disk as the database, so copy it somewhere else now and then. To back up right away, run `docker compose restart backup` after deleting or moving the file.
+
+To restore it, for example on a new server after the first `docker compose up`:
+
+```sh
+docker compose stop app
+docker compose exec backup pg_restore --clean --if-exists --no-owner --single-transaction -d puzzlebox /backups/puzzlebox.dump
+docker compose start app
+```
 
 ### Troubleshooting
 
@@ -115,7 +131,7 @@ Then add it to your home screen:
 | Puzzle engine | Framework-free TypeScript package with generators, verifiers and scoring, shared by browser and server |
 | Offline | SvelteKit service worker: prerendered pages plus today's and tomorrow's puzzles, precached |
 | Tests | Vitest for the engine, `svelte-check` for types |
-| Deploy | Docker Compose: the app and Postgres, nothing else |
+| Deploy | Docker Compose: the app, Postgres and a nightly backup |
 | Fonts | Space Grotesk, IBM Plex Sans and Mono, and DM Serif Display, bundled through `@fontsource` |
 
 ## How it works
@@ -124,7 +140,7 @@ Then add it to your home screen:
 apps/web/          SvelteKit app: pages, API routes, service worker
 packages/engine/   Game rules, generators and verifiers (pure TypeScript, unit tested)
 scripts/           Icon generator
-compose.yaml       App (port 4817) and Postgres
+compose.yaml       App (port 4817), Postgres and the nightly backup
 ```
 
 - **Daily puzzles** are generated deterministically from `PUZZLE_SECRET` and the date. They're stored in Postgres, so past puzzles never change. The server tops up the next 14 days at startup and every 6 hours.
@@ -161,12 +177,11 @@ Use the shared `Icon.svelte` component for any icon. The app uses SVG icons only
 
 ### Crossword data
 
-`npm run words` runs `packages/engine/scripts/build-crossword.mjs`. It downloads two open datasets once into `packages/engine/.cache/`, which isn't committed:
+Every answer and its clue is kept in [`packages/engine/bank/crossword-clues.txt`](packages/engine/bank/crossword-clues.txt), one per line. There are about 5,000, written with Claude for this project. To change a clue, edit the line and run `npm run words`, which stops if a clue gives its answer away or an answer is listed twice. Puzzles already in the database get the new wording when the app restarts.
 
-- **Answers:** the [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list). It uses 3–5 letter entries scored 50 or higher, and prefers those scored 60 or higher.
-- **Clues:** the most common meaning of each answer from [Open English WordNet](https://en-word.net/), shortened to a phrase. Crude or offensive meanings, and ones that give the answer away, are skipped.
+Each answer also has a score from the [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list), so grids lean towards livelier words. Each day the server fills one of seven symmetric 5×5 layouts with a backtracking search. Answers that clash, such as "cow" and "cows", or a clue that mentions another answer, never share a grid.
 
-That produces about 5,000 clued answers. Each day the server fills one of seven symmetric 5×5 layouts with a backtracking search that takes about 20 ms. Clues are automatic, so some read like dictionary definitions until clue editing arrives.
+`npm run words` downloads that list and WordNet (used by Clusters) once into `packages/engine/.cache/`, which isn't committed.
 
 ### Clusters and Weave
 
@@ -191,7 +206,15 @@ npm run preview -- clusters 10
 npm run preview -- weave 5
 ```
 
-Puzzles already in the database stay as they are. New ones use the updated bank.
+Puzzles already in the database stay as they are. New ones use the updated bank. You can add, change or remove categories at any time: the app looks at what past puzzles used, so new themes come up first and recent ones don't come back early.
+
+Fiver's answers work the same way, from [`packages/engine/bank/fiver-answers.txt`](packages/engine/bank/fiver-answers.txt).
+
+### Adding Weave themes
+
+Themes that only Weave uses go in [`packages/engine/bank/weave-themes.txt`](packages/engine/bank/weave-themes.txt), one per line. Clusters needs complete lists to be sure a puzzle has one answer, so its categories stay in `categories.txt`.
+
+To add several at once, put them in a JSON file and run `npm run words`, then `npm run add-weave -- themes.json`. It skips any theme that repeats another, gives away an answer or doesn't make clean test grids, and says why. The format is at the top of [`add-weave.mjs`](packages/engine/scripts/add-weave.mjs).
 
 ### Updating the sources
 
@@ -202,9 +225,9 @@ To update WordNet, change the URL in `SOURCES` at the top of the script and dele
 - [x] Fiver, Wordwheel, Four Sides, Pocket Crossword
 - [x] Sudoku and Spots
 - [x] Clusters and Weave, generated automatically from a category bank
+- [x] Archive of past puzzles, weekly and all-time leaderboards, nightly backups
 - [x] Theme picker with Ink Classic and Cozy Modern (see [docs/design.md](docs/design.md))
 - [ ] Admin page to preview, edit and schedule puzzles, including crossword clues
-- [ ] Archive of past puzzles
 - [ ] Optional sign-in through OIDC (Authelia, Authentik) behind a reverse proxy
 - [ ] A larger list of accepted Fiver guesses, and a maintained profanity list
 
@@ -215,6 +238,6 @@ Puzzlebox is licensed under the [GNU AGPL-3.0-or-later](LICENSE). You're free to
 Third-party data and assets keep their own licences:
 
 - **Word lists:** [SCOWL](http://wordlist.aspell.net/), via the MIT-licensed `wordlist-english` package.
-- **Crossword answers:** [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list), MIT License, Copyright (c) 2021 Crossword-Nexus.
-- **Crossword clues:** adapted from [Open English WordNet](https://en-word.net/) by John P. McCrae et al., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions are shortened and lightly edited. The game screen shows the same credit. Clusters also uses its word relationships to check that puzzles are fair.
+- **Crossword answer scores:** [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list), MIT License, Copyright (c) 2021 Crossword-Nexus.
+- **Clusters checks:** word relationships from [Open English WordNet](https://en-word.net/) by John P. McCrae et al., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), used to check that puzzles are fair.
 - **Fonts:** IBM Plex Sans and Mono, Space Grotesk, DM Serif Display and Nunito, under the SIL Open Font License 1.1, bundled through `@fontsource`.

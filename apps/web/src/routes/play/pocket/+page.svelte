@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import {
 		formatTime,
-		localDate,
 		POCKET_BUCKETS,
 		pocketBucket,
 		sharePocket,
@@ -15,6 +14,7 @@
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
@@ -48,6 +48,7 @@
 		done: false
 	});
 
+	const { archived } = playDay();
 	let puzzle = $state<Puzzle | null>(null);
 	let answer = $state('');
 	let s = $state<Saved>(blank());
@@ -87,7 +88,7 @@
 	]);
 
 	onMount(() => {
-		const date = localDate();
+		const { date } = playDay();
 		(async () => {
 			try {
 				const p = await fetchPuzzle<Puzzle>('pocket', date);
@@ -96,9 +97,9 @@
 				puzzle = p;
 				cur = p.clues[0].cells[0];
 				if (s.done) showResult = true;
-				prefetchTomorrow('pocket', date);
+				if (!archived) prefetchTomorrow('pocket', date);
 			} catch {
-				loadError = 'Couldn’t load today’s puzzle. Check your connection and try again.';
+				loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
 			}
 		})();
 
@@ -311,8 +312,8 @@
 		if (!puzzle) return;
 		s.done = true;
 		persist();
-		recordResult('pocket', puzzle.date, { solved: true, bucket: pocketBucket(s.seconds) });
-		submitResult('pocket', puzzle.date, { grid: s.cells.map((c, i) => (isBlock(i) ? '#' : c)).join(''), seconds: s.seconds, helped: s.helped });
+		recordResult('pocket', puzzle.date, { solved: true, bucket: pocketBucket(s.seconds) }, archived);
+		if (!archived) submitResult('pocket', puzzle.date, { grid: s.cells.map((c, i) => (isBlock(i) ? '#' : c)).join(''), seconds: s.seconds, helped: s.helped });
 		say(`Solved in ${formatTime(s.seconds)}`);
 		setTimeout(() => (showResult = true), 1400);
 	}
@@ -446,7 +447,7 @@
 				</section>
 			{/each}
 		</div>
-		<p class="credit">Answers from the Crossword Nexus Collaborative Word List. Clues adapted from Open English WordNet (CC BY 4.0).</p>
+		<p class="credit">Answers chosen with the Crossword Nexus Collaborative Word List.</p>
 	{/if}
 </div>
 

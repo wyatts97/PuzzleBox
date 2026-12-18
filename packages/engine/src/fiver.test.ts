@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import answers from '../data/fiver-answers.json';
+import guesses from '../data/fiver-guesses.json';
+import { neverUsed, restFrom } from './rotation';
 import { pickFiverAnswer, replayFiver, scoreGuess, sealWord, shareFiver, unsealWord, fiverScore } from './fiver';
 
 describe('scoreGuess', () => {
@@ -18,14 +21,21 @@ describe('scoreGuess', () => {
 describe('pickFiverAnswer', () => {
 	const list = ['apple', 'brick', 'crane', 'dwell', 'eagle'];
 
-	it('is deterministic per date and secret', () => {
-		expect(pickFiverAnswer(list, '2026-03-01', 's')).toBe(pickFiverAnswer(list, '2026-03-01', 's'));
+	it('is the same for the same secret and history', () => {
+		expect(pickFiverAnswer(list, 's', neverUsed)).toBe(pickFiverAnswer([...list].reverse(), 's', neverUsed));
 	});
 
-	it('uses every word once per cycle', () => {
-		const days = ['2026-01-01', '2026-01-02', '2026-01-03', '2026-01-04', '2026-01-05'];
-		const picked = days.map((d) => pickFiverAnswer(list, d, 's'));
-		expect(new Set(picked).size).toBe(list.length);
+	it('uses every word before one comes back', () => {
+		const used: [string, number][] = [];
+		for (let day = 1; day <= 5; day++) used.push([pickFiverAnswer(list, 's', restFrom(used, day)), day]);
+		expect(new Set(used.map(([w]) => w)).size).toBe(list.length);
+		expect(pickFiverAnswer(list, 's', restFrom(used, 6))).toBe(used[0][0]);
+	});
+
+	it('only has answers that can be typed', () => {
+		const ok = new Set(guesses);
+		expect(answers.filter((w) => !ok.has(w))).toEqual([]);
+		expect(answers.length).toBeGreaterThan(1500);
 	});
 });
 

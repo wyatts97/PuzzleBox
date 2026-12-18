@@ -118,6 +118,18 @@ class LengthIndex {
 	}
 }
 
+/** Words in each clue, looked up over and over while filling. */
+const clueWords = new WeakMap<PocketEntry, Set<string>>();
+function wordsIn(e: PocketEntry): Set<string> {
+	let words = clueWords.get(e);
+	if (!words) clueWords.set(e, (words = new Set(e[2].toLowerCase().match(/[a-z]+/g))));
+	return words;
+}
+
+/** Two answers that shouldn't share a grid: "cow" and "cows", the same clue twice, or a clue that names the other answer. */
+export const clashes = (a: PocketEntry, b: PocketEntry): boolean =>
+	a[0] === b[0] || a[0] === `${b[0]}s` || b[0] === `${a[0]}s` || a[2] === b[2] || wordsIn(a).has(b[0]) || wordsIn(b).has(a[0]);
+
 /** Word-list score that counts as familiar fill. */
 export const PREFERRED_SCORE = 60;
 
@@ -146,7 +158,6 @@ export function fillPocket(opts: FillPocketOptions): PocketSolution {
 		const slots = slotsFor(blocks);
 		const grid: string[] = blocks.split('').map((c) => (c === '#' ? '#' : '.'));
 		const chosen = new Array<PocketEntry | null>(slots.length).fill(null);
-		const used = new Set<string>();
 		let steps = 0;
 
 		const patternOf = (s: Slot) => s.cells.map((i) => grid[i]).join('');
@@ -176,13 +187,11 @@ export function fillPocket(opts: FillPocketOptions): PocketSolution {
 				.slice(0, 30);
 			const before = slot.cells.map((i) => grid[i]);
 			for (const { e } of ranked) {
-				if (used.has(e[0])) continue;
+				if (chosen.some((c) => c && clashes(c, e))) continue;
 				slot.cells.forEach((cell, k) => (grid[cell] = e[0][k]));
 				chosen[best] = e;
-				used.add(e[0]);
 				// Slots completed by crossings are picked next (one candidate or none), so they're checked too.
 				if (solve()) return true;
-				used.delete(e[0]);
 				chosen[best] = null;
 				slot.cells.forEach((cell, k) => (grid[cell] = before[k]));
 			}
@@ -195,6 +204,12 @@ export function fillPocket(opts: FillPocketOptions): PocketSolution {
 		}
 	}
 	throw new Error('Could not fill a Pocket Crossword grid; the word list may be too small.');
+}
+
+/** A stored puzzle's clues with any that have since been rewritten. The grid stays as it is. */
+export function refreshPocketClues(clues: readonly PocketClue[], grid: string, entries: readonly PocketEntry[]): PocketClue[] {
+	const now = new Map(entries.map(([word, , clue]) => [word, clue]));
+	return clues.map((c) => ({ ...c, text: now.get(answerFor(grid, c)) ?? c.text }));
 }
 
 export function toPocketPublic(sol: PocketSolution, seal: (text: string) => string): PocketPublic {

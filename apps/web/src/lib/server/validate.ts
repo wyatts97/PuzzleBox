@@ -19,6 +19,23 @@ export function assertPlayableDate(date: string): void {
 	if (date > addDays(serverToday(), 1)) error(403, 'That puzzle is not out yet');
 }
 
+/** How long a result can arrive after its day: enough for a phone that was offline for a while. */
+const LATE_DAYS = 7;
+
+/** Old puzzles can be played from the archive, but only for fun: they never reach the leaderboards. */
+export function assertStillCounts(date: string): void {
+	if (date < addDays(serverToday(), -LATE_DAYS)) error(403, 'That day is closed');
+}
+
+/**
+ * The id the caller says is theirs, or null. A player's id is all it takes to post as them, so
+ * responses must never contain one: mark the caller's own rows with `me` instead.
+ */
+export function callerId(request: Request): string | null {
+	const id = request.headers.get('x-player-id') ?? '';
+	return UUID_RE.test(id) ? id.toLowerCase() : null;
+}
+
 export function assertPlayer(id: unknown, name: unknown): { id: string; name: string } {
 	if (typeof id !== 'string' || !UUID_RE.test(id)) error(400, 'Bad player id');
 	const clean = typeof name === 'string' ? name.trim().slice(0, 24) : '';

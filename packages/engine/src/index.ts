@@ -1,4 +1,5 @@
 export * from './rng';
+export * from './rotation';
 export * from './date';
 export * from './fiver';
 export * from './wordwheel';

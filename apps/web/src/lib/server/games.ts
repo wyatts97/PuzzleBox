@@ -17,6 +17,7 @@ import {
 	fillPocket,
 	fiverScore,
 	pocketScore,
+	refreshPocketClues,
 	toPocketPublic,
 	verifyPocket,
 	type PocketEntry,
@@ -53,8 +54,10 @@ import {
 	refreshWeave,
 	toWeavePublic,
 	verifyWeave,
+	weaveKey,
 	weaveScore,
 	weaveWords,
+	type Rest,
 	type WeaveTheme
 } from '@puzzlebox/engine';
 
@@ -70,8 +73,11 @@ export interface Built {
 }
 
 export interface ServerGame {
-	build(date: string, secret: string): Built;
-	/** Brings a stored puzzle's accepted words up to date. The puzzle itself must not change, nor may words be dropped. */
+	/** `rest` says how long ago each of the things `uses` names was last used. */
+	build(date: string, secret: string, rest: Rest): Built;
+	/** For games dealt from a list: what a stored puzzle took from it, so it isn't picked again too soon. */
+	uses?(solution: any): string[];
+	/** Brings a stored puzzle's accepted words or clues up to date. The puzzle itself must not change, nor may words be dropped. */
 	refresh?(stored: { public: any; solution: any }, date: string): Built;
 	/** Throws on an impossible submission. */
 	verify(solution: any, detail: any): Verified;
@@ -87,8 +93,9 @@ let weaveTrie: ReturnType<typeof buildTrie> | undefined;
 export const SERVER_GAMES: Record<string, ServerGame> = {
 	fiver: {
 		updatable: false,
-		build(date, secret) {
-			const answer = pickFiverAnswer(fiverAnswers, date, secret);
+		uses: (solution) => [solution.answer],
+		build(date, secret, rest) {
+			const answer = pickFiverAnswer(fiverAnswers, secret, rest);
 			return { public: { sealed: sealWord(answer, date) }, solution: { answer } };
 		},
 		verify(solution, detail) {
@@ -147,6 +154,9 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 			const sol = fillPocket({ entries: pocketWords as unknown as PocketEntry[], seed: `${secret}:${date}` });
 			return { public: { ...toPocketPublic(sol, (s) => sealWord(s, date)) }, solution: { grid: sol.grid } };
 		},
+		refresh({ public: pub, solution }) {
+			return { public: { ...pub, clues: refreshPocketClues(pub.clues, solution.grid, pocketWords as unknown as PocketEntry[]) }, solution };
+		},
 		verify(solution, detail) {
 			const grid = typeof detail?.grid === 'string' ? detail.grid.slice(0, 25) : '';
 			if (!verifyPocket(grid, solution.grid).solved) throw new Error('wrong grid');
@@ -158,8 +168,9 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 
 	clusters: {
 		updatable: false,
-		build(date, secret) {
-			const p = generateClusters({ bank: clusterBank as unknown as ClusterBank, secret, day: dayNumber(date) });
+		uses: (solution) => solution.groups.map((g: { title: string }) => g.title),
+		build(date, secret, rest) {
+			const p = generateClusters({ bank: clusterBank as unknown as ClusterBank, secret, day: dayNumber(date), rest });
 			return { public: { words: p.words, sealed: sealWord(JSON.stringify(p.groups), date) }, solution: { groups: p.groups } };
 		},
 		verify(solution, detail) {
@@ -173,9 +184,10 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 	weave: {
 		// Submitted once, when every word is found. Timed like Pocket, with hints counting as help.
 		updatable: false,
-		build(date, secret) {
+		uses: (solution) => [weaveKey(solution)],
+		build(date, secret, rest) {
 			weaveTrie ??= buildTrie(weaveWords(dictionary));
-			const p = generateWeave({ themes: weaveThemes as WeaveTheme[], trie: weaveTrie, secret, day: dayNumber(date) });
+			const p = generateWeave({ themes: weaveThemes as WeaveTheme[], trie: weaveTrie, secret, day: dayNumber(date), rest });
 			return { public: { ...toWeavePublic(p, date, (s) => sealWord(s, date)) }, solution: { words: p.words, paths: p.paths } };
 		},
 		refresh({ public: pub, solution }, date) {

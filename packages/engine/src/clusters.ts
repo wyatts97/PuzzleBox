@@ -7,6 +7,7 @@
  * that look like they belong somewhere else.
  */
 import { rngFor, shuffle } from './rng';
+import { longestRested, type Rest } from './rotation';
 
 export const CLUSTERS_GROUP = 4;
 /** Wrong guesses allowed. The fourth one ends the game. */
@@ -108,29 +109,30 @@ export interface ClustersOptions {
 	bank: ClusterBank;
 	secret: string;
 	day: number;
+	/** By category title. */
+	rest: Rest;
 }
 
 const TIERS: readonly ClusterTier[] = [1, 2, 3, 4];
-/**
- * Each tier's shuffled deck is split into this many hands, played in turn, so a category
- * waits at least that many days before it can come back. The sizes share no factors, so
- * the same hands don't keep meeting.
- */
-const HANDS: Record<ClusterTier, number> = { 1: 11, 2: 13, 3: 17, 4: 16 };
+/** Days a category waits before it can come back. */
+const REST_DAYS = 30;
+/** Categories of each tier to choose between on a day: enough to find a tricky mix, few enough to try them all. */
+const HAND: Record<ClusterTier, number> = { 1: 6, 2: 8, 3: 10, 4: 8 };
 /** Decoys to aim for. More than this stops being fair. */
 const TRICKY_ENOUGH = 4;
 const COMBOS = 16;
 const FILLS = 25;
 
-export function generateClusters({ bank, secret, day }: ClustersOptions): ClustersPuzzle {
+export function generateClusters({ bank, secret, day, rest }: ClustersOptions): ClustersPuzzle {
 	const { cats, fits } = bank;
 	const rand = rngFor(secret, 'clusters', String(day));
-	const hands = TIERS.map((tier) =>
-		shuffle(
-			cats.flatMap((c, i) => (c.tier === tier ? [i] : [])),
-			rngFor(secret, 'clusters-deck', String(tier))
-		).filter((_, n) => n % HANDS[tier] === day % HANDS[tier])
-	);
+	const hands = TIERS.map((tier) => {
+		const ids = cats.flatMap((c, i) => (c.tier === tier ? [i] : []));
+		const ready = longestRested(ids, (i) => cats[i].title, rest, `${secret}:clusters`).filter(
+			(i, n) => n < HAND[tier] || rest(cats[i].title) >= REST_DAYS
+		);
+		return shuffle(ready, rand).slice(0, HAND[tier]);
+	});
 
 	// Words of one category that could pass for another are what make a puzzle tricky,
 	// so prefer foursomes of categories that share some.

@@ -2,7 +2,7 @@ import { addDays, localDate } from '@puzzlebox/engine';
 import { load, save } from './storage';
 
 export interface DayResult {
-	/** Fiver: won. Wordwheel: played (found at least one word). Counts toward the streak. */
+	/** Fiver: won. Wordwheel: played (found at least one word). Spots: false after giving up. Counts toward the streak. */
 	solved: boolean;
 	/** What the distribution chart groups by: guesses used, rank name, ... */
 	bucket: string;
@@ -16,8 +16,18 @@ export function getHistory(game: string): History {
 	return load<History>(`history:${game}`, {});
 }
 
+/** Results from the archive, kept apart so catching up on old puzzles can't rebuild a streak. */
+const getArchive = (game: string): History => load<History>(`archive:${game}`, {});
+
+/** How a day went, whether it was played on the day or from the archive. */
+export const getDay = (game: string, date: string): DayResult | undefined => getHistory(game)[date] ?? getArchive(game)[date];
+
 /** Idempotent: re-recording a day just updates it. */
-export function recordResult(game: string, date: string, result: DayResult): void {
+export function recordResult(game: string, date: string, result: DayResult, archived = false): void {
+	if (archived) {
+		if (!getHistory(game)[date]) save(`archive:${game}`, { ...getArchive(game), [date]: result });
+		return;
+	}
 	const h = getHistory(game);
 	h[date] = result;
 	const days = Object.keys(h).sort();

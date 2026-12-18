@@ -36,6 +36,11 @@ export function addDays(iso: string, n: number): string {
 	return d.toISOString().slice(0, 10);
 }
 
+/** The Monday on or before a date. */
+export function weekStart(iso: string): string {
+	return addDays(iso, -((new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7));
+}
+
 /** 1-based puzzle number for a date (EPOCH is #1). */
 export function dayNumber(iso: string, epoch: string = EPOCH): number {
 	return Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(`${epoch}T00:00:00Z`)) / DAY_MS) + 1;

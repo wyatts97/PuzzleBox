@@ -15,8 +15,10 @@
 	import '@fontsource/dm-serif-display/latin-400-italic.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import HowToPlay from '#lib/components/HowToPlay.svelte';
+	import { longDate, playDay } from '#lib/day.ts';
 	import { migrateLocal } from '#lib/migrate.ts';
 	import { flush } from '#lib/sync.ts';
 	import { effectiveTheme, setThemePref, syncThemeColor } from '#lib/theme.ts';
@@ -35,6 +37,13 @@
 	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket', 'sudoku', 'spots', 'clusters', 'weave'];
 	const game = $derived(page.url.pathname.match(/^\/play\/([^/]+)/)?.[1] ?? '');
 	const hasHelp = $derived(HELP_GAMES.includes(game));
+
+	/** The past day being played, if any. Set in the browser: pages are prerendered without a query string. */
+	let archiveDate = $state('');
+	afterNavigate(() => {
+		const day = playDay();
+		archiveDate = game && day.archived ? day.date : '';
+	});
 
 	// Leaving the game closes its help.
 	$effect(() => {
@@ -96,10 +105,11 @@
 			Puzzlebox
 		</a>
 	{:else}
-		<a class="icon-btn plain" href="/" aria-label="All games">
+		<a class="icon-btn plain" href={archiveDate ? `/archive?date=${archiveDate}` : '/'} aria-label={archiveDate ? 'Archive' : 'All games'}>
 			<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
 		</a>
 	{/if}
+	{#if archiveDate}<span class="day mono">{longDate(archiveDate, { month: 'short', day: 'numeric', year: 'numeric' })}</span>{/if}
 	<div class="tools">
 		{#if hasHelp}
 			<button class="icon-btn box" onclick={() => (showHelp = true)} aria-label="How to play" aria-haspopup="dialog">
@@ -173,6 +183,12 @@
 		fill: none;
 		stroke: var(--text);
 		stroke-width: 1.5;
+	}
+	.day {
+		margin-right: auto;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--muted);
 	}
 	.tools {
 		display: flex;
