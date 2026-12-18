@@ -15,9 +15,10 @@ RUN npm run build
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production \
-    PORT=3000
+    PORT=3000 \
+    BODY_SIZE_LIMIT=1M
 COPY --from=build /src/apps/web/build ./build
-COPY docker/server.js ./server.js
+COPY docker/server.js docker/reset-password.js ./
 RUN echo '{"type":"module"}' > package.json
 USER node
 EXPOSE 3000

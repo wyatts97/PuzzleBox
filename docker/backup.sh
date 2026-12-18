@@ -21,7 +21,7 @@ backup() {
 	[ ! -s "$FILE" ] || saved=$(saved_results)
 	if [ "$((results * 2))" -lt "$saved" ]; then
 		log "KEPT THE OLD BACKUP: the database has $results results, the backup has $saved."
-		log "Restore it (see the README), or delete the backups folder to start over."
+		log "Restore it (see docs/hosting.md), or delete the backups folder to start over."
 		return 0
 	fi
 	if pg_dump --format=custom --file="$FILE.new" && pg_restore --list "$FILE.new" >/dev/null; then

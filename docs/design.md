@@ -10,6 +10,12 @@ Puzzlebox has two themes, picked in Settings: **Ink Classic** (the default) and 
 - A few things tokens can't express sit at the end of a component's styles under `:root[data-style='cozy']`: the home card colours, the Clusters groups and the Spots board.
 - Help text that names a colour uses `.only-ink` and `.only-cozy`.
 
+## App icon
+
+- The 2x2 logo mark comes on paper (`#f3efe4`) or near-black (`#14130f`, with the dark theme's red). People pick one in Settings, apart from the theme, because phones copy the icon once, when the app is installed.
+- iPhones take it from the `apple-touch-icon` link and Android from the manifest. `app.html` and `apps/web/src/lib/icon.ts` point those links at the chosen version.
+- `npm run icons` draws both and writes `manifest-dark.webmanifest` from the light one, so only edit `manifest.webmanifest`.
+
 ## Home cards
 
 - The first game not started today gets the big "Up next" card. The rest are posters, and finished games shrink to small tiles under "Done today".

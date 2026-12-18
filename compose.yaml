@@ -15,6 +15,7 @@ services:
       PUZZLE_SECRET: ${PUZZLE_SECRET:-change-me}
       PUZZLE_TZ: ${PUZZLE_TZ:-UTC}
       PUZZLE_DAYS_AHEAD: ${PUZZLE_DAYS_AHEAD:-14}
+      ACCOUNTS_ENABLED: ${ACCOUNTS_ENABLED:-false}
       SOURCE_URL: ${SOURCE_URL:-}
     depends_on:
       db:

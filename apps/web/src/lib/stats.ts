@@ -1,29 +1,22 @@
-import { addDays, localDate } from '@puzzlebox/engine';
+import { addDays, KEEP_RESULTS, localDate, type DayResult, type Days } from '@puzzlebox/engine';
 import { load, save } from './storage';
 
-export interface DayResult {
-	/** Fiver: won. Wordwheel: played (found at least one word). Spots: false after giving up. Counts toward the streak. */
-	solved: boolean;
-	/** What the distribution chart groups by: guesses used, rank name, ... */
-	bucket: string;
-}
+/** Sent when a game records a result, for accounts to pick up. */
+export const RECORDED_EVENT = 'pb:recorded';
 
-type History = Record<string, DayResult>;
-
-const KEEP_DAYS = 400;
-
-export function getHistory(game: string): History {
-	return load<History>(`history:${game}`, {});
+export function getHistory(game: string): Days {
+	return load<Days>(`history:${game}`, {});
 }
 
 /** Results from the archive, kept apart so catching up on old puzzles can't rebuild a streak. */
-const getArchive = (game: string): History => load<History>(`archive:${game}`, {});
+const getArchive = (game: string): Days => load<Days>(`archive:${game}`, {});
 
 /** How a day went, whether it was played on the day or from the archive. */
 export const getDay = (game: string, date: string): DayResult | undefined => getHistory(game)[date] ?? getArchive(game)[date];
 
 /** Idempotent: re-recording a day just updates it. */
 export function recordResult(game: string, date: string, result: DayResult, archived = false): void {
+	window.dispatchEvent(new CustomEvent(RECORDED_EVENT));
 	if (archived) {
 		if (!getHistory(game)[date]) save(`archive:${game}`, { ...getArchive(game), [date]: result });
 		return;
@@ -31,7 +24,7 @@ export function recordResult(game: string, date: string, result: DayResult, arch
 	const h = getHistory(game);
 	h[date] = result;
 	const days = Object.keys(h).sort();
-	for (const d of days.slice(0, Math.max(0, days.length - KEEP_DAYS))) delete h[d];
+	for (const d of days.slice(0, Math.max(0, days.length - KEEP_RESULTS))) delete h[d];
 	save(`history:${game}`, h);
 }
 

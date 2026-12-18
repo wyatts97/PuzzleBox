@@ -9,3 +9,4 @@ export * from './sudoku';
 export * from './spots';
 export * from './clusters';
 export * from './weave';
+export * from './progress';

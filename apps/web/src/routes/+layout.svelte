@@ -17,6 +17,7 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { watchProgress } from '#lib/account.ts';
 	import HowToPlay from '#lib/components/HowToPlay.svelte';
 	import { longDate, playDay } from '#lib/day.ts';
 	import { migrateLocal } from '#lib/migrate.ts';
@@ -62,6 +63,7 @@
 
 		void flush();
 		window.addEventListener('online', flush);
+		const stopWatching = watchProgress();
 
 		// Updates. An installed app reopened from the background doesn't load a page, so the
 		// browser never checks for a new service worker on its own: check whenever it comes back.
@@ -84,6 +86,7 @@
 			media.removeEventListener('change', onSystem);
 			observer.disconnect();
 			window.removeEventListener('online', flush);
+			stopWatching();
 		};
 	});
 

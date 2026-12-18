@@ -1,4 +1,4 @@
-import { DATABASE_PASSWORD, DATABASE_URL, PUZZLE_DAYS_AHEAD, PUZZLE_SECRET, PUZZLE_TZ, SOURCE_URL } from '$app/env/private';
+import { ACCOUNTS_ENABLED, DATABASE_PASSWORD, DATABASE_URL, PUZZLE_DAYS_AHEAD, PUZZLE_SECRET, PUZZLE_TZ, SOURCE_URL } from '$app/env/private';
 import { dateInZone } from '@puzzlebox/engine';
 
 export const config = {
@@ -12,6 +12,8 @@ export const config = {
 	/** The server's idea of "today", used to stop clients fetching puzzles far in the future. */
 	timeZone: PUZZLE_TZ,
 	daysAhead: PUZZLE_DAYS_AHEAD,
+	/** Whether players can make an account (see accounts.ts). */
+	accounts: ACCOUNTS_ENABLED,
 	/** Source of the running version, offered to users as AGPL-3.0 §13 requires. */
 	sourceUrl: SOURCE_URL
 };

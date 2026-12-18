@@ -10,7 +10,15 @@ export function load<T>(key: string, fallback: T): T {
 	}
 }
 
+let frozen = false;
+
+/** Stops all saving until the page reloads, so the game on screen can't write over progress that just arrived. */
+export function freeze(): void {
+	frozen = true;
+}
+
 export function save(key: string, value: unknown): void {
+	if (frozen) return;
 	try {
 		localStorage.setItem(PREFIX + key, JSON.stringify(value));
 	} catch {
@@ -18,6 +26,19 @@ export function save(key: string, value: unknown): void {
 	}
 }
 
-export function clearAll(): void {
-	for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX)) localStorage.removeItem(key);
+/** Everything saved under keys that start with `start`, by the rest of the key. */
+export function loadAll<T>(start: string): Record<string, T> {
+	const out: Record<string, T> = {};
+	for (const key of Object.keys(localStorage)) {
+		if (!key.startsWith(PREFIX + start)) continue;
+		const value = load<T | null>(key.slice(PREFIX.length), null);
+		if (value !== null) out[key.slice(PREFIX.length + start.length)] = value;
+	}
+	return out;
+}
+
+export function clearAll(keep: readonly string[] = []): void {
+	for (const key of Object.keys(localStorage)) {
+		if (key.startsWith(PREFIX) && !keep.includes(key.slice(PREFIX.length))) localStorage.removeItem(key);
+	}
 }

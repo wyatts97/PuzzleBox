@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { getAccount, PROGRESS_EVENT, syncProgress } from '#lib/account.ts';
+	import Account from '#lib/components/Account.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import { getIcon, setIcon, type IconPref } from '#lib/icon.ts';
 	import { getPlayer, setPlayerName } from '#lib/player.ts';
 	import { clearAll } from '#lib/storage.ts';
 	import { getStyle, getThemePref, setStyle, setThemePref, type StylePref, type ThemePref } from '#lib/theme.ts';
@@ -14,9 +17,15 @@
 		{ value: 'light', label: 'Light' },
 		{ value: 'dark', label: 'Dark' }
 	];
+	const ICONS: { value: IconPref; label: string; src: string }[] = [
+		{ value: 'light', label: 'Light', src: '/icons/apple-touch-icon.png' },
+		{ value: 'dark', label: 'Dark', src: '/icons/apple-touch-icon-dark.png' }
+	];
 
 	let style = $state<StylePref>('ink');
 	let theme = $state<ThemePref>('system');
+	let icon = $state<IconPref>('light');
+	let accounts = $state(false);
 	let name = $state('');
 	let saved = $state(false);
 	let sourceUrl = $state<string | null>(null);
@@ -25,15 +34,28 @@
 		name = getPlayer().name;
 		style = getStyle();
 		theme = getThemePref();
+		icon = getIcon();
 		fetch('/api/about')
 			.then((r) => r.json())
-			.then((a: { sourceUrl: string | null }) => (sourceUrl = a.sourceUrl))
+			.then((a: { sourceUrl: string | null; accounts: boolean }) => {
+				sourceUrl = a.sourceUrl;
+				accounts = a.accounts;
+			})
 			.catch(() => {});
+		// The name may have been changed on another device. Leave it alone while it's being edited here.
+		const onProgress = () => {
+			if (document.activeElement?.id !== 'name') readName();
+		};
+		window.addEventListener(PROGRESS_EVENT, onProgress);
+		return () => window.removeEventListener(PROGRESS_EVENT, onProgress);
 	});
+
+	const readName = () => (name = getPlayer().name);
 
 	function save(e: SubmitEvent) {
 		e.preventDefault();
 		name = setPlayerName(name).name;
+		void syncProgress();
 		saved = true;
 		setTimeout(() => (saved = false), 1500);
 	}
@@ -48,6 +70,11 @@
 		setThemePref(v);
 	}
 
+	function pickIcon(v: IconPref) {
+		icon = v;
+		setIcon(v);
+	}
+
 	/** Arrow keys move through a radio group, like native radio buttons. */
 	function arrows(e: KeyboardEvent) {
 		const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
@@ -60,11 +87,10 @@
 	}
 
 	function reset() {
-		if (confirm('Delete all progress and stats stored on this device? Results already on the server stay there.')) {
+		const kept = getAccount() ? 'You’ll be signed out, and your account keeps what it has saved.' : 'Results already on the server stay there.';
+		if (confirm(`Delete all progress and stats stored on this device? ${kept}`)) {
 			clearAll();
-			pickStyle('ink');
-			pickMode('system');
-			name = getPlayer().name;
+			location.reload();
 		}
 	}
 </script>
@@ -80,6 +106,8 @@
 		<button class="btn primary" type="submit">{saved ? 'Saved' : 'Save'}</button>
 	</div>
 </form>
+
+{#if accounts}<Account onchange={readName} />{/if}
 
 <section>
 	<h2 id="theme-label">Theme</h2>
@@ -117,6 +145,30 @@
 			>
 		{/each}
 	</div>
+</section>
+
+<section>
+	<h2 id="icon-label">App icon</h2>
+	<div class="icons" role="radiogroup" tabindex="-1" aria-labelledby="icon-label" onkeydown={arrows}>
+		{#each ICONS as i (i.value)}
+			<button
+				class="theme box"
+				role="radio"
+				aria-checked={icon === i.value}
+				tabindex={icon === i.value ? 0 : -1}
+				class:on={icon === i.value}
+				onclick={() => pickIcon(i.value)}
+			>
+				<img src={i.src} alt="" width="64" height="64" />
+				<span class="name">{i.label}{#if icon === i.value}<Icon name="check" size="1.1em" />{/if}</span>
+			</button>
+		{/each}
+	</div>
+	<p class="muted">
+		Pick one before you add Puzzlebox to your home screen. If it’s already there on an iPhone or iPad, the icon stays as it is until you
+		remove the app and add it again{accounts ? ', so make sure you’re signed in to keep your progress' : ', which also deletes the progress saved in it'}.
+		Android may take a while to switch over.
+	</p>
 </section>
 
 <section>
@@ -209,6 +261,17 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.9rem;
+	}
+	.icons {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+	}
+	.icons img {
+		display: block;
+		margin: 0.5rem auto 0.4rem;
+		border: 1px solid var(--border);
+		border-radius: 22.5%; /* about how phones crop it */
 	}
 	.theme {
 		display: grid;

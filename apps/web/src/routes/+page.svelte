@@ -5,7 +5,8 @@
 	import GameIcon from '#lib/components/GameIcon.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { GAMES } from '#lib/games.ts';
-	import { getPlayer } from '#lib/player.ts';
+	import { PROGRESS_EVENT } from '#lib/account.ts';
+	import { getPlayer, isDefaultName } from '#lib/player.ts';
 	import { gameToday, type Today } from '#lib/today.ts';
 
 	// Each game keeps its own colours wherever its card moves to.
@@ -34,7 +35,7 @@
 		greeting = h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
 		const player = getPlayer().name;
 		// Skip the auto-generated "Player AB12" names; they read oddly in a greeting.
-		name = /^Player [0-9A-F]{4}$/.test(player) ? '' : player;
+		name = isDefaultName(player) ? '' : player;
 		const date = localDate();
 		today = Object.fromEntries(ready.map((g) => [g.id, gameToday(g.id, date)]));
 		loaded = true;
@@ -45,7 +46,11 @@
 		// An installed app left open overnight comes back without loading the page again.
 		const onShow = () => document.hidden || refresh();
 		document.addEventListener('visibilitychange', onShow);
-		return () => document.removeEventListener('visibilitychange', onShow);
+		window.addEventListener(PROGRESS_EVENT, refresh);
+		return () => {
+			document.removeEventListener('visibilitychange', onShow);
+			window.removeEventListener(PROGRESS_EVENT, refresh);
+		};
 	});
 </script>
 

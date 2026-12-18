@@ -35,7 +35,9 @@ export const POST: RequestHandler = async ({ request }) => {
 			insert into results (player_id, game, day, score, solved, detail)
 			values (${player.id}, ${game}, ${date}, ${v.score}, ${v.solved}, ${detail})
 			on conflict (player_id, game, day) do update
-			set score = excluded.score, solved = excluded.solved, detail = excluded.detail, submitted_at = now()`;
+			set score = excluded.score, solved = excluded.solved, detail = excluded.detail, submitted_at = now()
+			-- One account can play on two devices: the one that's behind must not undo the other.
+			where excluded.score >= results.score`;
 	} else {
 		// First result stands: no replaying a lost game for a better score.
 		await sql`

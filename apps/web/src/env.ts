@@ -34,6 +34,15 @@ export const variables = defineEnvVars({
 			return url.href;
 		}
 	},
+	ACCOUNTS_ENABLED: {
+		description: 'Lets players make an account, to carry their progress between devices. Off by default.',
+		schema: (v) => {
+			const on = (v || 'false').trim().toLowerCase();
+			if (['true', '1', 'yes', 'on'].includes(on)) return true;
+			if (['false', '0', 'no', 'off'].includes(on)) return false;
+			throw new Error('ACCOUNTS_ENABLED must be true or false');
+		}
+	},
 	PUZZLE_DAYS_AHEAD: {
 		description: 'How many days of puzzles to generate in advance.',
 		schema: (v) => {

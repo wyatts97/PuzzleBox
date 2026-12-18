@@ -29,7 +29,8 @@ export function assertStillCounts(date: string): void {
 
 /**
  * The id the caller says is theirs, or null. A player's id is all it takes to post as them, so
- * responses must never contain one: mark the caller's own rows with `me` instead.
+ * responses must never contain one: mark the caller's own rows with `me` instead. The one exception is
+ * signing in (accounts.ts), which hands a device the player behind the username and password.
  */
 export function callerId(request: Request): string | null {
 	const id = request.headers.get('x-player-id') ?? '';
