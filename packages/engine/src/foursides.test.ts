@@ -11,7 +11,8 @@ import {
 	sidesScore,
 	sidesWordsFor,
 	toSidesPublic,
-	verifySides
+	verifySides,
+	widenSides
 } from './foursides';
 
 const SIDES = [
@@ -88,6 +89,16 @@ describe('verifySides', () => {
 		expect(verifySides(['cat', 'tap'], sol)).toEqual({ valid: true, solved: false, used: 4 });
 		expect(verifySides(['cat', 'pole'], sol).valid).toBe(false); // pole doesn't start with t
 		expect(verifySides(['cat', 'tram'], sol).valid).toBe(false); // not accepted
+	});
+});
+
+describe('widenSides', () => {
+	it('accepts more words on the same board and keeps the ones it had', () => {
+		const sol = { sides: SIDES, words: ['cat', 'tap'], pair: ['cat', 'tap'] as [string, string] };
+		const wide = widenSides(sol, ['cat', 'tarp', 'moat', 'cub']);
+		expect(wide).toEqual({ ...sol, words: ['cat', 'tap'] }); // t-a-r-p: r and p share a side
+		expect(widenSides(sol, ['pole', 'cat']).words).toEqual(['cat', 'pole', 'tap']);
+		expect(verifySides(['cat', 'tap', 'pole'], widenSides(sol, ['pole'])).valid).toBe(true);
 	});
 });
 

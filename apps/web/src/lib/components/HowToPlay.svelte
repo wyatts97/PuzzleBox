@@ -85,6 +85,7 @@
 					A <strong class="red">pangram</strong> uses all seven letters and earns a {PANGRAM_BONUS}-point bonus. It shows in red in
 					your word list.
 				</li>
+				<li>Less common words are <strong>bonus words</strong>. They score the same, but you don’t need them for the word count or any rank.</li>
 			</ul>
 
 			<h3>Ranks</h3>

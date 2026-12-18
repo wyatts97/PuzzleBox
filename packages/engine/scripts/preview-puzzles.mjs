@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { runnerImport } from 'vite';
 
 const { module } = await runnerImport(fileURLToPath(new URL('../src/index.ts', import.meta.url)));
-const { buildTrie, countSplits, generateClusters, generateWeave } = module;
+const { buildTrie, countSplits, generateClusters, generateWeave, weaveWords } = module;
 
 const [game = 'clusters', count = '5', secret = 'preview'] = process.argv.slice(2);
 const data = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
@@ -32,7 +32,7 @@ if (game === 'clusters') {
 	}
 } else {
 	const themes = data('weave-themes');
-	const trie = buildTrie(data('weave-words'));
+	const trie = buildTrie(weaveWords(data('dictionary')));
 	for (let day = 0; day < Number(count); day++) {
 		const p = timed(() => generateWeave({ themes, trie, secret, day }));
 		console.log(`\n#${day}  ${p.title} — “${p.clue}”  (${p.extras.length} ordinary words)`);

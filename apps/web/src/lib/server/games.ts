@@ -12,7 +12,7 @@ import sidesWords from '@puzzlebox/engine/data/sides-words.json';
 import pocketWords from '@puzzlebox/engine/data/pocket-words.json';
 import clusterBank from '@puzzlebox/engine/data/clusters.json';
 import weaveThemes from '@puzzlebox/engine/data/weave-themes.json';
-import weaveWords from '@puzzlebox/engine/data/weave-words.json';
+import dictionary from '@puzzlebox/engine/data/dictionary.json';
 import {
 	fillPocket,
 	fiverScore,
@@ -26,10 +26,14 @@ import {
 	replayFiver,
 	sealWord,
 	sidesScore,
+	type SidesSolution,
 	toSidesPublic,
 	toWheelPublic,
 	verifySides,
 	verifyWheel,
+	wheelBonus,
+	wheelHash,
+	widenSides,
 	generateSudoku,
 	SUDOKU_LEVELS,
 	toSudokuPublic,
@@ -46,9 +50,11 @@ import {
 	buildTrie,
 	dayNumber,
 	generateWeave,
+	refreshWeave,
 	toWeavePublic,
 	verifyWeave,
 	weaveScore,
+	weaveWords,
 	type WeaveTheme
 } from '@puzzlebox/engine';
 
@@ -58,8 +64,15 @@ export interface Verified {
 	detail: Record<string, unknown>;
 }
 
+export interface Built {
+	public: Record<string, unknown>;
+	solution: Record<string, unknown>;
+}
+
 export interface ServerGame {
-	build(date: string, secret: string): { public: Record<string, unknown>; solution: Record<string, unknown> };
+	build(date: string, secret: string): Built;
+	/** Brings a stored puzzle's accepted words up to date. The puzzle itself must not change, nor may words be dropped. */
+	refresh?(stored: { public: any; solution: any }, date: string): Built;
 	/** Throws on an impossible submission. */
 	verify(solution: any, detail: any): Verified;
 	/** Whether a later submission may replace an earlier one (true for games played in many sittings). */
@@ -90,10 +103,15 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 		updatable: true,
 		build(date, secret) {
 			const sol = generateWheel({ words: wheelWords, pangrams: wheelPangrams, seed: `${secret}:${date}` });
-			return { public: { ...toWheelPublic(sol, date) }, solution: { words: sol.words } };
+			const bonus = wheelBonus(dictionary, sol);
+			return { public: { ...toWheelPublic(sol, date, bonus) }, solution: { words: sol.words, bonus } };
+		},
+		refresh({ public: pub, solution }, date) {
+			const bonus = wheelBonus(dictionary, { center: pub.center, outer: pub.outer, words: solution.words });
+			return { public: { ...pub, bonus: bonus.map((w) => wheelHash(w, date)).sort() }, solution: { ...solution, bonus } };
 		},
 		verify(solution, detail) {
-			const r = verifyWheel(asStrings(detail?.found), solution.words);
+			const r = verifyWheel(asStrings(detail?.found), solution.words, solution.bonus);
 			return { score: r.score, solved: r.complete, detail: { found: r.words } };
 		}
 	},
@@ -102,12 +120,16 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 		// Submitted once, when solved; players can undo words freely before that.
 		updatable: false,
 		build(date, secret) {
-			const sol = generateSides({ words: sidesWords, seeds: sidesSeeds, seed: `${secret}:${date}` });
+			const sol = widenSides(generateSides({ words: sidesWords, seeds: sidesSeeds, seed: `${secret}:${date}` }), dictionary);
 			return {
 				// The two-word solution is sealed (obfuscated, like Fiver's answer) so it can be shown after solving.
 				public: { ...toSidesPublic(sol, date), sealed: sealWord(sol.pair.join(' '), date) },
 				solution: { sides: sol.sides, words: sol.words, pair: sol.pair }
 			};
+		},
+		refresh({ public: pub, solution }, date) {
+			const sol = widenSides(solution as SidesSolution, dictionary);
+			return { public: { ...pub, ...toSidesPublic(sol, date) }, solution: { ...sol } };
 		},
 		verify(solution, detail) {
 			const words = asStrings(detail?.words);
@@ -152,9 +174,13 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 		// Submitted once, when every word is found. Timed like Pocket, with hints counting as help.
 		updatable: false,
 		build(date, secret) {
-			weaveTrie ??= buildTrie(weaveWords);
+			weaveTrie ??= buildTrie(weaveWords(dictionary));
 			const p = generateWeave({ themes: weaveThemes as WeaveTheme[], trie: weaveTrie, secret, day: dayNumber(date) });
 			return { public: { ...toWeavePublic(p, date, (s) => sealWord(s, date)) }, solution: { words: p.words, paths: p.paths } };
+		},
+		refresh({ public: pub, solution }, date) {
+			weaveTrie ??= buildTrie(weaveWords(dictionary));
+			return { public: refreshWeave(pub, solution.words, date, weaveTrie), solution };
 		},
 		verify(solution, detail) {
 			if (!verifyWeave(asStrings(detail?.found), solution).solved) throw new Error('words missing');

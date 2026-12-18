@@ -173,6 +173,9 @@ interface TrieNode {
 	next: Map<string, TrieNode>;
 }
 
+/** The part of a dictionary worth searching for: long words almost never fit a grid and only cost memory. */
+export const weaveWords = (dict: readonly string[]): string[] => dict.filter((w) => w.length >= WEAVE_MIN_WORD && w.length <= 10);
+
 export function buildTrie(words: readonly string[]): TrieNode {
 	const root: TrieNode = { end: false, next: new Map() };
 	for (const w of words) {
@@ -203,6 +206,10 @@ export function wordsInGrid(letters: string, trie: TrieNode): Set<string> {
 	for (let i = 0; i < letters.length; i++) step(i, trie, '');
 	return found;
 }
+
+/** Ordinary words in the grid: everything from the trie that isn't an answer. */
+export const weaveExtras = (letters: string, answers: readonly string[], trie: TrieNode): string[] =>
+	[...wordsInGrid(letters, trie)].filter((w) => w.length >= WEAVE_MIN_WORD && !answers.includes(w)).sort();
 
 export interface WeaveOptions {
 	themes: readonly WeaveTheme[];
@@ -243,8 +250,7 @@ export function generateWeave({ themes, trie, secret, day }: WeaveOptions): Weav
 			});
 
 			const grid = letters.join('');
-			const found = wordsInGrid(grid, trie);
-			const extras = [...found].filter((w) => w.length >= WEAVE_MIN_WORD && !words.includes(w)).sort();
+			const extras = weaveExtras(grid, words, trie);
 			const puzzle = { title: theme.title, clue: theme.clue, letters: grid, words, paths, extras };
 			// A theme word that isn't an answer would be maddening to find.
 			if (theme.all.some((w) => !words.includes(w) && extras.includes(w)) || extras.length < 4 * WEAVE_PER_HINT) {
@@ -269,12 +275,20 @@ export interface WeavePublic {
 	sealed: string;
 }
 
+const hashExtras = (extras: readonly string[], salt: string): string[] => extras.map((w) => wheelHash(w, salt)).sort();
+
+/** A stored puzzle with its ordinary words looked up again, for when the word list has changed. */
+export const refreshWeave = <T extends Pick<WeavePublic, 'letters'>>(pub: T, answers: readonly string[], salt: string, trie: TrieNode) => ({
+	...pub,
+	extras: hashExtras(weaveExtras(pub.letters, answers, trie), salt)
+});
+
 export function toWeavePublic(p: WeavePuzzle, salt: string, seal: (s: string) => string): WeavePublic {
 	return {
 		clue: p.clue,
 		letters: p.letters,
 		count: p.words.length,
-		extras: p.extras.map((w) => wheelHash(w, salt)).sort(),
+		extras: hashExtras(p.extras, salt),
 		sealed: seal(JSON.stringify({ title: p.title, words: p.words, paths: p.paths }))
 	};
 }

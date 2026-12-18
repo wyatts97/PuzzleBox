@@ -25,18 +25,37 @@ export async function getPuzzle(game: string, date: string): Promise<StoredPuzzl
 	return { number, public: built.public, solution: built.solution };
 }
 
+/** Word lists only change with a new version of the app, so stored puzzles are checked once per start. */
+let refreshed = false;
+
 /** Makes sure yesterday through `daysAhead` days from now exist for every game. */
 export async function provision(): Promise<void> {
 	const today = serverToday();
 	let made = 0;
+	let updated = 0;
 	for (let i = -1; i <= config.daysAhead; i++) {
 		const date = addDays(today, i);
 		for (const game of Object.keys(SERVER_GAMES)) {
-			const exists = await db()`select 1 from puzzles where game = ${game} and day = ${date}`;
-			if (exists.length) continue;
+			const [stored] = await db()<StoredPuzzle[]>`
+				select number, public, solution from puzzles where game = ${game} and day = ${date}`;
+			if (stored) {
+				const { refresh } = SERVER_GAMES[game];
+				if (refreshed || !refresh) continue;
+				const now = refresh(stored, date);
+				const pub = db().json(now.public as any);
+				const solution = db().json(now.solution as any);
+				const changed = await db()`
+					update puzzles set public = ${pub}, solution = ${solution}
+					where game = ${game} and day = ${date}
+						and (public is distinct from ${pub}::jsonb or solution is distinct from ${solution}::jsonb)`;
+				updated += changed.count;
+				continue;
+			}
 			await getPuzzle(game, date);
 			made++;
 		}
 	}
+	refreshed = true;
 	if (made) console.log(`[puzzles] generated ${made} puzzle(s)`);
+	if (updated) console.log(`[puzzles] updated the word list of ${updated} puzzle(s)`);
 }

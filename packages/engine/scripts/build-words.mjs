@@ -32,8 +32,8 @@ const US = ['english', 'english/american'];
 const ALL = ['english', 'english/american', 'english/british', 'english/canadian', 'english/australian'];
 
 const common = collect(20, US); // everyday words: daily answers
-const familiar = collect(35, US); // words most players know: accepted Wordwheel answers
-const everything = collect(70, ALL); // anything real: accepted Fiver guesses
+const familiar = collect(35, US); // words most players know: these decide which boards are made
+const everything = collect(70, ALL); // anything real: accepted in every word game
 
 const isPluralish = (w) => w.endsWith('s') && !w.endsWith('ss');
 
@@ -59,5 +59,5 @@ write('wheel-words', wheelWords);
 write('wheel-pangrams', wheelPangrams);
 write('sides-words', sidesWords);
 write('sides-seeds', sidesSeeds);
-// Weave: ordinary words traced in the grid earn hints.
-write('weave-words', familiar.filter((w) => w.length >= 4 && w.length <= 10));
+// Every word a player may enter in Wordwheel, Four Sides and Weave.
+write('dictionary', everything.filter((w) => w.length >= 3));

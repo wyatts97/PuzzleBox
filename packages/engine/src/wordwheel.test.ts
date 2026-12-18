@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { generateWheel, toWheelPublic, verifyWheel, wheelHash, wheelPoints, wheelRank, wheelWordsFor } from './wordwheel';
+import dictionary from '../data/dictionary.json';
+import familiar from '../data/wheel-words.json';
+import pangrams from '../data/wheel-pangrams.json';
+import { generateWheel, shareWheel, toWheelPublic, verifyWheel, wheelBonus, wheelHash, wheelPoints, wheelRank, wheelWordsFor } from './wordwheel';
 
 const dict = [
 	'plate', 'petal', 'leap', 'peal', 'pale', 'tape', 'late', 'tale', 'teal', 'plan', 'plant',
@@ -52,6 +55,30 @@ describe('verifyWheel', () => {
 		expect(r.words).toEqual(['plate']);
 		expect(r.score).toBe(2);
 		expect(r.complete).toBe(false);
+	});
+});
+
+describe('bonus words', () => {
+	const sol = { center: 'p', outer: [...'antile'], words: ['plate', 'leap'] };
+	const bonus = wheelBonus(['plate', 'leap', 'pelt', 'late', 'clap'], sol);
+	it('are real words on the wheel that are not answers', () => {
+		expect(bonus).toEqual(['pelt']);
+	});
+	it('score without moving the count, the top score or completion', () => {
+		const pub = toWheelPublic(sol, 's', bonus);
+		expect(pub).toMatchObject({ count: 2, maxScore: 3, bonus: [wheelHash('pelt', 's')] });
+		expect(verifyWheel(['pelt', 'plate'], sol.words, bonus)).toEqual({ words: ['pelt', 'plate'], score: 3, complete: false });
+		expect(verifyWheel(['pelt', 'plate', 'leap'], sol.words, bonus).complete).toBe(true);
+		expect(shareWheel(3, ['pelt', 'plate'], pub, 1)).toContain('1/2 words + 1 bonus');
+	});
+	it('cover every real word, so nothing in the dictionary is turned down', () => {
+		for (const w of ['nope', 'tarp', 'yeah', 'heck']) expect(dictionary).toContain(w);
+		for (let i = 0; i < 10; i++) {
+			const s = generateWheel({ words: familiar as string[], pangrams: pangrams as string[], seed: `b${i}` });
+			const all = [...s.words, ...wheelBonus(dictionary as string[], s)];
+			expect(new Set(all).size).toBe(all.length);
+			expect(all.sort()).toEqual(wheelWordsFor(dictionary as string[], s.center + s.outer.join(''), s.center).sort());
+		}
 	});
 });
 

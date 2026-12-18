@@ -34,6 +34,9 @@
 	let showResult = $state(false);
 	let showWords = $state(false);
 	let hashes = new Set<string>();
+	/** Less common words: they score, but don't count towards the total. */
+	const bonus = $derived(new Set(puzzle?.bonus ?? []));
+	const bonusFound = $derived(found.filter((w) => bonus.has(wheelHash(w, puzzle!.date))).length);
 	let syncTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const score = $derived(found.reduce((s, w) => s + wheelPoints(w), 0));
@@ -85,14 +88,15 @@
 		if (!w.includes(puzzle.center)) return reject('Missing centre letter');
 		if (w.split('').some((c) => c !== puzzle!.center && !outer.includes(c))) return reject('Bad letters');
 		if (found.includes(w)) return reject('Already found');
-		if (!hashes.has(wheelHash(w, puzzle.date))) return reject('Not in word list');
+		const hash = wheelHash(w, puzzle.date);
+		if (!hashes.has(hash) && !bonus.has(hash)) return reject('Not in word list');
 
 		const before = rank?.name;
 		found = [...found, w];
 		input = '';
 		save(`wordwheel:${puzzle.date}`, found);
 		const pts = wheelPoints(w);
-		say(isPangram(w) ? `Pangram! +${pts}` : `+${pts}`, true);
+		say(isPangram(w) ? `Pangram! +${pts}` : bonus.has(hash) ? `Bonus word +${pts}` : `+${pts}`, true);
 		recordResult('wordwheel', puzzle.date, { solved: true, bucket: rank!.name });
 		if (rank && rank.name !== before) setTimeout(() => !input && say(`Reached ${rank!.name}`, true, 1800), 1200);
 
@@ -124,7 +128,7 @@
 
 	async function share() {
 		if (!puzzle) return;
-		const msg = await shareText(shareWheel(puzzle.number, found, puzzle));
+		const msg = await shareText(shareWheel(puzzle.number, found, puzzle, bonusFound));
 		if (msg) flash(msg);
 	}
 </script>
@@ -157,7 +161,7 @@
 					{#each sorted as w (w)}<span class:pangram={isPangram(w)}>{w}</span>{/each}
 				</span>
 			{:else}
-				<span class="summary">{found.length} of {puzzle.count} words · {sorted.slice(-3).join(', ') || 'none yet'}</span>
+				<span class="summary">{found.length - bonusFound} of {puzzle.count} words{bonusFound ? ` + ${bonusFound} bonus` : ''} · {sorted.slice(-3).join(', ') || 'none yet'}</span>
 			{/if}
 		</button>
 
@@ -199,7 +203,7 @@
 		<div class="sheet" role="dialog" aria-modal="true" aria-label="Rank and stats">
 			<h2>{rank.name}</h2>
 			<p class="muted">
-				{score} of {puzzle.maxScore} points.
+				{score} {score === 1 ? 'point' : 'points'}.
 				{#if rank.next}{rank.next.at - score} more for {rank.next.name}.{:else}Top rank!{/if}
 			</p>
 			<ul class="ranks">
@@ -470,5 +474,11 @@
 		.letter {
 			transition: none;
 		}
+	}
+	.summary {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 </style>

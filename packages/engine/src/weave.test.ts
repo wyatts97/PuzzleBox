@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import themesJson from '../data/weave-themes.json';
-import words from '../data/weave-words.json';
+import dictionary from '../data/dictionary.json';
 import {
 	buildTrie,
 	generateWeave,
+	refreshWeave,
 	shareWeave,
 	spansGrid,
 	toWeavePublic,
@@ -11,13 +12,16 @@ import {
 	verifyWeave,
 	WEAVE_COLS,
 	weaveScore,
+	weaveWords,
 	wordsInGrid,
 	type WeaveTheme
 } from './weave';
 import { sealWord, unsealWord } from './fiver';
+import { wheelHash } from './wordwheel';
 
 const themes = themesJson as WeaveTheme[];
-const trie = buildTrie(words as string[]);
+const words = weaveWords(dictionary as string[]);
+const trie = buildTrie(words);
 const puzzles = Array.from({ length: 40 }, (_, i) => generateWeave({ themes, trie, secret: 'test', day: 300 + i }));
 
 describe('generateWeave', () => {
@@ -80,6 +84,16 @@ describe('playing', () => {
 		const { sealed, ...rest } = pub;
 		for (const w of puzzles[0].words) expect(JSON.stringify(rest)).not.toContain(w);
 		expect(JSON.parse(unsealWord(sealed, '2026-12-17')).words).toEqual(puzzles[0].words);
+	});
+	it('accepts everyday words that SCOWL ranks as less common', () => {
+		for (const w of ['nope', 'tarp', 'yeah', 'heck', 'dork', 'tarps']) expect(words).toContain(w);
+	});
+	it('updates the ordinary words of a stored puzzle without touching the board', () => {
+		const p = puzzles[0];
+		const old = toWeavePublic({ ...p, extras: p.extras.slice(0, 5) }, 'salt', (s) => s);
+		const now = refreshWeave(old, p.words, 'salt', trie);
+		expect(now).toEqual(toWeavePublic(p, 'salt', (s) => s));
+		for (const w of p.words) expect(now.extras).not.toContain(wheelHash(w, 'salt'));
 	});
 	it('only counts as solved with every word', () => {
 		const { words: all } = puzzles[0];

@@ -101,8 +101,13 @@ export function assignSides(letters: readonly string[], words: readonly string[]
 	return sides.map((s) => shuffle(s, rand));
 }
 
+/** The same board, accepting every word in a larger dictionary too. */
+export function widenSides<T extends Pick<SidesSolution, 'sides' | 'words'>>(sol: T, dict: readonly string[]): T {
+	return { ...sol, words: [...new Set([...sol.words, ...sidesWordsFor(dict, sol.sides)])].sort() };
+}
+
 export interface GenerateSidesOptions {
-	/** Every word that counts as an answer. */
+	/** Familiar words, which decide whether a board has enough to play. */
 	words: readonly string[];
 	/** Everyday words to build the two-word solution from. */
 	seeds: readonly string[];
