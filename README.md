@@ -45,8 +45,8 @@
 | **Pocket Crossword** | Playable | A 5×5 mini crossword, with autocheck, check and reveal when you're stuck |
 | **Sudoku** | Playable | Classic 9×9: easy, medium and hard every day, each solvable by logic alone, with notes, undo, autocheck and reveal |
 | **Spots** | Playable | Place every domino so each region's rule holds: a sum, under or over a number, all the same, or all different. Easy, medium and hard every day, with drag and drop |
-| Clusters | Planned | Sort 16 words into four hidden groups |
-| Weave | Planned | Trace themed words through a letter grid |
+| **Clusters** | Playable | Sort 16 words into four hidden groups, with decoys that look like they belong elsewhere |
+| **Weave** | Playable | Trace themed words through a letter grid until every letter is used |
 
 ## Quickstart
 
@@ -148,7 +148,7 @@ In PowerShell, set the variable first: `$env:DATABASE_URL="postgres://puzzlebox:
 
 | Command | What it does |
 |---|---|
-| `npm run words` | Rebuilds every word list in `packages/engine/data/`, including crossword answers and clues |
+| `npm run words` | Rebuilds every word list in `packages/engine/data/`, including crossword answers and clues, and the categories for Clusters and Weave |
 | `npm run icons` | Redraws the app icons and `docs/logo.svg` |
 
 ### Adding a game
@@ -168,13 +168,40 @@ Use the shared `Icon.svelte` component for any icon. The app uses SVG icons only
 
 That produces about 5,000 clued answers. Each day the server fills one of seven symmetric 5×5 layouts with a backtracking search that takes about 20 ms. Clues are automatic, so some read like dictionary definitions until clue editing arrives.
 
+### Clusters and Weave
+
+Both games make their own puzzles, with no AI model and nothing to download while running. They draw on
+[`packages/engine/bank/categories.txt`](packages/engine/bank/categories.txt), a plain text file with one category per line. The notes at
+the top explain the format.
+
+`build-categories.mjs` turns the bank into data. It also finds wordplay groups by rule ("___ ball", hidden words, palindromes) and
+uses WordNet to spot words that would fit a category without being listed. The generators then do the checking:
+
+- **Clusters** picks four categories that share some words, so there are decoys, and keeps a board only if its sixteen words can be
+  split exactly one way. A category waits at least 11 days before it can come back.
+- **Weave** cuts the grid into paths that never cross, writes the theme's words along them, and rejects grids that hide a theme word
+  that isn't an answer. Themes rotate, so one only comes back once they've all been used.
+
+The checks are only as good as the bank. If a puzzle seems to have two answers, add the missing word to the category's `!also` line.
+To see what your changes produce:
+
+```bash
+npm run words
+npm run preview -- clusters 10
+npm run preview -- weave 5
+```
+
+Puzzles already in the database stay as they are. New ones use the updated bank.
+
+### Updating the sources
+
 To update WordNet, change the URL in `SOURCES` at the top of the script and delete `.cache/`. Only add clue sets with clear open licences.
 
 ## Roadmap
 
 - [x] Fiver, Wordwheel, Four Sides, Pocket Crossword
 - [x] Sudoku and Spots
-- [ ] Clusters and Weave (these need hand-written themes, so they wait for the admin page)
+- [x] Clusters and Weave, generated automatically from a category bank
 - [ ] Admin page to preview, edit and schedule puzzles, including crossword clues
 - [ ] Archive of past puzzles
 - [ ] Optional sign-in through OIDC (Authelia, Authentik) behind a reverse proxy
@@ -189,5 +216,5 @@ Third-party data and assets keep their own licences:
 
 - **Word lists:** [SCOWL](http://wordlist.aspell.net/), via the MIT-licensed `wordlist-english` package.
 - **Crossword answers:** [Crossword Nexus Collaborative Word List](https://github.com/Crossword-Nexus/collaborative-word-list), MIT License, Copyright (c) 2021 Crossword-Nexus.
-- **Crossword clues:** adapted from [Open English WordNet](https://en-word.net/) by John P. McCrae et al., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions are shortened and lightly edited. The game screen shows the same credit.
+- **Crossword clues:** adapted from [Open English WordNet](https://en-word.net/) by John P. McCrae et al., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions are shortened and lightly edited. The game screen shows the same credit. Clusters also uses its word relationships to check that puzzles are fair.
 - **Fonts:** IBM Plex Sans and Mono, Space Grotesk and DM Serif Display, under the SIL Open Font License 1.1, bundled through `@fontsource`.

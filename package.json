@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "words": "npm run words -w @puzzlebox/engine",
+    "preview": "node packages/engine/scripts/preview-puzzles.mjs",
     "icons": "node scripts/make-icons.mjs",
     "dev": "npm run words && npm run dev -w @puzzlebox/web",
     "build": "npm run words && npm run build -w @puzzlebox/web",

@@ -10,7 +10,7 @@
     "./data/*": "./data/*"
   },
   "scripts": {
-    "words": "node scripts/build-words.mjs && node scripts/build-crossword.mjs",
+    "words": "node scripts/build-words.mjs && node scripts/build-crossword.mjs && node scripts/build-categories.mjs",
     "test": "vitest run"
   },
   "devDependencies": {

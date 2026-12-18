@@ -6,3 +6,5 @@ export * from './foursides';
 export * from './pocket';
 export * from './sudoku';
 export * from './spots';
+export * from './clusters';
+export * from './weave';

@@ -10,6 +10,9 @@ import wheelWords from '@puzzlebox/engine/data/wheel-words.json';
 import sidesSeeds from '@puzzlebox/engine/data/sides-seeds.json';
 import sidesWords from '@puzzlebox/engine/data/sides-words.json';
 import pocketWords from '@puzzlebox/engine/data/pocket-words.json';
+import clusterBank from '@puzzlebox/engine/data/clusters.json';
+import weaveThemes from '@puzzlebox/engine/data/weave-themes.json';
+import weaveWords from '@puzzlebox/engine/data/weave-words.json';
 import {
 	fillPocket,
 	fiverScore,
@@ -35,7 +38,18 @@ import {
 	generateSpots,
 	SPOTS_LEVELS,
 	verifySpots,
-	type SpotsLevel
+	type SpotsLevel,
+	clustersScore,
+	generateClusters,
+	replayClusters,
+	type ClusterBank,
+	buildTrie,
+	dayNumber,
+	generateWeave,
+	toWeavePublic,
+	verifyWeave,
+	weaveScore,
+	type WeaveTheme
 } from '@puzzlebox/engine';
 
 export interface Verified {
@@ -53,6 +67,9 @@ export interface ServerGame {
 }
 
 const asStrings = (v: unknown): string[] => (Array.isArray(v) ? v.map((s) => String(s).toLowerCase()).slice(0, 500) : []);
+
+/** Built on first use: only the server that generates puzzles needs it. */
+let weaveTrie: ReturnType<typeof buildTrie> | undefined;
 
 export const SERVER_GAMES: Record<string, ServerGame> = {
 	fiver: {
@@ -114,6 +131,36 @@ export const SERVER_GAMES: Record<string, ServerGame> = {
 			const seconds = Math.max(1, Math.min(86_400, Math.round(Number(detail?.seconds) || 0)));
 			const helped = detail?.helped === true;
 			return { score: pocketScore(seconds, helped), solved: true, detail: { seconds, helped } };
+		}
+	},
+
+	clusters: {
+		updatable: false,
+		build(date, secret) {
+			const p = generateClusters({ bank: clusterBank as unknown as ClusterBank, secret, day: dayNumber(date) });
+			return { public: { words: p.words, sealed: sealWord(JSON.stringify(p.groups), date) }, solution: { groups: p.groups } };
+		},
+		verify(solution, detail) {
+			const guesses = (Array.isArray(detail?.guesses) ? detail.guesses.slice(0, 8) : []).map(asStrings);
+			const r = replayClusters(guesses, solution.groups);
+			if (!r.valid) throw new Error('impossible game');
+			return { score: clustersScore(r), solved: r.solved, detail: { guesses } };
+		}
+	},
+
+	weave: {
+		// Submitted once, when every word is found. Timed like Pocket, with hints counting as help.
+		updatable: false,
+		build(date, secret) {
+			weaveTrie ??= buildTrie(weaveWords);
+			const p = generateWeave({ themes: weaveThemes as WeaveTheme[], trie: weaveTrie, secret, day: dayNumber(date) });
+			return { public: { ...toWeavePublic(p, date, (s) => sealWord(s, date)) }, solution: { words: p.words, paths: p.paths } };
+		},
+		verify(solution, detail) {
+			if (!verifyWeave(asStrings(detail?.found), solution).solved) throw new Error('words missing');
+			const seconds = Math.max(1, Math.min(86_400, Math.round(Number(detail?.seconds) || 0)));
+			const hints = Math.max(0, Math.min(99, Math.round(Number(detail?.hints) || 0)));
+			return { score: weaveScore(seconds, hints), solved: true, detail: { seconds, hints, helped: hints > 0 } };
 		}
 	},
 

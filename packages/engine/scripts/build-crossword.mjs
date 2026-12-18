@@ -33,7 +33,7 @@ const MAX_CLUE = 72;
 const UNSAFE = /\b(offensive|obscene|vulgar|disparaging|derogatory|slur|contemptuous|ethnic|street name)\b/i;
 const POS_ORDER = ['n', 'v', 'a', 's', 'r'];
 
-async function fetchCached({ file, url }) {
+export async function fetchCached({ file, url }) {
 	const path = join(cacheDir, file);
 	if (!existsSync(path)) {
 		mkdirSync(cacheDir, { recursive: true });

@@ -59,3 +59,5 @@ write('wheel-words', wheelWords);
 write('wheel-pangrams', wheelPangrams);
 write('sides-words', sidesWords);
 write('sides-seeds', sidesSeeds);
+// Weave: ordinary words traced in the grid earn hints.
+write('weave-words', familiar.filter((w) => w.length >= 4 && w.length <= 10));

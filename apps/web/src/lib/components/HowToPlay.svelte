@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { FIVER_GUESSES, FIVER_LENGTH, PANGRAM_BONUS, SIDES_MIN, SIDES_PAR, WHEEL_MIN, WHEEL_RANKS } from '@puzzlebox/engine';
+	import { CLUSTERS_MISTAKES, WEAVE_MIN_WORD, WEAVE_PER_HINT, FIVER_GUESSES, FIVER_LENGTH, PANGRAM_BONUS, SIDES_MIN, SIDES_PAR, WHEEL_MIN, WHEEL_RANKS } from '@puzzlebox/engine';
 
 	/** Rules sheet for one game. Opened from the ? button in the header. */
 	let { game, onclose }: { game: string; onclose: () => void } = $props();
@@ -127,6 +127,41 @@
 				<li><strong>Autocheck</strong> marks wrong letters in <strong class="red">red with a slash</strong> as you type, and locks in right ones.</li>
 				<li><strong>Check</strong> a square, word or the whole puzzle once. <strong>Reveal</strong> fills in the answer; revealed squares get a red corner.</li>
 				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
+			</ul>
+			<p class="note">The clock pauses while the app is in the background.</p>
+		{:else if game === 'clusters'}
+			<p class="lead">Sort sixteen words into four groups of four that share something.</p>
+			<ul class="rules">
+				<li>Tap four words, then press <span class="kbd">Submit</span>. Tap a word again to let it go.</li>
+				<li>Some words look like they fit two groups. There is only one way to place all sixteen.</li>
+				<li>“One away” means three of your four belong together.</li>
+				<li>You can make {CLUSTERS_MISTAKES - 1} mistakes. The next one ends the game.</li>
+			</ul>
+
+			<h3>What the groups are like</h3>
+			<ul class="rules">
+				<li>Groups go from straightforward (paper) through sand and <strong class="red">red</strong> to wordplay (ink).</li>
+				<li>“___ ball” means a word that goes in the gap, like foot or snow. “Hidden animals” means one is spelled out inside each word.</li>
+			</ul>
+			<p class="note">A perfect game scores 5 points. Each mistake costs one.</p>
+		{:else if game === 'weave'}
+			<p class="lead">Find the words that fit today’s theme. Together they use every letter once.</p>
+			<ul class="rules">
+				<li>Drag through touching letters, in any direction including diagonally, then let go.</li>
+				<li>Or tap letters one at a time, and tap the last one again to finish the word.</li>
+				<li>
+					One word, the <strong class="red">thread</strong>, names the theme and runs from one side of the grid to the opposite side. It
+					turns red.
+				</li>
+			</ul>
+
+			<h3>Hints</h3>
+			<ul class="rules">
+				<li>
+					Other words of {WEAVE_MIN_WORD} letters or more don’t use up the grid, but every {WEAVE_PER_HINT} you find earn a hint.
+				</li>
+				<li>A hint outlines the letters of one theme word. You still have to trace it.</li>
+				<li>Solves with hints rank after solves without them on the leaderboard.</li>
 			</ul>
 			<p class="note">The clock pauses while the app is in the background.</p>
 		{:else if game === 'sudoku'}

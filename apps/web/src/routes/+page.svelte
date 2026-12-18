@@ -51,9 +51,15 @@
 						: 'Missed today'
 					: g.id === 'foursides'
 						? `Solved in ${day.bucket} words`
-						: g.id === 'pocket'
-							? `Solved · ${day.bucket}`
-							: day.bucket;
+						: g.id === 'clusters'
+							? day.solved
+								? day.bucket === '0'
+									? 'Solved · perfect'
+									: `Solved · ${day.bucket} ${day.bucket === '1' ? 'mistake' : 'mistakes'}`
+								: 'Missed today'
+							: g.id === 'pocket' || g.id === 'weave'
+								? `Solved · ${day.bucket}`
+								: day.bucket;
 			streak = Math.max(streak, getStats(g.id, today).streak);
 		}
 	});
@@ -96,18 +102,20 @@
 	</ul>
 </section>
 
-<section>
-	<h2>Coming soon</h2>
-	<ul class="soon">
-		{#each soon as g (g.id)}
-			<li class="box">
-				<span class="top"><GameIcon id={g.id} /><span class="mono tag">Soon</span></span>
-				<strong>{g.name}</strong>
-				<span class="short">{g.short}</span>
-			</li>
-		{/each}
-	</ul>
-</section>
+{#if soon.length}
+	<section>
+		<h2>Coming soon</h2>
+		<ul class="soon">
+			{#each soon as g (g.id)}
+				<li class="box">
+					<span class="top"><GameIcon id={g.id} /><span class="mono tag">Soon</span></span>
+					<strong>{g.name}</strong>
+					<span class="short">{g.short}</span>
+				</li>
+			{/each}
+		</ul>
+	</section>
+{/if}
 
 <style>
 	section + section {
