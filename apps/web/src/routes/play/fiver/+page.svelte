@@ -6,7 +6,9 @@
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, fetchWords, prefetchTomorrow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
+	import { pressesButton, releaseClicked, releaseFocus } from '#lib/keys.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet } from '#lib/sheet.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -102,9 +104,13 @@
 
 	function onKeydown(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey || showResult) return;
-		if (e.key === 'Enter') press('enter');
-		else if (e.key === 'Backspace') press('back');
-		else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toLowerCase());
+		if (e.key === 'Enter') {
+			if (!pressesButton(e)) press('enter');
+		} else if (e.key === 'Backspace') press('back');
+		else if (/^[a-zA-Z]$/.test(e.key)) {
+			releaseFocus();
+			press(e.key.toLowerCase());
+		}
 	}
 
 	async function share() {
@@ -116,7 +122,7 @@
 	const rowLetters = (r: number) => (r < guesses.length ? guesses[r] : r === guesses.length ? current : '').padEnd(FIVER_LENGTH);
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onclick={releaseClicked} />
 <svelte:head><title>Fiver · Puzzlebox</title></svelte:head>
 
 <div class="game">
@@ -153,7 +159,7 @@
 
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>{solved ? 'Solved!' : 'Out of guesses'}</h2>
 			<p class="answer">The word was <strong>{answer.toUpperCase()}</strong>.</p>
 			<Stats game="fiver" buckets={BUCKETS} highlight={solved ? String(guesses.length) : 'X'} />

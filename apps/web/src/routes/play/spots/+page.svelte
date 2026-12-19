@@ -23,6 +23,7 @@
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet, sheetOpen } from '#lib/sheet.ts';
 	import { getDay, recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -132,9 +133,9 @@
 		const pick = (SPOTS_LEVELS as readonly string[]).includes(asked ?? '') ? (asked as SpotsLevel) : load<SpotsLevel>('spots:level', 'easy');
 		void open(pick);
 
-		// The clock runs only while the puzzle is on screen.
+		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || showResult) return;
+			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -298,10 +299,6 @@
 
 	function onKeydown(e: KeyboardEvent) {
 		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult) return;
-		if (askGiveUp) {
-			if (e.key === 'Escape') askGiveUp = false;
-			return;
-		}
 		if (e.key === 'r' || e.key === 'R') turn();
 		else if (e.key === 'Escape') {
 			picked = null;
@@ -633,7 +630,7 @@
 
 {#if askGiveUp && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (askGiveUp = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Give up">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Give up" tabindex="-1" use:sheet={() => (askGiveUp = false)}>
 			<h2>Give up?</h2>
 			<p class="muted">
 				You’ll see the finished {SPOTS_LEVEL_NAMES[level].toLowerCase()} board. {#if !archived}Today counts as played but not solved, so it ends your {SPOTS_LEVEL_NAMES[level].toLowerCase()} streak.{/if}
@@ -648,7 +645,7 @@
 
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>{s.gaveUp ? 'Not this time.' : 'Solved.'}</h2>
 			<p class="muted">
 				{#if s.gaveUp}{SPOTS_LEVEL_NAMES[level]}, answer shown{:else}{SPOTS_LEVEL_NAMES[level]} in <strong class="time">{formatTime(s.seconds)}</strong>{/if}

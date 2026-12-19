@@ -16,7 +16,7 @@ FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000 \
-    BODY_SIZE_LIMIT=1M
+    BODY_SIZE_LIMIT=4M
 COPY --from=build /src/apps/web/build ./build
 COPY docker/server.js docker/reset-password.js ./
 RUN echo '{"type":"module"}' > package.json

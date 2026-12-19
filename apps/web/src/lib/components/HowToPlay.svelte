@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { CLUSTERS_MISTAKES, WEAVE_MIN_WORD, WEAVE_PER_HINT, FIVER_GUESSES, FIVER_LENGTH, PANGRAM_BONUS, SIDES_MIN, SIDES_PAR, WHEEL_MIN, WHEEL_RANKS } from '@puzzlebox/engine';
+	import { sheet } from '#lib/sheet.ts';
 
 	/** Rules sheet for one game. Opened from the ? button in the header. */
 	let { game, onclose }: { game: string; onclose: () => void } = $props();
-
-	let closeBtn: HTMLButtonElement | undefined = $state();
 
 	// A guess of SHORE against SALON: S right spot, O wrong spot, the rest not in the word.
 	const EXAMPLE = [
@@ -15,28 +13,13 @@
 		{ ch: 'r', mark: 'miss' },
 		{ ch: 'e', mark: 'miss' }
 	];
-
-	onMount(() => {
-		const opener = document.activeElement as HTMLElement | null;
-		closeBtn?.focus();
-		// Capture keys before the game's own keyboard handler sees them, so typing doesn't play behind the sheet.
-		const onKey = (e: KeyboardEvent) => {
-			e.stopPropagation();
-			if (e.key === 'Escape') onclose();
-		};
-		window.addEventListener('keydown', onKey, { capture: true });
-		return () => {
-			window.removeEventListener('keydown', onKey, { capture: true });
-			opener?.focus();
-		};
-	});
 </script>
 
 <div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && onclose()}>
-	<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="how-title">
+	<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="how-title" tabindex="-1" use:sheet={onclose}>
 		<div class="head">
 			<h2 id="how-title">How to play</h2>
-			<button class="close box" bind:this={closeBtn} onclick={onclose} aria-label="Close">
+			<button class="close box" data-autofocus onclick={onclose} aria-label="Close">
 				<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
 			</button>
 		</div>

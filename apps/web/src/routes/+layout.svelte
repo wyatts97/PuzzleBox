@@ -63,6 +63,8 @@
 
 		void flush();
 		window.addEventListener('online', flush);
+		// Leaving the app sends anything still waiting to go as a batch.
+		document.addEventListener('visibilitychange', flush);
 		const stopWatching = watchProgress();
 
 		// Updates. An installed app reopened from the background doesn't load a page, so the
@@ -86,6 +88,7 @@
 			media.removeEventListener('change', onSystem);
 			observer.disconnect();
 			window.removeEventListener('online', flush);
+			document.removeEventListener('visibilitychange', flush);
 			stopWatching();
 		};
 	});

@@ -20,6 +20,7 @@
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet, sheetOpen } from '#lib/sheet.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -80,9 +81,9 @@
 			}
 		})();
 
-		// The clock runs only while the puzzle is on screen.
+		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || showResult) return;
+			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -337,7 +338,7 @@
 
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>Solved.</h2>
 			<p class="muted">
 				{answer.title} in <strong class="time">{formatTime(s.seconds)}</strong>, {s.hints === 0

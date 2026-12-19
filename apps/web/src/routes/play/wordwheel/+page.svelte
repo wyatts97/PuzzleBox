@@ -15,7 +15,9 @@
 	import Stats from '#lib/components/Stats.svelte';
 	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
+	import { pressesButton, releaseClicked, releaseFocus } from '#lib/keys.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet } from '#lib/sheet.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -38,7 +40,6 @@
 	/** Less common words: they score, but don't count towards the total. */
 	const bonus = $derived(new Set(puzzle?.bonus ?? []));
 	const bonusFound = $derived(found.filter((w) => bonus.has(wheelHash(w, puzzle!.date))).length);
-	let syncTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const score = $derived(found.reduce((s, w) => s + wheelPoints(w), 0));
 	const rank = $derived(puzzle ? wheelRank(score, puzzle.maxScore) : null);
@@ -101,10 +102,8 @@
 		recordResult('wordwheel', puzzle.date, { solved: true, bucket: rank!.name }, archived);
 		if (rank && rank.name !== before) setTimeout(() => !input && say(`Reached ${rank!.name}`, true, 1800), 1200);
 
-		// Batch server updates while someone is on a roll.
-		const date = puzzle.date;
-		clearTimeout(syncTimer);
-		if (!archived) syncTimer = setTimeout(() => submitResult('wordwheel', date, { found }), 1500);
+		// Sent a moment later, so a run of words goes as one.
+		if (!archived) submitResult('wordwheel', puzzle.date, { found }, 1500);
 	}
 
 	function press(key: string) {
@@ -119,12 +118,16 @@
 
 	function onKeydown(e: KeyboardEvent) {
 		if (e.ctrlKey || e.metaKey || e.altKey || showResult) return;
-		if (e.key === 'Enter') press('enter');
-		else if (e.key === 'Backspace') press('back');
+		if (e.key === 'Enter') {
+			if (!pressesButton(e)) press('enter');
+		} else if (e.key === 'Backspace') press('back');
 		else if (e.key === ' ') {
 			e.preventDefault();
 			outer = shuffle(outer, Math.random);
-		} else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toLowerCase());
+		} else if (/^[a-zA-Z]$/.test(e.key)) {
+			releaseFocus();
+			press(e.key.toLowerCase());
+		}
 	}
 
 	async function share() {
@@ -134,7 +137,7 @@
 	}
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onclick={releaseClicked} />
 <svelte:head><title>Wordwheel · Puzzlebox</title></svelte:head>
 
 <div class="game">
@@ -201,7 +204,7 @@
 
 {#if showResult && puzzle && rank}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Rank and stats">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Rank and stats" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>{rank.name}</h2>
 			<p class="muted">
 				{score} {score === 1 ? 'point' : 'points'}.

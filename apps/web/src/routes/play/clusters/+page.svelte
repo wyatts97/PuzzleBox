@@ -18,6 +18,7 @@
 	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet } from '#lib/sheet.ts';
 	import { recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -192,7 +193,7 @@
 
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>{game.solved ? (game.mistakes ? 'Solved.' : 'Perfect.') : 'Out of guesses.'}</h2>
 			<p class="muted">
 				{#if game.solved}

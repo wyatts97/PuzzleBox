@@ -22,6 +22,7 @@
 	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
+	import { sheet, sheetOpen } from '#lib/sheet.ts';
 	import { getDay, recordResult } from '#lib/stats.ts';
 	import { load, save } from '#lib/storage.ts';
 	import { submitResult } from '#lib/sync.ts';
@@ -95,9 +96,9 @@
 		const pick = (SUDOKU_LEVELS as readonly string[]).includes(asked ?? '') ? (asked as SudokuLevel) : load<SudokuLevel>('sudoku:level', 'easy');
 		void open(pick);
 
-		// The clock runs only while the puzzle is on screen.
+		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || showResult) return;
+			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -299,7 +300,10 @@
 		if (!archived) submitResult(gameId(level), puzzle.date, { grid: s.cells.join(''), seconds: s.seconds, helped: s.helped });
 		refreshSolved(puzzle.date);
 		say(`Solved in ${formatTime(s.seconds)}`);
-		setTimeout(() => (showResult = true), 1400);
+		const l = level;
+		setTimeout(() => {
+			if (level === l) showResult = true;
+		}, 1400);
 	}
 
 	const nextLevel = $derived(SUDOKU_LEVELS.find((l) => l !== level && !solvedLevels.has(l)));
@@ -438,7 +442,7 @@
 
 {#if showResult && puzzle}
 	<div class="sheet-backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (showResult = false)}>
-		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results">
+		<div class="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" use:sheet={() => (showResult = false)}>
 			<h2>{s.helped ? 'Solved, with help.' : 'Solved.'}</h2>
 			<p class="muted">
 				{SUDOKU_LEVEL_NAMES[level]} in <strong class="time">{formatTime(s.seconds)}</strong>

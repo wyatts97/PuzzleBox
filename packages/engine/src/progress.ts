@@ -23,8 +23,11 @@ export interface Progress {
 	boards: Record<string, unknown>;
 }
 
-/** How many results to keep for each game. */
-export const KEEP_RESULTS = 400;
+/**
+ * How many results to keep for each game: ten years. Streaks and totals are counted from these, so they can't go higher.
+ * An account sends them all at once, so BODY_SIZE_LIMIT in the Dockerfile has to allow for it.
+ */
+export const KEEP_RESULTS = 3650;
 /** How far back boards are carried. Older days still show as played. */
 export const KEEP_BOARDS_DAYS = 30;
 
