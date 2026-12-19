@@ -66,6 +66,8 @@ sw.addEventListener('fetch', (event) => {
 	if (req.method !== 'GET') return;
 	const url = new URL(req.url);
 	if (url.origin !== sw.location.origin) return;
+	// The admin page is always live and never saved on the device.
+	if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return;
 
 	// Puzzles and word lists.
 	if (url.pathname.startsWith('/api/puzzles/') || url.pathname.startsWith('/api/words/')) {

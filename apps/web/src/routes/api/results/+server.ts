@@ -17,12 +17,16 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	const puzzle = await getPuzzle(game, date);
 	const g = SERVER_GAMES[game];
-	let v: Verified;
-	try {
-		v = g.verify(puzzle.solution, body.detail);
-	} catch {
-		error(400, 'That result is not possible for this puzzle');
-	}
+	// If the puzzle was swapped on its day, the result may be for an earlier one. The best match is the one that was played.
+	const fits = [puzzle.solution, ...puzzle.replaced].flatMap((solution): Verified[] => {
+		try {
+			return [g.verify(solution, body.detail)];
+		} catch {
+			return [];
+		}
+	});
+	if (!fits.length) error(400, 'That result is not possible for this puzzle');
+	const v = fits.reduce((best, next) => (next.score > best.score ? next : best));
 
 	const sql = db();
 	await sql`

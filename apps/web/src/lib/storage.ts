@@ -26,6 +26,10 @@ export function save(key: string, value: unknown): void {
 	}
 }
 
+export function drop(key: string): void {
+	if (!frozen) localStorage.removeItem(PREFIX + key);
+}
+
 /** Everything saved under keys that start with `start`, by the rest of the key. */
 export function loadAll<T>(start: string): Record<string, T> {
 	const out: Record<string, T> = {};

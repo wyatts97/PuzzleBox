@@ -103,6 +103,10 @@ Then run `docker compose up -d`. Players can now create an account in Settings w
 
 Accounts are off by default. The [hosting guide](docs/hosting.md#accounts) covers forgotten passwords and other details.
 
+## Admin page (optional)
+
+Set `ADMIN_PASSWORD` in `.env`, run `docker compose up -d` and open `/admin`. You can see who's playing, check upcoming puzzles and swap any you don't like. The [hosting guide](docs/hosting.md#admin-page) has the details.
+
 ## Backups
 
 The database is saved every night to `backups/puzzlebox.dump`. It's on the same disk as PuzzleBox itself, so copy it somewhere else now and then. See [how to restore it](docs/hosting.md#backups).
@@ -114,7 +118,7 @@ The database is saved every night to `backups/puzzlebox.dump`. It's on the same 
 
 ## What's next
 
-- [ ] An admin page to preview, edit and schedule puzzles
+- [ ] More for the [admin page](docs/hosting.md#admin-page): turn games on and off, manage players and edit puzzles by hand
 - [ ] Sign-in through Authelia or Authentik (OIDC)
 - [ ] More accepted words in Fiver
 

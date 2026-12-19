@@ -79,7 +79,7 @@ function collect(): Progress {
 	for (const game of new Set([...Object.keys(progress.history), ...Object.keys(progress.archive)])) {
 		for (const [date, board] of Object.entries(loadAll<unknown>(`${game}:`))) {
 			// Only finished ones: two half-played boards can't be merged.
-			if (date >= oldest && getDay(game, date)) progress.boards[`${game}:${date}`] = board;
+			if (date >= oldest && getDay(game, date) && !load(`replaced:${game}:${date}`, 0)) progress.boards[`${game}:${date}`] = board;
 		}
 	}
 	return progress;
@@ -103,7 +103,8 @@ function apply(progress: Progress): string[] {
 	};
 	for (const [game, days] of Object.entries(progress.history)) put(`history:${game}`, days);
 	for (const [game, days] of Object.entries(progress.archive)) put(`archive:${game}`, days);
-	for (const [key, board] of Object.entries(progress.boards)) put(key, board);
+	// A board from before a puzzle was swapped doesn't fit the new one.
+	for (const [key, board] of Object.entries(progress.boards)) if (!load(`replaced:${key}`, 0)) put(key, board);
 	const player = getPlayer();
 	if (progress.name && progress.name !== player.name) put('player', { ...player, name: progress.name, nameAt: progress.nameAt });
 	return changed;

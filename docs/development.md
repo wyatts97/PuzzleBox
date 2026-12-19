@@ -32,6 +32,8 @@ compose.yaml       App (port 4817), Postgres and the nightly backup
 - **Answers stay off the network where possible.** Wordwheel and Four Sides send only salted hashes of the valid words, which is enough to check a guess offline.
 - **Players are anonymous:** each device gets a random ID, plus a display name set in Settings. That ID is a secret: it's all a device needs to post results, so the server never shows one player's ID to another.
 - **Accounts are optional** and off unless `ACCOUNTS_ENABLED` is set. An account is a username and a PBKDF2 password hash that lead to a player. Signing in hands the device that player's ID, so there are no sessions or cookies, and a device stays signed in until someone signs out on it. Streaks, stats and finished boards are merged by `packages/engine/src/progress.ts` on both sides, and games still save to the device first, so everything works offline.
+- **The admin page** (`/admin`) is off unless `ADMIN_PASSWORD` is set. `hooks.server.ts` guards every route under `/admin`, API included, so a new one is protected without doing anything. Changes must be JSON from the same origin. Sessions are stored as hashes that include the password.
+- **Swapped puzzles:** `puzzles.swaps` picks the next puzzle made for that day. If the old one was already out, its solution is kept in `puzzles.replaced` so late results still verify, and the puzzle API sends `replaced` so devices drop progress on the old one (`apps/web/src/lib/api.ts`).
 
 ## Working on it
 
@@ -44,7 +46,7 @@ npm run check                              # type-check
 npm run build
 ```
 
-Set `ACCOUNTS_ENABLED=true` as well to work on accounts.
+Set `ACCOUNTS_ENABLED=true` as well to work on accounts, and `ADMIN_PASSWORD` to work on the admin page.
 
 In PowerShell, set the variable first: `$env:DATABASE_URL="postgres://puzzlebox:puzzlebox@localhost:5433/puzzlebox"; npm run dev`.
 

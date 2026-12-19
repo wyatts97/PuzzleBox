@@ -43,6 +43,13 @@ export const variables = defineEnvVars({
 			throw new Error('ACCOUNTS_ENABLED must be true or false');
 		}
 	},
+	ADMIN_PASSWORD: {
+		description: 'Turns on the admin page at /admin, and is its password. Leave it empty and there is no admin page.',
+		schema: (v) => {
+			if (v && v.length < 8) throw new Error('ADMIN_PASSWORD must be at least 8 characters');
+			return v || undefined;
+		}
+	},
 	PUZZLE_DAYS_AHEAD: {
 		description: 'How many days of puzzles to generate in advance.',
 		schema: (v) => {

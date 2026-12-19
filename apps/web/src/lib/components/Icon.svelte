@@ -15,7 +15,9 @@
 		| 'calendar'
 		| 'trophy'
 		| 'pause'
-		| 'play';
+		| 'play'
+		| 'lock'
+		| 'alert';
 </script>
 
 <script lang="ts">
@@ -78,6 +80,12 @@
 		<path d="M8.5 5.5v13M15.5 5.5v13" />
 	{:else if name === 'play'}
 		<path d="M8 5l11 7-11 7z" />
+	{:else if name === 'lock'}
+		<rect x="5" y="11" width="14" height="9" />
+		<path d="M8 11V8a4 4 0 018 0v3" />
+	{:else if name === 'alert'}
+		<path d="M12 4l9 16H3z" />
+		<path d="M12 10v4M12 17v.01" />
 	{/if}
 </svg>
 

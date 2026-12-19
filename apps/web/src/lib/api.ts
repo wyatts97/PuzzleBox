@@ -1,4 +1,5 @@
 import { getPlayer } from './player';
+import { drop, load, save } from './storage';
 import type { Period } from './standings';
 
 async function getJson<T>(url: string, headers?: HeadersInit, signal?: AbortSignal): Promise<T> {
@@ -22,7 +23,17 @@ async function getSaved<T>(url: string): Promise<T> {
 }
 
 /** The service worker answers with its saved copy when it has one (see offline.ts). */
-export const fetchPuzzle = <T>(game: string, date: string) => getSaved<T>(`/api/puzzles/${game}/${date}`);
+export async function fetchPuzzle<T>(game: string, date: string): Promise<T> {
+	const puzzle = await getSaved<T & { replaced?: number }>(`/api/puzzles/${game}/${date}`);
+	// An admin swapped it for a new one after it came out, so moves made on the old one don't fit.
+	const key = `${game}:${date}`;
+	const { replaced = 0 } = puzzle;
+	if (replaced > load(`replaced:${key}`, 0)) {
+		drop(key);
+		save(`replaced:${key}`, replaced);
+	}
+	return puzzle;
+}
 
 export const fetchWords = (game: string) => getSaved<string[]>(`/api/words/${game}`);
 

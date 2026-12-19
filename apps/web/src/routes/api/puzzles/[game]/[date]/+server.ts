@@ -9,7 +9,8 @@ export const GET: RequestHandler = async ({ params }) => {
 	assertPlayableDate(date);
 	const puzzle = await getPuzzle(game, date);
 	return json(
-		{ game, date, number: puzzle.number, ...puzzle.public },
+		// `replaced` tells a phone that started the old puzzle to start again (see api.ts).
+		{ game, date, number: puzzle.number, ...puzzle.public, ...(puzzle.replaced.length && { replaced: puzzle.replaced.length }) },
 		{ headers: { 'cache-control': 'private, max-age=300' } }
 	);
 };

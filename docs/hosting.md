@@ -13,6 +13,7 @@ Settings live in `.env`. After changing one, run `docker compose up -d`.
 | `PUZZLE_SECRET` | `change-me` | Seeds every puzzle generator, so your server gets its own sequence of puzzles |
 | `PUZZLE_TZ` | `UTC` | Server time zone. Requests for puzzles more than a day ahead are refused. |
 | `ACCOUNTS_ENABLED` | `false` | Lets players make an account, to carry their progress between devices |
+| `ADMIN_PASSWORD` | *(empty)* | Turns on the [admin page](#admin-page) and is its password (at least 8 characters). Put it in single quotes if it contains `$` or `#`. |
 | `BACKUP_AT` | `03:30` | When the nightly database backup runs, in `PUZZLE_TZ` |
 | `PUZZLE_DAYS_AHEAD` | `14` | How many days of puzzles to generate in advance |
 | `SOURCE_URL` | *(empty)* | Link to your copy's source code, shown in Settings. The AGPL requires it if you host a modified copy for other people. |
@@ -36,6 +37,28 @@ docker compose exec -T app node reset-password.js <username> | docker compose ex
 ```
 
 Devices that are already signed in stay signed in, even after a reset.
+
+## Admin page
+
+Set `ADMIN_PASSWORD` and open `/admin` on your server's address. Nothing in the app links to it, and without a password it doesn't exist.
+
+- **Dashboard:** who played today and this week, how often each game was played, how far ahead puzzles are ready, and warnings. If puzzles are missing, one button makes them.
+- **Puzzles:** every game and level by day. Open one to preview it. The answer stays hidden until you ask for it, so you can still play your own puzzles.
+
+**Swapping a puzzle** replaces it with a newly made one. You can't get the old one back.
+
+| Day | Can you swap it? |
+|---|---|
+| The day after tomorrow or later | Yes, as often as you like. Nobody has seen it yet. |
+| Today and tomorrow | Only after confirming, because it may already be on people's phones. Finished games keep their result, games in progress start again, and results from the old puzzle still count. |
+| Past days | No |
+
+Good to know:
+
+- Use HTTPS, as with accounts. Without it, the password crosses your network unencrypted.
+- You stay signed in for 7 days. Changing `ADMIN_PASSWORD` signs everyone out.
+- Ten wrong passwords in 15 minutes block signing in for everyone until the 15 minutes are up. Anyone already signed in stays in. Restarting the app also clears the block.
+- To keep it off the internet altogether, have your proxy block every address that starts with `/admin`.
 
 ## Backups
 

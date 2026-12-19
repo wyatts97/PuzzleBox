@@ -39,8 +39,8 @@
 	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket', 'sudoku', 'spots', 'clusters', 'weave'];
 	const game = $derived(page.url.pathname.match(/^\/play\/([^/]+)/)?.[1] ?? '');
 	const hasHelp = $derived(HELP_GAMES.includes(game));
-	/** Games that use the space beside the board on a big screen. */
-	const wide = $derived(game === 'pocket');
+	/** Pages that use the space beside the usual column on a big screen. */
+	const wide = $derived(game === 'pocket' || page.url.pathname.startsWith('/admin'));
 
 	/** The past day being played, if any. Set in the browser: pages are prerendered without a query string. */
 	let archiveDate = $state('');

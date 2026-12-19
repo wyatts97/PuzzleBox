@@ -25,6 +25,8 @@ export function recordResult(game: string, date: string, result: DayResult, arch
 		return;
 	}
 	const h = getHistory(game);
+	// Only possible when an admin swapped the puzzle that was solved: losing the new one shouldn't cost a streak.
+	if (h[date]?.solved && !result.solved) return;
 	h[date] = result;
 	const days = Object.keys(h).sort();
 	for (const d of days.slice(0, Math.max(0, days.length - KEEP_RESULTS))) delete h[d];

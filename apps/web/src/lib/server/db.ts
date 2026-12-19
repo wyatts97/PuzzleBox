@@ -3,12 +3,14 @@ import { config } from './config';
 import init from './migrations/001_init.sql?raw';
 import spotsLevels from './migrations/002_spots_levels.sql?raw';
 import accounts from './migrations/003_accounts.sql?raw';
+import admin from './migrations/004_admin.sql?raw';
 
 /** Ordered migrations. Append new files here; never edit one that has shipped. */
 const MIGRATIONS: Array<[id: string, sql: string]> = [
 	['001_init', init],
 	['002_spots_levels', spotsLevels],
-	['003_accounts', accounts]
+	['003_accounts', accounts],
+	['004_admin', admin]
 ];
 
 let client: postgres.Sql | null = null;
