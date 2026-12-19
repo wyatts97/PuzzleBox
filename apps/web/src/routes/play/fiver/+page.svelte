@@ -3,8 +3,9 @@
 	import { FIVER_GUESSES, FIVER_LENGTH, scoreGuess, shareFiver, unsealWord, type Mark } from '@puzzlebox/engine';
 	import Keyboard from '#lib/components/Keyboard.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, fetchWords, prefetchTomorrow } from '#lib/api.ts';
+	import { fetchPuzzle, fetchWords } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { pressesButton, releaseClicked, releaseFocus } from '#lib/keys.ts';
 	import { shareText } from '#lib/share.ts';
@@ -19,6 +20,8 @@
 		sealed: string;
 	}
 
+	/** The marks in words, for screen readers. */
+	const SAID: Record<Mark, string> = { hit: 'right spot', near: 'wrong spot', miss: 'not in the word' };
 	const RANK: Record<Mark, number> = { miss: 0, near: 1, hit: 2 };
 	const BUCKETS = ['1', '2', '3', '4', '5', '6', 'X'];
 
@@ -27,10 +30,12 @@
 	let answer = $state('');
 	let guesses = $state<string[]>([]);
 	let current = $state('');
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let shaking = $state(false);
 	let showResult = $state(false);
+	/** Reads out a guess's marks once it's entered. */
+	let spoken = $state('');
 	let allowed: Set<string> | null = null;
 
 	const marks = $derived(guesses.map((g) => scoreGuess(g, answer)));
@@ -47,7 +52,9 @@
 		return out;
 	});
 
-	onMount(async () => {
+	onMount(start);
+
+	async function start() {
 		const { date } = playDay();
 		fetchWords('fiver')
 			.then((list) => (allowed = new Set(list)))
@@ -57,12 +64,12 @@
 			answer = unsealWord(p.sealed, p.date);
 			guesses = load<string[]>(`fiver:${p.date}`, []);
 			puzzle = p;
+			loadError = false;
 			if (over) showResult = true;
-			if (!archived) prefetchTomorrow('fiver', date);
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			loadError = true;
 		}
-	});
+	}
 
 	function flash(text: string, ms = 1600) {
 		toast = text;
@@ -91,6 +98,7 @@
 		guesses = [...guesses, current];
 		current = '';
 		save(`fiver:${puzzle.date}`, guesses);
+		spoken = `Guess ${guesses.length}: ${[...guesses[guesses.length - 1]].map((c, i) => `${c.toUpperCase()}, ${SAID[marks[marks.length - 1][i]]}`).join('; ')}`;
 		if (over) finish(puzzle.date);
 	}
 
@@ -132,18 +140,26 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
 	{:else}
-		<div class="board" aria-label="Guesses">
+		<div class="board" role="group" aria-label="Guesses">
 			{#each Array(FIVER_GUESSES) as _, r (r)}
-				<div class="guess" class:shake={shaking && r === guesses.length}>
+				<div class="guess" role="group" aria-label="Guess {r + 1} of {FIVER_GUESSES}{r < guesses.length ? '' : r === guesses.length && current ? ', not entered yet' : ', empty'}" class:shake={shaking && r === guesses.length}>
 					{#each rowLetters(r).split('') as letter, i (i)}
 						{@const mark = r < guesses.length ? marks[r][i] : ''}
-						<span class="tile {mark}" class:filled={letter.trim()} style="--d: {i * 110}ms">{letter.trim()}</span>
+						<span
+							class="tile {mark}"
+							class:filled={letter.trim()}
+							style="--d: {i * 110}ms"
+							role={letter.trim() ? 'img' : undefined}
+							aria-label={letter.trim() ? `${letter.toUpperCase()}${mark && `, ${SAID[mark]}`}` : undefined}>{letter.trim()}</span
+						>
 					{/each}
 				</div>
 			{/each}
 		</div>
+
+		<p class="sr-only" aria-live="polite">{spoken}</p>
 
 		<div class="controls">
 			{#if over && !showResult}
@@ -231,7 +247,8 @@
 	}
 	.tile.near {
 		background: var(--near);
-		border-color: var(--near);
+		border-color: var(--near-edge);
+		border-style: var(--near-line);
 		color: var(--near-text);
 	}
 	.tile.miss {
@@ -248,10 +265,6 @@
 	}
 	.controls > :global(.kb) {
 		width: 100%;
-	}
-	.error {
-		text-align: center;
-		color: var(--accent-text);
 	}
 	.answer {
 		color: var(--muted);

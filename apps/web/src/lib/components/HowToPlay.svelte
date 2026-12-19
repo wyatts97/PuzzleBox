@@ -38,15 +38,15 @@
 			<dl class="legend">
 				<div>
 					<dt><span class="tile hit small">s</span></dt>
-					<dd><strong><span class="only-ink">Ink</span><span class="only-cozy">Teal</span>:</strong> the letter is in the word and in the right spot.</dd>
+					<dd><strong><span class="by-style"><span class="only-ink">Ink</span><span class="only-cozy">Teal</span></span><span class="only-high">Blue</span>:</strong> the letter is in the word and in the right spot.</dd>
 				</div>
 				<div>
 					<dt><span class="tile near small">o</span></dt>
-					<dd><strong><span class="only-ink">Red</span><span class="only-cozy">Peach</span>:</strong> the letter is in the word, but in a different spot.</dd>
+					<dd><strong><span class="by-style"><span class="only-ink">Red</span><span class="only-cozy">Peach</span></span><span class="only-high">Orange, dashed edge</span>:</strong> the letter is in the word, but in a different spot.</dd>
 				</div>
 				<div>
 					<dt><span class="tile miss small">e</span></dt>
-					<dd><strong><span class="only-ink">Grey</span><span class="only-cozy">Sand</span>:</strong> the letter isn’t in the word (or not as many times as you used it).</dd>
+					<dd><strong><span class="by-style"><span class="only-ink">Grey</span><span class="only-cozy">Sand</span></span><span class="only-high">Grey</span>:</strong> the letter isn’t in the word (or not as many times as you used it).</dd>
 				</div>
 			</dl>
 			<p class="note">
@@ -112,7 +112,7 @@
 				<li><strong>Check</strong> a square, word or the whole puzzle once. <strong>Reveal</strong> fills in the answer; revealed squares get a red corner.</li>
 				<li>Any help still counts as solved, but your time ranks after clean solves on the leaderboard.</li>
 			</ul>
-			<p class="note">The clock pauses while the app is in the background.</p>
+			<p class="note">The pause button stops the clock and hides the board. The clock also stops while the app is in the background.</p>
 		{:else if game === 'clusters'}
 			<p class="lead">Sort sixteen words into four groups of four that share something.</p>
 			<ul class="rules">
@@ -150,7 +150,7 @@
 				<li>A hint outlines the letters of one theme word. You still have to trace it.</li>
 				<li>Solves with hints rank after solves without them on the leaderboard.</li>
 			</ul>
-			<p class="note">The clock pauses while the app is in the background.</p>
+			<p class="note">The pause button stops the clock and hides the board. The clock also stops while the app is in the background.</p>
 		{:else if game === 'sudoku'}
 			<p class="lead">Fill the grid so every row, column and 3×3 box holds the digits 1 to 9 once each.</p>
 			<ul class="rules">
@@ -284,7 +284,8 @@
 	}
 	.tile.near {
 		background: var(--near);
-		border-color: var(--near);
+		border-color: var(--near-edge);
+		border-style: var(--near-line);
 		color: var(--near-text);
 	}
 	.tile.miss {

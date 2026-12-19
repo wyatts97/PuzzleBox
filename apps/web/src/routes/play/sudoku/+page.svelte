@@ -16,10 +16,13 @@
 		type SudokuLevel,
 		type SudokuPublic
 	} from '@puzzlebox/engine';
+	import Clock from '#lib/components/Clock.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
+	import Paused from '#lib/components/Paused.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { fetchPuzzle, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { sheet, sheetOpen } from '#lib/sheet.ts';
@@ -66,11 +69,13 @@
 	let s = $state<Saved>(blank());
 	let cur = $state(0);
 	let notesMode = $state(false);
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let note = $state<{ text: string; id: number } | null>(null);
 	let menuOpen = $state(false);
 	let showResult = $state(false);
+	/** Stops the clock and hides the board. */
+	let paused = $state(false);
 	let menuEl = $state<HTMLElement | null>(null);
 	let solvedLevels = $state<Set<SudokuLevel>>(new Set());
 	/** Undo history for this sitting: earlier cells and notes. */
@@ -98,7 +103,7 @@
 
 		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
+			if (!puzzle || s.done || paused || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -122,6 +127,7 @@
 		save('sudoku:level', l);
 		menuOpen = false;
 		showResult = false;
+		paused = false;
 		undoStack = [];
 		canUndo = false;
 		const { date } = playDay();
@@ -132,13 +138,12 @@
 			answer = [...unsealWord(p.sealed, p.date)].map(Number);
 			s = { ...blank(p.givens), ...load<Partial<Saved>>(`${gameId(l)}:${p.date}`, {}) };
 			puzzle = p;
-			loadError = '';
+			loadError = false;
 			cur = s.cells.findIndex((d) => !d);
 			if (cur < 0) cur = 0;
 			if (s.done) showResult = true;
-			if (!archived) prefetchTomorrow(gameId(l), date);
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			if (level === l) loadError = true;
 		}
 	}
 
@@ -225,7 +230,7 @@
 	}
 
 	function onKeydown(e: KeyboardEvent) {
-		if (!puzzle || e.altKey || showResult) return;
+		if (!puzzle || e.altKey || showResult || paused) return;
 		if (menuOpen) {
 			if (e.key === 'Escape') menuOpen = false;
 			return;
@@ -331,7 +336,7 @@
 			{#if puzzle}<span>#{puzzle.number}</span>{/if}
 		</div>
 		{#if puzzle}
-			<span class="clock mono" aria-label="Time">{formatTime(s.seconds)}</span>
+			<Clock seconds={s.seconds} done={s.done} bind:paused />
 			<div class="help" bind:this={menuEl}>
 				<button
 					class="buoy"
@@ -339,7 +344,7 @@
 					aria-label="Check and reveal"
 					aria-haspopup="menu"
 					aria-expanded={menuOpen}
-					disabled={s.done}
+					disabled={s.done || paused}
 					onclick={() => (menuOpen = !menuOpen)}
 				>
 					<Icon name="buoy" size="1.45rem" />
@@ -385,7 +390,9 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={() => open(level)} />
+	{:else if puzzle && paused}
+		<Paused resume={() => (paused = false)} />
 	{:else if puzzle}
 		<div class="grid" role="grid" aria-label="Sudoku">
 			{#each s.cells as d, i (i)}
@@ -488,11 +495,6 @@
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		color: var(--muted);
-	}
-	.clock {
-		font-size: 1rem;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
 	}
 	.help {
 		position: relative;
@@ -865,9 +867,6 @@
 		color: var(--text);
 		font-family: var(--font-display);
 		font-size: 1.2rem;
-	}
-	.error {
-		color: var(--accent-text);
 	}
 	@keyframes pop {
 		from {

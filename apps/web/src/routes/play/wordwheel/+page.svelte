@@ -12,8 +12,9 @@
 		type WheelPublic
 	} from '@puzzlebox/engine';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { fetchPuzzle } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { pressesButton, releaseClicked, releaseFocus } from '#lib/keys.ts';
 	import { shareText } from '#lib/share.ts';
@@ -29,7 +30,7 @@
 	let outer = $state<string[]>([]);
 	let found = $state<string[]>([]);
 	let input = $state('');
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	/** Word feedback ("+3", "Not in word list"), shown in the entry line where the word was typed. */
 	let note = $state<{ text: string; good: boolean; id: number } | null>(null);
@@ -45,7 +46,9 @@
 	const rank = $derived(puzzle ? wheelRank(score, puzzle.maxScore) : null);
 	const sorted = $derived([...found].sort());
 
-	onMount(async () => {
+	onMount(start);
+
+	async function start() {
 		const { date } = playDay();
 		try {
 			const p = await fetchPuzzle<Puzzle>('wordwheel', date);
@@ -53,11 +56,11 @@
 			outer = p.outer;
 			found = load<string[]>(`wordwheel:${p.date}`, []);
 			puzzle = p;
-			if (!archived) prefetchTomorrow('wordwheel', date);
+			loadError = false;
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			loadError = true;
 		}
-	});
+	}
 
 	function flash(text: string, ms = 1400) {
 		toast = text;
@@ -147,7 +150,7 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
 	{:else if puzzle && rank}
 		<button class="progress" onclick={() => (showResult = true)} aria-label="Rank and stats">
 			<span class="rank">{rank.name}</span>
@@ -453,9 +456,6 @@
 	}
 	h2 {
 		margin: 0 0 0.25rem;
-	}
-	.error {
-		color: var(--accent-text);
 	}
 	.shake {
 		animation: shake 0.4s;

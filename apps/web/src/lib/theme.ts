@@ -1,6 +1,6 @@
 /**
- * Two separate choices. The style is the look ("ink" or "cozy"); light or dark applies to either.
- * Both are attributes on <html> that app.css reads. app.html sets them before first paint so
+ * Three separate choices. The style is the look ("ink" or "cozy"); light or dark, and high contrast, apply to either.
+ * All are attributes on <html> that app.css reads. app.html sets them before first paint so
  * there's no flash, and keeps its own copy of the status-bar colours: change them in both places.
  */
 export type StylePref = 'ink' | 'cozy';
@@ -9,6 +9,7 @@ export type ThemePref = 'system' | 'light' | 'dark';
 
 const KEY = 'pb:theme';
 const STYLE_KEY = 'pb:style';
+const CONTRAST_KEY = 'pb:contrast';
 
 /** Each style's page background, for the browser's status bar. */
 const GROUND: Record<StylePref, { light: string; dark: string }> = {
@@ -41,6 +42,17 @@ export function setStyle(style: StylePref): void {
 	if (style === 'ink') delete root.dataset.style;
 	else root.dataset.style = style;
 	syncThemeColor(getThemePref(), style);
+}
+
+export type ContrastPref = 'standard' | 'high';
+
+export const getContrast = (): ContrastPref => (read(CONTRAST_KEY) === 'high' ? 'high' : 'standard');
+
+export function setContrast(contrast: ContrastPref): void {
+	write(CONTRAST_KEY, contrast === 'high' ? 'high' : null);
+	const root = document.documentElement;
+	if (contrast === 'high') root.dataset.contrast = 'high';
+	else delete root.dataset.contrast;
 }
 
 export function getThemePref(): ThemePref {

@@ -19,8 +19,8 @@ PuzzleBox is a set of small daily puzzles: word games, a mini crossword, sudoku 
 
 - **New puzzles every day.** They arrive at midnight and are made automatically, so there's nothing to manage.
 - **Play together.** Daily, weekly and all-time leaderboards for your family or friends. Every score is checked on the server.
-- **Works like an app.** Add it to your phone's home screen and play offline. Results sync when you're back online.
-- **Yours to style.** Pick from two themes, Ink Classic and Cozy Modern, each in light and dark. There's a light and a dark app icon too.
+- **Works like an app.** Add it to your phone's home screen and play offline: today's and tomorrow's puzzles are saved for every game. Results sync when you're back online.
+- **Yours to style.** Pick from two themes, Ink Classic and Cozy Modern, each in light and dark, with a high-contrast option. There's a light and a dark app icon too.
 - **Never miss one.** Every past puzzle is in the archive, and streaks and stats are kept for each game.
 - **Private.** Nobody needs an account, and the app never contacts outside services while you play.
 

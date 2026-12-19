@@ -14,6 +14,9 @@ const getArchive = (game: string): Days => load<Days>(`archive:${game}`, {});
 /** How a day went, whether it was played on the day or from the archive. */
 export const getDay = (game: string, date: string): DayResult | undefined => getHistory(game)[date] ?? getArchive(game)[date];
 
+/** Every day played, from both. Use this rather than getDay when looking at many days. */
+export const getDays = (game: string): Days => ({ ...getArchive(game), ...getHistory(game) });
+
 /** Idempotent: re-recording a day just updates it. */
 export function recordResult(game: string, date: string, result: DayResult, archived = false): void {
 	window.dispatchEvent(new CustomEvent(RECORDED_EVENT));

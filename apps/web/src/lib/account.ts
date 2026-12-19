@@ -18,7 +18,7 @@ export interface Account {
 export const PROGRESS_EVENT = 'pb:progress';
 
 /** Choices about this device rather than its player: they stay when someone signs in or out. */
-const DEVICE_KEYS = ['theme', 'style', 'icon', 'migrations'];
+const DEVICE_KEYS = ['theme', 'style', 'contrast', 'icon', 'migrations'];
 
 export const getAccount = (): Account | null => load<Account | null>('account', null);
 

@@ -13,7 +13,9 @@
 		| 'rotate'
 		| 'reset'
 		| 'calendar'
-		| 'trophy';
+		| 'trophy'
+		| 'pause'
+		| 'play';
 </script>
 
 <script lang="ts">
@@ -72,6 +74,10 @@
 	{:else if name === 'trophy'}
 		<path d="M7.5 4h9v5.5a4.5 4.5 0 01-9 0z" />
 		<path d="M7.5 5.5H4V7a3.5 3.5 0 003.6 3.5M16.5 5.5H20V7a3.5 3.5 0 01-3.6 3.5M12 14v5.5M8.5 20h7" />
+	{:else if name === 'pause'}
+		<path d="M8.5 5.5v13M15.5 5.5v13" />
+	{:else if name === 'play'}
+		<path d="M8 5l11 7-11 7z" />
 	{/if}
 </svg>
 

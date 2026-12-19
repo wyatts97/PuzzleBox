@@ -14,8 +14,9 @@
 		type ClusterGroup
 	} from '@puzzlebox/engine';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { fetchPuzzle } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { sheet } from '#lib/sheet.ts';
@@ -36,7 +37,7 @@
 	let order = $state<string[]>([]);
 	let guesses = $state<string[][]>([]);
 	let picked = $state<string[]>([]);
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	/** Game messages take the place of the line above the board, so they never cover anything. */
 	let note = $state('');
@@ -51,7 +52,9 @@
 	const left = $derived(order.filter((w) => !shown.some((g) => groups[g].words.includes(w))));
 	const bucket = $derived(game.solved ? String(game.mistakes) : 'X');
 
-	onMount(async () => {
+	onMount(start);
+
+	async function start() {
 		still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const { date } = playDay();
 		try {
@@ -62,12 +65,12 @@
 			guesses = saved.every((g) => g.every((w) => p.words.includes(w))) ? saved : [];
 			order = p.words;
 			puzzle = p;
+			loadError = false;
 			if (over) showResult = true;
-			if (!archived) prefetchTomorrow('clusters', date);
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			loadError = true;
 		}
-	});
+	}
 
 	function flash(text: string, ms = 1800) {
 		toast = text;
@@ -144,7 +147,7 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
 	{:else if puzzle}
 		<p class="lead" aria-live="polite">{#if note}<span class="note">{note}</span>{:else}Find four groups of four.{/if}</p>
 
@@ -232,14 +235,10 @@
 		font-size: 0.8rem;
 		color: var(--muted);
 	}
-	.lead,
-	.error {
+	.lead {
 		margin: 0;
 		text-align: center;
 		color: var(--muted);
-	}
-	.error {
-		color: var(--accent-text);
 	}
 	.lead {
 		height: 1.9rem;

@@ -9,6 +9,12 @@ Puzzlebox has two themes, picked in Settings: **Ink Classic** (the default) and 
 - Both blocks must set every token, because the previews in Settings show each theme inside the other.
 - A few things tokens can't express sit at the end of a component's styles under `:root[data-style='cozy']`: the home card colours, the Clusters groups and the Spots board.
 - Help text that names a colour uses `.only-ink` and `.only-cozy`.
+- High contrast is a third choice, on top of either theme: `<html data-contrast="high">` replaces some tokens. Small text gets darker, every control gets a solid edge, and Fiver's marks turn blue and orange. A letter in the wrong spot also gets a dashed edge, so no mark depends on colour alone. Help text for it uses `.by-style` and `.only-high`.
+
+## Layout
+
+- Everything sits in one 560px column, except the crossword: from 900px wide, its clues sit beside the grid.
+- Timed games share `Clock.svelte`, which has the pause button, and `Paused.svelte`, which stands in for the board.
 
 ## App icon
 

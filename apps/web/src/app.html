@@ -26,7 +26,7 @@
 			data-dark="%sveltekit.assets%/icons/apple-touch-icon-dark.png"
 		/>
 		<script>
-			// Apply the saved style and light/dark choice before first paint (see src/lib/theme.ts).
+			// Apply the saved style, light/dark and contrast choices before first paint (see src/lib/theme.ts).
 			try {
 				var t = localStorage.getItem('pb:theme');
 				var cozy = localStorage.getItem('pb:style') === 'cozy';
@@ -34,6 +34,7 @@
 				if (t !== 'light' && t !== 'dark') t = null;
 				if (t) root.dataset.theme = t;
 				if (cozy) root.dataset.style = 'cozy';
+				if (localStorage.getItem('pb:contrast') === 'high') root.dataset.contrast = 'high';
 				document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
 					var dark = t ? t === 'dark' : m.media.indexOf('dark') > 0;
 					m.content = cozy ? (dark ? '#211f1b' : '#f4f1ea') : dark ? '#14130f' : '#f3efe4';

@@ -1,7 +1,8 @@
-import { addDays, dayNumber, neverUsed, restFrom } from '@puzzlebox/engine';
+import { addDays, dayNumber } from '@puzzlebox/engine';
 import { config, serverToday } from './config';
 import { db } from './db';
 import { SERVER_GAMES } from './games';
+import { buildPuzzle, refreshPuzzle } from './generator';
 
 export interface StoredPuzzle {
 	number: number;
@@ -28,15 +29,16 @@ export async function getPuzzle(game: string, date: string): Promise<StoredPuzzl
 }
 
 async function makePuzzle(game: string, date: string): Promise<StoredPuzzle> {
+	// Someone else may have asked for the same one while this waited its turn.
+	const found = await stored(game, date);
+	if (found) return found;
+
 	const sql = db();
-	const { build, uses } = SERVER_GAMES[game];
+	const { uses } = SERVER_GAMES[game];
 	const number = dayNumber(date);
-	let rest = neverUsed;
-	if (uses) {
-		const past = await sql<StoredPuzzle[]>`select number, solution from puzzles where game = ${game}`;
-		rest = restFrom(past.flatMap((p) => uses(p.solution).map((key) => [key, p.number] as const)), number);
-	}
-	const built = build(date, config.secret, rest);
+	const others = uses ? await sql<StoredPuzzle[]>`select number, solution from puzzles where game = ${game}` : [];
+	const past = others.flatMap((p) => uses!(p.solution).map((key) => [key, p.number] as const));
+	const built = await buildPuzzle({ game, date, number, secret: config.secret, past });
 	await sql`
 		insert into puzzles (game, day, number, public, solution)
 		values (${game}, ${date}, ${number}, ${sql.json(built.public as any)}, ${sql.json(built.solution as any)})
@@ -58,9 +60,8 @@ export async function provision(): Promise<void> {
 		for (const game of Object.keys(SERVER_GAMES)) {
 			const puzzle = await stored(game, date);
 			if (puzzle) {
-				const { refresh } = SERVER_GAMES[game];
-				if (refreshed || !refresh) continue;
-				const now = refresh(puzzle, date);
+				const now = refreshed ? null : await refreshPuzzle({ game, date, stored: puzzle });
+				if (!now) continue;
 				const pub = db().json(now.public as any);
 				const solution = db().json(now.solution as any);
 				const changed = await db()`

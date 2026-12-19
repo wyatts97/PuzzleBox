@@ -37,6 +37,8 @@
 	--hit-text: var(--bg);
 	--near: var(--accent);
 	--near-text: #fff;
+	--near-edge: var(--near);
+	--near-line: solid;
 	--miss: var(--border);
 	--miss-text: var(--muted);
 	/* Six tints (Spots regions) with a strong partner for each. */
@@ -128,6 +130,8 @@
 	--hit-text: var(--solid-text);
 	--near: light-dark(#f0a58c, #cf8267);
 	--near-text: light-dark(#4a1a0c, #2a0f06);
+	--near-edge: var(--near);
+	--near-line: solid;
 	--miss: var(--border);
 	--miss-text: light-dark(#5f5a50, #b8b1a4);
 	--t0: light-dark(#f3b9a7, #704232);
@@ -195,6 +199,28 @@
 	--sheet-title: 800 1.8rem / 1.15 var(--font);
 }
 
+/*
+ * High contrast, on top of either style: darker small text, a solid edge on every control, and Fiver marks
+ * in blue and orange, which stay apart for colour-blind players. "Wrong spot" has a dashed edge as well.
+ */
+:root[data-contrast='high'] {
+	--muted: light-dark(#38342c, #dcd6c9);
+	--border: light-dark(#8a826f, #6f695d);
+	--line: var(--text);
+	--rule: var(--text);
+	--outline: var(--text);
+	--grid-edge: var(--text);
+	--accent-text: light-dark(#8c0a20, #ffb3bd);
+	--hit: #0b57d0;
+	--hit-text: #fff;
+	--near: #ffb13b;
+	--near-text: #121212;
+	--near-edge: #121212;
+	--near-line: dashed;
+	--miss: light-dark(#dcdcdc, #4a4a4a);
+	--miss-text: var(--text);
+}
+
 :root {
 	color-scheme: light dark;
 }
@@ -246,6 +272,21 @@ a {
 :focus-visible {
 	outline: 2px solid var(--accent-text);
 	outline-offset: 2px;
+}
+
+:root[data-contrast='high'] :focus-visible {
+	outline-width: 4px;
+}
+
+/* Only for screen readers. */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .mono {
@@ -381,6 +422,14 @@ a {
 	display: none;
 }
 :root[data-style='cozy'] .only-cozy {
+	display: inline;
+}
+/* High contrast has its own Fiver colours, whatever the style. */
+.only-high,
+:root[data-contrast='high'] .by-style {
+	display: none;
+}
+:root[data-contrast='high'] .only-high {
 	display: inline;
 }
 

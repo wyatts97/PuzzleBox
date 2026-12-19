@@ -4,11 +4,11 @@
 /// <reference lib="webworker" />
 import { assets, immutable, prerendered } from '$app/manifest';
 import { version } from '$app/env';
+import { DATA, keep } from './lib/cache';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
 const SHELL = `shell-${version}`;
-const DATA = 'data-v1';
 // Manifest paths are relative to the base path, which is "/" here.
 const abs = (p: string) => (p.startsWith('/') ? p : `/${p}`);
 // App code, static files and every prerendered page: the whole app works offline.
@@ -45,15 +45,31 @@ async function networkFirst(request: Request, cacheName: string): Promise<Respon
 	}
 }
 
+/**
+ * The saved copy at once, however weak the signal, and a newer one fetched for next time:
+ * a puzzle never changes, though its accepted words or clues can.
+ */
+async function savedFirst(event: FetchEvent): Promise<Response> {
+	const cache = await caches.open(DATA);
+	const saved = await cache.match(event.request, { ignoreVary: true });
+	const fresh = fetch(event.request).then(async (res) => {
+		await keep(cache, event.request, res);
+		return res;
+	});
+	if (!saved) return fresh;
+	event.waitUntil(fresh.catch(() => {}));
+	return saved;
+}
+
 sw.addEventListener('fetch', (event) => {
 	const req = event.request;
 	if (req.method !== 'GET') return;
 	const url = new URL(req.url);
 	if (url.origin !== sw.location.origin) return;
 
-	// Puzzles and word lists: fresh when online, last good copy when offline.
+	// Puzzles and word lists.
 	if (url.pathname.startsWith('/api/puzzles/') || url.pathname.startsWith('/api/words/')) {
-		event.respondWith(networkFirst(req, DATA));
+		event.respondWith(savedFirst(event));
 		return;
 	}
 	// Leaderboards, results, health: always live.

@@ -16,11 +16,14 @@
 		type SpotsPlacement,
 		type SpotsPublic
 	} from '@puzzlebox/engine';
+	import Clock from '#lib/components/Clock.svelte';
 	import Domino from '#lib/components/Domino.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
+	import Paused from '#lib/components/Paused.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { fetchPuzzle, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { sheet, sheetOpen } from '#lib/sheet.ts';
@@ -71,10 +74,12 @@
 	let picked = $state<number | null>(null);
 	let drag = $state<Drag | null>(null);
 	let boardEl = $state<HTMLDivElement | null>(null);
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let note = $state<{ text: string; id: number } | null>(null);
 	let showResult = $state(false);
+	/** Stops the clock and hides the board. */
+	let paused = $state(false);
 	let showRules = $state(false);
 	let askGiveUp = $state(false);
 
@@ -135,7 +140,7 @@
 
 		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
+			if (!puzzle || s.done || paused || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -160,6 +165,7 @@
 		level = l;
 		save('spots:level', l);
 		showResult = false;
+		paused = false;
 		askGiveUp = false;
 		picked = null;
 		drag = null;
@@ -178,12 +184,11 @@
 				gaveUp: saved.gaveUp ?? false
 			};
 			puzzle = p;
-			loadError = '';
+			loadError = false;
 			// After giving up, the board itself is what you came back to see.
 			if (s.done && !s.gaveUp) showResult = true;
-			if (!archived) prefetchTomorrow(gameId(l), date);
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			if (level === l) loadError = true;
 		}
 	}
 
@@ -298,7 +303,7 @@
 	}
 
 	function onKeydown(e: KeyboardEvent) {
-		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult) return;
+		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult || paused) return;
 		if (e.key === 'r' || e.key === 'R') turn();
 		else if (e.key === 'Escape') {
 			picked = null;
@@ -473,8 +478,8 @@
 			<h1>Spots</h1>
 		</div>
 		{#if puzzle}
-			<span class="clock mono" aria-label="Time">{formatTime(s.seconds)}</span>
-			<button class="square" aria-label="Clear the board" disabled={s.done} onclick={reset}><Icon name="reset" size="1.25rem" /></button>
+			<Clock seconds={s.seconds} done={s.done} bind:paused />
+			<button class="square" aria-label="Clear the board" disabled={s.done || paused} onclick={reset}><Icon name="reset" size="1.25rem" /></button>
 		{/if}
 	</div>
 
@@ -488,7 +493,9 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={() => open(level)} />
+	{:else if puzzle && paused}
+		<Paused resume={() => (paused = false)} />
 	{:else if puzzle}
 		<div
 			class="board"
@@ -698,12 +705,6 @@
 		font-size: 2rem;
 		line-height: 1;
 		letter-spacing: -0.02em;
-	}
-	.clock {
-		font-size: 1.1rem;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		align-self: center;
 	}
 	.square {
 		border-radius: var(--r-round);
@@ -1028,9 +1029,6 @@
 		color: var(--text);
 		font-family: var(--font-display);
 		font-size: 1.2rem;
-	}
-	.error {
-		color: var(--accent-text);
 	}
 	@keyframes pop {
 		from {

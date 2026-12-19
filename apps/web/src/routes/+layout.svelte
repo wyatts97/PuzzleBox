@@ -21,6 +21,7 @@
 	import HowToPlay from '#lib/components/HowToPlay.svelte';
 	import { longDate, playDay } from '#lib/day.ts';
 	import { migrateLocal } from '#lib/migrate.ts';
+	import { saveAhead } from '#lib/offline.ts';
 	import { flush } from '#lib/sync.ts';
 	import { effectiveTheme, setThemePref, syncThemeColor } from '#lib/theme.ts';
 
@@ -38,6 +39,8 @@
 	const HELP_GAMES = ['fiver', 'wordwheel', 'foursides', 'pocket', 'sudoku', 'spots', 'clusters', 'weave'];
 	const game = $derived(page.url.pathname.match(/^\/play\/([^/]+)/)?.[1] ?? '');
 	const hasHelp = $derived(HELP_GAMES.includes(game));
+	/** Games that use the space beside the board on a big screen. */
+	const wide = $derived(game === 'pocket');
 
 	/** The past day being played, if any. Set in the browser: pages are prerendered without a query string. */
 	let archiveDate = $state('');
@@ -65,6 +68,9 @@
 		window.addEventListener('online', flush);
 		// Leaving the app sends anything still waiting to go as a batch.
 		document.addEventListener('visibilitychange', flush);
+		void saveAhead();
+		window.addEventListener('online', saveAhead);
+		document.addEventListener('visibilitychange', saveAhead);
 		const stopWatching = watchProgress();
 
 		// Updates. An installed app reopened from the background doesn't load a page, so the
@@ -89,6 +95,8 @@
 			observer.disconnect();
 			window.removeEventListener('online', flush);
 			document.removeEventListener('visibilitychange', flush);
+			window.removeEventListener('online', saveAhead);
+			document.removeEventListener('visibilitychange', saveAhead);
 			stopWatching();
 		};
 	});
@@ -99,7 +107,7 @@
 	}
 </script>
 
-<header>
+<header class:wide>
 	{#if page.url.pathname === '/'}
 		<a class="brand" href="/">
 			<svg aria-hidden="true" width="24" height="24" viewBox="0 0 26 26">
@@ -145,7 +153,7 @@
 	</div>
 </header>
 
-<main>
+<main class:wide>
 	{@render children()}
 </main>
 
@@ -231,6 +239,12 @@
 		max-width: 560px;
 		margin: 0 auto;
 		padding: 0.5rem 1.1rem 2rem;
+	}
+	@media (min-width: 900px) {
+		header.wide,
+		main.wide {
+			max-width: 56rem;
+		}
 	}
 	.update {
 		position: fixed;

@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { addDays, dayNumber, EPOCH, isIsoDate, localDate } from '@puzzlebox/engine';
+	import { addDays, dayNumber, EPOCH, isIsoDate, localDate, type Days } from '@puzzlebox/engine';
 	import { replaceState } from '$app/navigation';
+	import { PROGRESS_EVENT } from '#lib/account.ts';
 	import GameIcon from '#lib/components/GameIcon.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { longDate } from '#lib/day.ts';
 	import { GAMES, LEVELLED } from '#lib/games.ts';
-	import { getDay } from '#lib/stats.ts';
+	import { getDays } from '#lib/stats.ts';
 
 	const games = GAMES.filter((g) => g.ready);
 
@@ -17,9 +18,13 @@
 	let month = $state('');
 	/** 0 Sunday to 6 Saturday, as the device's region writes calendars. */
 	let firstDay = $state(0);
+	/** Every result on this device, by game id. Read once: the calendar looks at hundreds of days. */
+	let results = $state.raw<Record<string, Days>>({});
+	const readResults = () => (results = Object.fromEntries(games.flatMap((g) => idsOf(g.id)).map((id) => [id, getDays(id)])));
 
 	onMount(() => {
 		today = localDate();
+		readResults();
 		const asked = new URL(location.href).searchParams.get('date') ?? '';
 		picked = isIsoDate(asked) && asked >= EPOCH && asked <= today ? asked : addDays(today, -1) >= EPOCH ? addDays(today, -1) : today;
 		month = monthOf(picked);
@@ -29,6 +34,9 @@
 		} catch {
 			// Sunday it is.
 		}
+		// Results may arrive from another device.
+		window.addEventListener(PROGRESS_EVENT, readResults);
+		return () => window.removeEventListener(PROGRESS_EVENT, readResults);
 	});
 
 	const monthOf = (iso: string) => `${iso.slice(0, 7)}-01`;
@@ -46,7 +54,7 @@
 
 	const idsOf = (game: string) => LEVELLED[game] ?? [game];
 	/** How many of a day's games were played, counting a game with levels once. */
-	const playedOn = (date: string) => games.filter((g) => idsOf(g.id).some((id) => getDay(id, date))).length;
+	const playedOn = (date: string) => games.filter((g) => idsOf(g.id).some((id) => results[id]?.[date])).length;
 	const href = (game: string, date: string, level = '') => `/play/${game}?${new URLSearchParams({ ...(date < today && { date }), ...(level && { level }) })}`;
 
 	async function pick(date: string) {
@@ -102,7 +110,7 @@
 					<strong>{g.name}</strong>
 					<span class="go">
 						{#each levels ?? [g.id] as id (id)}
-							{@const r = getDay(id, picked)}
+							{@const r = results[id]?.[picked]}
 							{@const level = levels ? id.slice(g.id.length + 1) : ''}
 							<a class="box" class:played={r} href={href(g.id, picked, level)} aria-label="{g.name}{level && `, ${level}`}{r ? (r.solved ? ', solved' : ', missed') : ''}">
 								{#if r?.solved}<Icon name="check" size="0.9em" />{/if}{level ? level[0].toUpperCase() + level.slice(1) : (r ? (r.solved ? 'Solved' : 'Missed') : 'Play')}

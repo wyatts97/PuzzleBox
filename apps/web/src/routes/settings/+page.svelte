@@ -6,7 +6,7 @@
 	import { getIcon, setIcon, type IconPref } from '#lib/icon.ts';
 	import { getPlayer, setPlayerName } from '#lib/player.ts';
 	import { clearAll } from '#lib/storage.ts';
-	import { getStyle, getThemePref, setStyle, setThemePref, type StylePref, type ThemePref } from '#lib/theme.ts';
+	import { getContrast, getStyle, getThemePref, setContrast, setStyle, setThemePref, type ContrastPref, type StylePref, type ThemePref } from '#lib/theme.ts';
 
 	const STYLES: { value: StylePref; label: string; about: string }[] = [
 		{ value: 'ink', label: 'Ink Classic', about: 'Square edges, black ink and one red.' },
@@ -17,6 +17,10 @@
 		{ value: 'light', label: 'Light' },
 		{ value: 'dark', label: 'Dark' }
 	];
+	const CONTRASTS: { value: ContrastPref; label: string }[] = [
+		{ value: 'standard', label: 'Standard' },
+		{ value: 'high', label: 'High' }
+	];
 	const ICONS: { value: IconPref; label: string; src: string }[] = [
 		{ value: 'light', label: 'Light', src: '/icons/apple-touch-icon.png' },
 		{ value: 'dark', label: 'Dark', src: '/icons/apple-touch-icon-dark.png' }
@@ -24,6 +28,7 @@
 
 	let style = $state<StylePref>('ink');
 	let theme = $state<ThemePref>('system');
+	let contrast = $state<ContrastPref>('standard');
 	let icon = $state<IconPref>('light');
 	let accounts = $state(false);
 	let name = $state('');
@@ -34,6 +39,7 @@
 		name = getPlayer().name;
 		style = getStyle();
 		theme = getThemePref();
+		contrast = getContrast();
 		icon = getIcon();
 		fetch('/api/about')
 			.then((r) => r.json())
@@ -68,6 +74,11 @@
 	function pickMode(v: ThemePref) {
 		theme = v;
 		setThemePref(v);
+	}
+
+	function pickContrast(v: ContrastPref) {
+		contrast = v;
+		setContrast(v);
 	}
 
 	function pickIcon(v: IconPref) {
@@ -145,6 +156,22 @@
 			>
 		{/each}
 	</div>
+</section>
+
+<section>
+	<h2 id="contrast-label">Contrast</h2>
+	<div class="segmented" role="radiogroup" tabindex="-1" aria-labelledby="contrast-label" onkeydown={arrows}>
+		{#each CONTRASTS as c (c.value)}
+			<button
+				role="radio"
+				aria-checked={contrast === c.value}
+				tabindex={contrast === c.value ? 0 : -1}
+				class:on={contrast === c.value}
+				onclick={() => pickContrast(c.value)}>{c.label}</button
+			>
+		{/each}
+	</div>
+	<p class="muted">High makes small text and edges stronger, and marks Fiver guesses in blue and orange, which are easier to tell apart if you’re colour-blind.</p>
 </section>
 
 <section>

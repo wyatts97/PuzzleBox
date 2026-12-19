@@ -12,8 +12,9 @@
 	} from '@puzzlebox/engine';
 	import Icon from '#lib/components/Icon.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow } from '#lib/api.ts';
+	import { fetchPuzzle } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { pressesButton, releaseClicked, releaseFocus } from '#lib/keys.ts';
 	import { shareText } from '#lib/share.ts';
@@ -40,7 +41,7 @@
 	let puzzle = $state<Puzzle | null>(null);
 	let words = $state<string[]>([]);
 	let current = $state('');
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let note = $state<{ text: string; good: boolean; id: number } | null>(null);
 	let shaking = $state(false);
@@ -65,20 +66,22 @@
 			.filter(Boolean)
 			.join(' ');
 
-	onMount(async () => {
+	onMount(start);
+
+	async function start() {
 		const { date } = playDay();
 		try {
 			const p = await fetchPuzzle<Puzzle>('foursides', date);
 			hashes = new Set(p.hashes);
 			words = load<string[]>(`foursides:${p.date}`, []);
 			puzzle = p;
+			loadError = false;
 			if (new Set(words.join('')).size === 12) showResult = true;
 			else if (words.length) current = words[words.length - 1].slice(-1);
-			if (!archived) prefetchTomorrow('foursides', date);
 		} catch {
-			loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
+			loadError = true;
 		}
-	});
+	}
 
 	function flash(text: string, ms = 1600) {
 		toast = text;
@@ -189,7 +192,7 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
 	{:else if puzzle}
 		<div class="chain">
 			<span class="mono count">{words.length} word{words.length === 1 ? '' : 's'} · {12 - used.size} letters left · par {puzzle.par}</span>
@@ -435,9 +438,6 @@
 		color: var(--text);
 		font-family: var(--font-display);
 		text-transform: uppercase;
-	}
-	.error {
-		color: var(--accent-text);
 	}
 	.shake {
 		animation: shake 0.4s;

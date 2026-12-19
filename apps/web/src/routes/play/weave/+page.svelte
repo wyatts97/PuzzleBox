@@ -15,9 +15,12 @@
 		type WeavePublic,
 		type WeaveSolution
 	} from '@puzzlebox/engine';
+	import Clock from '#lib/components/Clock.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
+	import Paused from '#lib/components/Paused.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { fetchPuzzle, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { sheet, sheetOpen } from '#lib/sheet.ts';
@@ -45,10 +48,12 @@
 	let answer = $state<Answer>({ title: '', words: [], paths: [] });
 	let s = $state<Saved>({ found: [], extras: [], hints: 0, hinted: '', seconds: 0, done: false });
 	let trace = $state<number[]>([]);
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let note = $state<{ text: string; bad: boolean } | null>(null);
 	let showResult = $state(false);
+	/** Stops the clock and hides the board. */
+	let paused = $state(false);
 	let boardEl = $state<HTMLElement | null>(null);
 
 	const bonus = $derived(new Set(puzzle?.extras ?? []));
@@ -65,25 +70,11 @@
 	const towards = $derived(s.extras.length % WEAVE_PER_HINT);
 
 	onMount(() => {
-		const { date } = playDay();
-		(async () => {
-			try {
-				const p = await fetchPuzzle<Puzzle>('weave', date);
-				answer = JSON.parse(unsealWord(p.sealed, p.date));
-				const saved = load<Partial<Saved>>(`weave:${p.date}`, {});
-				// Progress from a different board (the server's puzzle was replaced) can't be carried over.
-				if ((saved.found ?? []).every((w) => answer.words.includes(w))) s = { ...s, ...saved };
-				puzzle = p;
-				if (s.done) showResult = true;
-				if (!archived) prefetchTomorrow('weave', date);
-			} catch {
-				loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
-			}
-		})();
+		void start();
 
 		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
+			if (!puzzle || s.done || paused || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -95,6 +86,22 @@
 			persist();
 		};
 	});
+
+	async function start() {
+		const { date } = playDay();
+		try {
+			const p = await fetchPuzzle<Puzzle>('weave', date);
+			answer = JSON.parse(unsealWord(p.sealed, p.date));
+			const saved = load<Partial<Saved>>(`weave:${p.date}`, {});
+			// Progress from a different board (the server's puzzle was replaced) can't be carried over.
+			if ((saved.found ?? []).every((w) => answer.words.includes(w))) s = { ...s, ...saved };
+			puzzle = p;
+			loadError = false;
+			if (s.done) showResult = true;
+		} catch {
+			loadError = true;
+		}
+	}
 
 	function persist() {
 		if (puzzle) save(`weave:${puzzle.date}`, s);
@@ -265,12 +272,14 @@
 		<h1>Weave</h1>
 		{#if puzzle}
 			<span>#{puzzle.number}</span>
-			<span class="clock" aria-label="Time">{formatTime(s.seconds)}</span>
+			<Clock seconds={s.seconds} done={s.done} bind:paused />
 		{/if}
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
+	{:else if puzzle && paused}
+		<Paused resume={() => (paused = false)} />
 	{:else if puzzle}
 		<div class="clue box">
 			<span class="mono">{archived ? 'Theme' : 'Today’s theme'}</span>
@@ -365,8 +374,8 @@
 	}
 	.title {
 		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
+		align-items: center;
+		gap: 0.75rem;
 	}
 	.title h1 {
 		margin: 0;
@@ -376,13 +385,6 @@
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		color: var(--muted);
-	}
-	.title .clock {
-		color: var(--text);
-	}
-	.error {
-		text-align: center;
-		color: var(--accent-text);
 	}
 	.clue {
 		--w: min(88vw, 21rem);

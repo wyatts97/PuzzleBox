@@ -4,6 +4,8 @@
 
 	let { marks = {}, onkey }: { marks?: Record<string, Mark>; onkey: (key: string) => void } = $props();
 
+	/** The marks in words, for screen readers. */
+	const SAID: Record<Mark, string> = { hit: 'right spot', near: 'wrong spot', miss: 'not in the word' };
 	const rows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r) => r.split(''));
 </script>
 
@@ -12,7 +14,7 @@
 		<div class="row">
 			{#if ri === 2}<button class="key wide" onclick={() => onkey('enter')}>Enter</button>{/if}
 			{#each row as k (k)}
-				<button class="key {marks[k] ?? ''}" onclick={() => onkey(k)}>{k}</button>
+				<button class="key {marks[k] ?? ''}" aria-label={marks[k] && `${k.toUpperCase()}, ${SAID[marks[k]]}`} onclick={() => onkey(k)}>{k}</button>
 			{/each}
 			{#if ri === 2}<button class="key wide" aria-label="Delete" onclick={() => onkey('back')}><Icon name="backspace" size={22} /></button>{/if}
 		</div>
@@ -59,7 +61,8 @@
 	}
 	.near {
 		background: var(--near);
-		border-color: var(--near);
+		border-color: var(--near-edge);
+		border-style: var(--near-line);
 		color: var(--near-text);
 	}
 	.miss {

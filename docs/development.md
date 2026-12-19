@@ -10,10 +10,10 @@ How PuzzleBox is built, and how to work on it. To run your own copy, start with 
 | Server | Node 24 via `@sveltejs/adapter-node`, with JSON API routes in the same app |
 | Database | PostgreSQL 17, using the [`postgres`](https://github.com/porsager/postgres) client |
 | Puzzle engine | Framework-free TypeScript package with generators, verifiers and scoring, shared by browser and server |
-| Offline | SvelteKit service worker: prerendered pages plus today's and tomorrow's puzzles, precached |
+| Offline | SvelteKit service worker: prerendered pages, plus today's and tomorrow's puzzle for every game and level |
 | Tests | Vitest for the engine, `svelte-check` for types |
 | Deploy | Docker Compose: the app, Postgres and a nightly backup |
-| Fonts | Space Grotesk, IBM Plex Sans and Mono, and DM Serif Display, bundled through `@fontsource` |
+| Fonts | Space Grotesk, IBM Plex Sans and Mono, DM Serif Display and Nunito, bundled through `@fontsource` (woff2 only) |
 
 ## How it works
 
@@ -25,6 +25,8 @@ compose.yaml       App (port 4817), Postgres and the nightly backup
 ```
 
 - **Daily puzzles** are generated deterministically from `PUZZLE_SECRET` and the date. They're stored in Postgres, so past puzzles never change. The server tops up the next 14 days at startup and every 6 hours.
+- **Puzzles are made in a worker thread,** because a hard one can take seconds and the server has to keep answering meanwhile. The thread starts when there's something to make and stops after a quiet minute. The server doesn't wait for the top-up before it starts answering.
+- **Saved puzzles come first.** Opening the app saves today's and tomorrow's puzzles (`apps/web/src/lib/offline.ts`). The service worker answers with the saved copy straight away and fetches a newer one for next time.
 - **The day rolls over at each player's local midnight.** The server refuses requests for anything more than a day ahead of its own date.
 - **Scores are never trusted from the client.** The server replays the submitted moves against the stored solution and works out the score itself.
 - **Answers stay off the network where possible.** Wordwheel and Four Sides send only salted hashes of the valid words, which is enough to check a guess offline.
@@ -54,7 +56,7 @@ In PowerShell, set the variable first: `$env:DATABASE_URL="postgres://puzzlebox:
 ### Adding a game
 
 1. Write the rules in `packages/engine/src/<game>.ts`: a deterministic generator, a verifier, scoring and share text. Add unit tests next to it.
-2. Register how to build and verify it in `apps/web/src/lib/server/games.ts`.
+2. Register how to verify it in `apps/web/src/lib/server/games.ts` and how to build it in `builders.ts` beside it. Only the worker thread loads `builders.ts`, so never import it from the app.
 3. Add a page at `apps/web/src/routes/play/<game>/+page.svelte`, then set `ready: true` in `apps/web/src/lib/games.ts`.
 
 Use the shared `Icon.svelte` component for any icon. The app uses SVG icons only, never emoji.

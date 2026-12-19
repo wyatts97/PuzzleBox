@@ -9,11 +9,14 @@
 		type Dir,
 		type PocketPublic
 	} from '@puzzlebox/engine';
+	import Clock from '#lib/components/Clock.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Keyboard from '#lib/components/Keyboard.svelte';
 	import Leaderboard from '#lib/components/Leaderboard.svelte';
+	import LoadError from '#lib/components/LoadError.svelte';
+	import Paused from '#lib/components/Paused.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { fetchPuzzle, prefetchTomorrow, type BoardRow } from '#lib/api.ts';
+	import { fetchPuzzle, type BoardRow } from '#lib/api.ts';
 	import { playDay } from '#lib/day.ts';
 	import { shareText } from '#lib/share.ts';
 	import { sheet, sheetOpen } from '#lib/sheet.ts';
@@ -55,11 +58,13 @@
 	let s = $state<Saved>(blank());
 	let cur = $state(0);
 	let dir = $state<Dir>('across');
-	let loadError = $state('');
+	let loadError = $state(false);
 	let toast = $state('');
 	let note = $state<{ text: string; id: number } | null>(null);
 	let menuOpen = $state(false);
 	let showResult = $state(false);
+	/** Stops the clock and hides the board. */
+	let paused = $state(false);
 	let menuEl = $state<HTMLElement | null>(null);
 
 	const clues = $derived(puzzle?.clues ?? []);
@@ -89,24 +94,11 @@
 	]);
 
 	onMount(() => {
-		const { date } = playDay();
-		(async () => {
-			try {
-				const p = await fetchPuzzle<Puzzle>('pocket', date);
-				answer = unsealWord(p.sealed, p.date);
-				s = { ...blank(), ...load<Partial<Saved>>(`pocket:${p.date}`, {}) };
-				puzzle = p;
-				cur = p.clues[0].cells[0];
-				if (s.done) showResult = true;
-				if (!archived) prefetchTomorrow('pocket', date);
-			} catch {
-				loadError = 'Couldn’t load the puzzle. Check your connection and try again.';
-			}
-		})();
+		void start();
 
 		// The clock runs only while the puzzle is on screen and nothing covers it.
 		const tick = setInterval(() => {
-			if (!puzzle || s.done || document.hidden || sheetOpen()) return;
+			if (!puzzle || s.done || paused || document.hidden || sheetOpen()) return;
 			s.seconds++;
 			if (s.seconds % 5 === 0) persist();
 		}, 1000);
@@ -118,6 +110,21 @@
 			persist();
 		};
 	});
+
+	async function start() {
+		const { date } = playDay();
+		try {
+			const p = await fetchPuzzle<Puzzle>('pocket', date);
+			answer = unsealWord(p.sealed, p.date);
+			s = { ...blank(), ...load<Partial<Saved>>(`pocket:${p.date}`, {}) };
+			puzzle = p;
+			loadError = false;
+			cur = p.clues[0].cells[0];
+			if (s.done) showResult = true;
+		} catch {
+			loadError = true;
+		}
+	}
 
 	function persist() {
 		if (puzzle) save(`pocket:${puzzle.date}`, s);
@@ -228,7 +235,7 @@
 	}
 
 	function onKeydown(e: KeyboardEvent) {
-		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult) return;
+		if (!puzzle || e.ctrlKey || e.metaKey || e.altKey || showResult || paused) return;
 		if (menuOpen) {
 			if (e.key === 'Escape') menuOpen = false;
 			return;
@@ -342,7 +349,7 @@
 			{#if puzzle}<span>#{puzzle.number}</span>{/if}
 		</div>
 		{#if puzzle}
-			<span class="clock mono" aria-label="Time">{formatTime(s.seconds)}</span>
+			<Clock seconds={s.seconds} done={s.done} bind:paused />
 			<div class="help" bind:this={menuEl}>
 				<button
 					class="buoy"
@@ -350,7 +357,7 @@
 					aria-label="Check and reveal"
 					aria-haspopup="menu"
 					aria-expanded={menuOpen}
-					disabled={s.done}
+					disabled={s.done || paused}
 					onclick={() => (menuOpen = !menuOpen)}
 				>
 					<Icon name="buoy" size="1.45rem" />
@@ -389,64 +396,70 @@
 	</div>
 
 	{#if loadError}
-		<p class="error">{loadError}</p>
+		<LoadError retry={start} />
+	{:else if puzzle && paused}
+		<Paused resume={() => (paused = false)} />
 	{:else if puzzle}
-		<div class="grid" role="grid" aria-label="Crossword">
-			{#each puzzle.blocks.split('') as b, i (i)}
-				{#if b === '#'}
-					<div class="cell block" role="presentation"></div>
-				{:else}
-					<button
-						class="cell"
-						class:word={word.has(i)}
-						class:cur={i === cur && !s.done}
-						class:wrong={wrong.has(i)}
-						class:revealed={revealed.has(i)}
-						class:done={s.done}
-						role="gridcell"
-						aria-label="{numbers.get(i) ? `${numbers.get(i)}, ` : ''}{s.cells[i] || 'blank'}"
-						onclick={() => select(i)}
-					>
-						{#if numbers.get(i)}<span class="num">{numbers.get(i)}</span>{/if}
-						<span class="letter">{s.cells[i]}</span>
-					</button>
+		<div class="cols">
+			<div class="play">
+				<div class="grid" role="grid" aria-label="Crossword">
+					{#each puzzle.blocks.split('') as b, i (i)}
+						{#if b === '#'}
+							<div class="cell block" role="presentation"></div>
+						{:else}
+							<button
+								class="cell"
+								class:word={word.has(i)}
+								class:cur={i === cur && !s.done}
+								class:wrong={wrong.has(i)}
+								class:revealed={revealed.has(i)}
+								class:done={s.done}
+								role="gridcell"
+								aria-label="{numbers.get(i) ? `${numbers.get(i)}, ` : ''}{s.cells[i] || 'blank'}"
+								onclick={() => select(i)}
+							>
+								{#if numbers.get(i)}<span class="num">{numbers.get(i)}</span>{/if}
+								<span class="letter">{s.cells[i]}</span>
+							</button>
+						{/if}
+					{/each}
+				</div>
+
+				<div class="note-slot" aria-live="polite">
+					{#if note}{#key note.id}<span class="note">{note.text}</span>{/key}{/if}
+				</div>
+
+				{#if activeClue && !s.done}
+					<div class="cluebar">
+						<button class="arrow" aria-label="Previous clue" onclick={() => stepClue(-1)}><Icon name="chevron-left" size={22} /></button>
+						<button class="text" onclick={() => select(cur)}>
+							<span class="tag mono">{activeClue.n}{activeClue.dir === 'across' ? 'A' : 'D'}</span>
+							{activeClue.text}
+						</button>
+						<button class="arrow" aria-label="Next clue" onclick={() => stepClue(1)}><Icon name="chevron-right" size={22} /></button>
+					</div>
+					<div class="kb"><Keyboard {onkey} /></div>
+				{:else if s.done}
+					<button class="btn primary" onclick={() => (showResult = true)}>See results</button>
 				{/if}
-			{/each}
-		</div>
-
-		<div class="note-slot" aria-live="polite">
-			{#if note}{#key note.id}<span class="note">{note.text}</span>{/key}{/if}
-		</div>
-
-		{#if activeClue && !s.done}
-			<div class="cluebar">
-				<button class="arrow" aria-label="Previous clue" onclick={() => stepClue(-1)}><Icon name="chevron-left" size={22} /></button>
-				<button class="text" onclick={() => select(cur)}>
-					<span class="tag mono">{activeClue.n}{activeClue.dir === 'across' ? 'A' : 'D'}</span>
-					{activeClue.text}
-				</button>
-				<button class="arrow" aria-label="Next clue" onclick={() => stepClue(1)}><Icon name="chevron-right" size={22} /></button>
 			</div>
-			<div class="kb"><Keyboard {onkey} /></div>
-		{:else if s.done}
-			<button class="btn primary" onclick={() => (showResult = true)}>See results</button>
-		{/if}
 
-		<div class="lists">
-			{#each sections as { label, list } (label)}
-				<section>
-					<h2 class="mono">{label}</h2>
-					<ol>
-						{#each list as c (c.dir + c.n)}
-							<li>
-								<button class:on={activeClue === c} onclick={() => goClue(clues.indexOf(c))}>
-									<span class="n mono">{c.n}</span><span>{c.text}</span>
-								</button>
-							</li>
-						{/each}
-					</ol>
-				</section>
-			{/each}
+			<div class="lists">
+				{#each sections as { label, list } (label)}
+					<section>
+						<h2 class="mono">{label}</h2>
+						<ol>
+							{#each list as c (c.dir + c.n)}
+								<li>
+									<button class:on={activeClue === c} onclick={() => goClue(clues.indexOf(c))}>
+										<span class="n mono">{c.n}</span><span>{c.text}</span>
+									</button>
+								</li>
+							{/each}
+						</ol>
+					</section>
+				{/each}
+			</div>
 		</div>
 		<p class="credit">Answers chosen with the Crossword Nexus Collaborative Word List.</p>
 	{/if}
@@ -478,6 +491,13 @@
 		gap: 0.8rem;
 		justify-items: center;
 	}
+	.cols,
+	.play {
+		width: 100%;
+		display: grid;
+		gap: 0.8rem;
+		justify-items: center;
+	}
 	.bar {
 		width: min(100%, 22rem);
 		display: grid;
@@ -498,11 +518,6 @@
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		color: var(--muted);
-	}
-	.clock {
-		font-size: 1rem;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
 	}
 	.help {
 		position: relative;
@@ -834,9 +849,6 @@
 		font-family: var(--font-display);
 		font-size: 1.2rem;
 	}
-	.error {
-		color: var(--accent-text);
-	}
 	@keyframes pop {
 		from {
 			transform: translateY(6px) scale(0.85);
@@ -846,6 +858,29 @@
 	@media (max-width: 30rem) {
 		.lists {
 			grid-template-columns: 1fr;
+		}
+	}
+	/* Room for the clues beside the grid, so nothing needs scrolling. */
+	@media (min-width: 900px) {
+		.bar {
+			width: 100%;
+		}
+		.cols {
+			grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+			gap: 2.5rem;
+			align-items: start;
+		}
+		.grid {
+			width: clamp(17rem, 100vh - 27rem, 27rem);
+		}
+		.lists {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+			margin-top: 0;
+		}
+		.lists li button {
+			font-size: 1rem;
+			padding: 0.5rem 0.4rem;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

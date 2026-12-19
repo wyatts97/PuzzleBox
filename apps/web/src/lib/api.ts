@@ -1,22 +1,30 @@
-import { addDays } from '@puzzlebox/engine';
 import { getPlayer } from './player';
 import type { Period } from './standings';
 
-async function getJson<T>(url: string, headers?: HeadersInit): Promise<T> {
-	const res = await fetch(url, { headers });
+async function getJson<T>(url: string, headers?: HeadersInit, signal?: AbortSignal): Promise<T> {
+	const res = await fetch(url, { headers, signal });
 	if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
 	return res.json() as Promise<T>;
 }
 
-/** The service worker serves the last good copy when offline. */
-export const fetchPuzzle = <T>(game: string, date: string) => getJson<T>(`/api/puzzles/${game}/${date}`);
+/** Long enough for the server to make an old puzzle it doesn't have yet. */
+const PATIENCE_MS = 20_000;
 
-/** Warm the service-worker cache so tomorrow's puzzle works offline too. */
-export function prefetchTomorrow(game: string, date: string): void {
-	fetch(`/api/puzzles/${game}/${addDays(date, 1)}`).catch(() => {});
+/** Gives up in the end, so a connection that's there but going nowhere leads to "Try again". */
+async function getSaved<T>(url: string): Promise<T> {
+	const stop = new AbortController();
+	const timer = setTimeout(() => stop.abort(), PATIENCE_MS);
+	try {
+		return await getJson<T>(url, undefined, stop.signal);
+	} finally {
+		clearTimeout(timer);
+	}
 }
 
-export const fetchWords = (game: string) => getJson<string[]>(`/api/words/${game}`);
+/** The service worker answers with its saved copy when it has one (see offline.ts). */
+export const fetchPuzzle = <T>(game: string, date: string) => getSaved<T>(`/api/puzzles/${game}/${date}`);
+
+export const fetchWords = (game: string) => getSaved<string[]>(`/api/words/${game}`);
 
 /** Lets the server mark your own row. Sent as a header, so it stays out of addresses and logs. */
 const asMe = () => ({ 'x-player-id': getPlayer().id });
